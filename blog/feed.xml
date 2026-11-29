@@ -6,7 +6,14 @@
     <description>Practical website, search and AI answer tips for small local businesses.</description>
     <language>en-us</language>
     <atom:link href="https://avellolabs.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 26 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>How to show up in Perplexity: how it finds and cites pages</title>
+      <link>https://avellolabs.com/blog/how-to-show-up-in-perplexity/</link>
+      <guid isPermaLink="true">https://avellolabs.com/blog/how-to-show-up-in-perplexity/</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 +0000</pubDate>
+      <description>How to show up in Perplexity: how it finds and cites web pages, and the basic steps a local business can take so its site can be found and used.</description>
+    </item>
     <item>
       <title>AI shopping agents often fall for fake deals, and what that means for your site</title>
       <link>https://avellolabs.com/blog/ai-shopping-agents-fake-deals/</link>
