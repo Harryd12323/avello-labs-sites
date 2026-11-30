@@ -106,7 +106,7 @@ Show up when people nearby search on Google or ask AI for a recommendation, righ
 Customers and staff use one simple browser tool instead of phone calls, paper and spreadsheets. You get time back each week, and fewer things slip through the cracks. What a custom tool could save you
 
 ### Custom software Your own data, turned into finished work
-Turn data you already have into finished reports, without hours of typing. For example, we built a Windows app that turns a sales company's GPS data into weekly tech logs. How custom software works
+Turn data you already have into finished reports, without hours of typing. For example, we built a Windows app that turns a sales company's GPS data into weekly tech logs. See Avello Fleet Insights How custom software works
 
 Real work
 
@@ -443,6 +443,9 @@ Some jobs fit better in a program on your own computer than in a browser. That's
 ### Example: weekly tech logs from GPS data
 A sales company was building its technicians' weekly logs by hand from GPS reports. We built a Windows desktop app that reads the GPS export and fills in the weekly tech log workbook. It runs on their own PC, and the data stays there.
 
+### Avello Fleet Insights
+Our own product for service fleets that use Verizon Connect Reveal. It reads your Reveal exports on your own PC and gives you one short list each morning of what's worth checking. See Avello Fleet Insights.
+
 ### When custom software makes sense
 - You export the same data every week and rework it into another format by hand.
 - The result has to match a set template, like a workbook, a form or a report.
@@ -774,3 +777,99 @@ $449 /mo
 - One new page or post a month, aimed at something your customers search for
 - A monthly look at how you show up on Google and in AI answers, and fixes for what's holding you back
 Ads stop the day you stop paying. Work that helps people find you keeps doing its job. See the Growth plan
+
+=== https://avellolabs.com/fleet/ (Avello Fleet Insights: Verizon Connect Reveal Report Tool) ===
+For service fleets on Verizon Connect Reveal
+
+# Your Verizon Connect Reveal reports, turned into one short list every morning
+Avello Fleet Insights organizes your Reveal exports and flags anything that doesn't look right. It's built to cut the hours spent checking logs by hand. Watch the demo video A 90-second demo. Everything on screen is made-up sample data, not a real company.
+Start your free trial See pricing
+Free for 14 days. Setup included. No card needed.
+
+What it does
+
+## The checking still happens. It just takes minutes.
+Reveal knows where every truck was. Somebody still has to read thousands of rows to find the few that matter. Fleet Insights does the reading and hands you what's left.
+
+### Organizes your Reveal exports your way
+See the same data by truck, by driver, by day, by job or by the dollars at stake. We set it up around how you already work, with your reports and your names.
+
+### Flags anything that doesn't look right
+- A truck visit with no invoice
+- A job billed for less time than the truck was on site
+- A timecard that doesn't line up with truck activity
+- Heavy idling and after-hours use
+
+### One short list waiting every morning
+The items worth checking, biggest dollars first. Each one names the truck, the driver, the place and the time, and shows the times it was worked out from.
+
+### Built to cut the hours spent checking logs by hand
+Nobody scrolls a spreadsheet looking for the odd row. You read the list, press Checked or Ignore on each item, and move on. The app keeps a record of what was checked.
+
+### Every item is a lead to review, never proof
+A parked truck doesn't mean someone wasn't working. Paperwork, shop time and travel between jobs are work too. So the app shows the reported time, the truck activity and the difference, and stops there. It gives you a good question to ask. You decide what it means.
+
+How it works
+
+## Three steps, and Reveal can do the first one for you
+
+1
+Export from Verizon Connect RevealSave the Detailed report into one folder. Reveal can email that report to you on a schedule.
+2
+Fleet Insights reads itIt lines the GPS report up with your timecards and invoices, if you have those exports too.
+3
+You get one short listOpen the app in the morning and work through it in a few minutes.
+It isn't another tracker. There's nothing to install in your trucks, and you keep using Reveal for maps and everything else it does.
+
+Privacy
+
+## Your GPS data stays on your own PC
+- The app runs on one Windows PC in your office.
+- Your GPS, timecard and invoice files stay on that PC. The app doesn't upload them anywhere.
+- The only time the app uses the internet is to check for an update.
+
+### What about setup?
+We set the app up with you on your own PC, using your own files. If you'd rather send us a sample report so we can do the first run for you, that's your choice. It's never required.
+
+Pricing
+
+## Simple monthly pricing by fleet size
+
+### Up to 10 trucks
+$59 a month
+- 14-day free trial
+- Setup included
+
+### Up to 20 trucks
+$129 a month
+- 14-day free trial
+- Setup included
+
+### More than 20 trucks
+Quoted for your fleet
+- Tell us how many trucks you run
+- We'll send you a price
+Start your free trial
+Free for 14 days. Setup included. No card needed.
+
+Questions
+
+## What fleet owners ask first
+
+Do I have to replace Verizon Connect Reveal?
+No. Fleet Insights works from the reports Reveal already makes. You keep Reveal for live maps and tracking, and nothing new goes in your trucks.
+Is a flagged item proof that something is wrong?
+No. An item is a lead to review, never proof. GPS time isn't the same as work time, and there's often a good reason behind a gap. Each item shows the times it came from, so you can ask a fair question.
+Where does my GPS data go?
+Nowhere. The app runs on your own Windows PC and your files stay there. The only time it uses the internet is to check for an update.
+What do I need to run it?
+Verizon Connect Reveal with the Detailed report, one Windows 10 or 11 PC, and someone who can spend a few minutes on the list each morning. Add your invoice export to spot missed billing, and your timecard export to compare timecards. With GPS alone it still shows idling, after-hours use and trackers that went quiet.
+How does the free trial work?
+You get 14 days free, with setup included and no card needed. We install the app with you on one office PC, load a few weeks of your own reports and walk through your first list together. After 14 days, you decide if it's worth keeping.
+Does it work with other GPS systems?
+Not today. It reads Verizon Connect Reveal exports only. If you use a different system, tell us which one and we'll let you know honestly whether we can help.
+
+## Try it on your own Reveal reports
+Free for 14 days, with setup included and no card needed. Questions first? Email, call or text Harris anytime. Start your free trial
+harris@avellolabs.com Call or text 856-470-6300
+Avello Fleet Insights is an independent product from Avello Labs. It isn't affiliated with or endorsed by Verizon Connect. Verizon Connect and Reveal are trademarks of their owners.

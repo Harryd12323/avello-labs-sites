@@ -1,0 +1,49 @@
+/* Avello Fleet Insights landing page (/fleet/). Builds on site.css. */
+.fleet-hero { padding-bottom: 3.5rem; }
+.fleet-hero h1 { max-width: 21ch; font-size: clamp(2.1rem, 6.2vw, 3.5rem); }
+.fleet-hero .sub { max-width: 42rem; }
+.fleet-video { margin: 2.25rem auto 0; max-width: 56rem; }
+.fleet-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line-bright);
+                     border-radius: var(--radius); background: var(--bg-2); box-shadow: 0 30px 80px -40px color-mix(in srgb, var(--blue-2) 70%, transparent); }
+.fleet-video figcaption { margin-top: .7rem; color: var(--muted); font-size: .88rem; }
+.fleet-trial { margin-top: 1rem; color: var(--muted); font-size: .95rem; }
+.fleet-hero .hero-ctas { margin-top: 2rem; }
+
+.fleet-block h2 { max-width: 26ch; }
+.fleet-block .lede { max-width: 44rem; }
+.fleet-block .cards .card:hover { transform: none; }
+.fleet-block .card ul { margin-top: .75rem; padding-left: 1.1rem; color: var(--muted); font-size: .98rem; display: grid; gap: .3rem; }
+.fleet-block .card li::marker { color: var(--blue); }
+.fleet-note { margin-top: 1.5rem; max-width: 52rem; padding: 1.25rem 1.4rem; border: 1px solid var(--line-bright); border-left: 2px solid var(--cyan);
+              border-radius: 12px; background: linear-gradient(135deg, color-mix(in srgb, var(--blue-2) 12%, var(--panel)), var(--panel)); }
+.fleet-note h3 { font-size: 1.1rem; font-weight: 600; }
+.fleet-note p { margin-top: .5rem; color: #c9d1e6; }
+.fleet-steps { max-width: 44rem; }
+.fleet-split { display: grid; gap: 2rem; align-items: start; }
+.fleet-split ul { margin-top: 1.25rem; }
+.fleet-split .checklist li { margin-top: .7rem; color: #c9d1e6; }
+.fleet-side { padding: 1.4rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.fleet-side h3 { font-size: 1.1rem; font-weight: 600; }
+.fleet-side p { margin-top: .6rem; color: var(--muted); font-size: .98rem; }
+
+.fleet-prices { margin-top: 2.5rem; display: grid; gap: 1rem; }
+.fleet-prices .plan-card ul { color: var(--muted); }
+.fleet-prices .plan-price { font-size: 2.1rem; }
+.fleet-after { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.fleet-after p { color: var(--text); font-weight: 600; }
+
+.fleet-faq { max-width: 48rem; }
+.fleet-faq .faq p { color: #c9d1e6; font-size: 1.02rem; }
+.fleet-cta .cta-band { margin-top: 0; }
+.fleet-contact { margin-top: 1.25rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.5rem; }
+.fleet-contact a { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--cyan) 70%, transparent);
+                   text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.fleet-contact a:hover { text-decoration-color: var(--cyan); }
+.fleet-legal { margin-top: 1.5rem; color: var(--muted); font-size: .82rem; text-align: center; }
+
+@media (min-width: 40rem) {
+  .fleet-prices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 56rem) {
+  .fleet-split { grid-template-columns: 1.2fr 1fr; gap: 4rem; }
+}

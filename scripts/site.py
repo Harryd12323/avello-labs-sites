@@ -168,10 +168,11 @@ PAGE_KEYWORDS = {
     "/plans/": "monthly website care and seo plans",
     "/industries/": "websites and seo for local businesses by industry",
     "/tools/website-cost-calculator/": "how much is my website costing me",
+    "/fleet/": "verizon connect reveal reports for service fleets",
 }
 
 # Pages whose text the chat assistant answers from.
-KNOWLEDGE_PAGES = ["/", "/seo/", "/aeo/", "/website-care/", "/web-apps/", "/tools/", "/faq/", "/about/", "/plans/", "/industries/"]
+KNOWLEDGE_PAGES = ["/", "/seo/", "/aeo/", "/website-care/", "/web-apps/", "/tools/", "/faq/", "/about/", "/plans/", "/industries/", "/fleet/"]
 
 
 def origin(url):
@@ -545,7 +546,10 @@ def plan_prices():
             f'Our plans: {html.escape(text)} a month. <a class="text-link" href="/plans/">What each one includes</a>.</p><!-- /shared:plan-prices -->')
 
 
-def plan_strip():
+def plan_strip(url=""):
+    # The Fleet Insights page is for fleet owners and ends on its own trial box, so it has no website plans strip.
+    if url == "/fleet/":
+        return ""
     return f"""<section class="plan-strip" aria-labelledby="plan-strip-h">
   <div class="wrap">
     <div>
@@ -610,10 +614,10 @@ def shared_header(current):
 <!-- /shared:header -->"""
 
 
-def shared_footer(blog=False):
+def shared_footer(blog=False, url=""):
     blog_link = '\n          <li><a href="/blog/">Blog</a></li>' if blog else ""
     return f"""<!-- shared:footer -->
-{plan_strip()}<footer class="site">
+{plan_strip(url)}<footer class="site">
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
@@ -628,6 +632,7 @@ def shared_footer(blog=False):
           <li><a href="/website-care/">Website care</a></li>
           <li><a href="/web-apps/">Web apps</a></li>
           <li><a href="/web-apps/#custom-software">Custom software</a></li>
+          <li><a href="/fleet/">Fleet Insights</a></li>
         </ul>
         <h2 class="foot-sub">Common problems</h2>
         <ul>
@@ -1108,7 +1113,7 @@ def sync():
         text = f.read_text()
         text = replace_block(text, "head", shared_head(text, url), f)
         text = replace_block(text, "header", shared_header(url), f)
-        text = replace_block(text, "footer", shared_footer(blog=bool(live)), f)
+        text = replace_block(text, "footer", shared_footer(blog=bool(live), url=url), f)
         for name in TOOL_BLOCKS:
             if f"<!-- shared:{name} -->" in text:
                 text = replace_block(text, name, tool_block(name), f)
