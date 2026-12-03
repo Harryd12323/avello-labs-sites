@@ -782,94 +782,127 @@ Ads stop the day you stop paying. Work that helps people find you keeps doing it
 For service fleets on Verizon Connect Reveal
 
 # Your Verizon Connect Reveal reports, turned into one short list every morning
-Avello Fleet Insights organizes your Reveal exports and flags anything that doesn't look right. It's built to cut the hours spent checking logs by hand.
-Start your free trial See pricing
-Free for 14 days. Setup included. The trial asks for a card up front: $0 today, first charge on day 15 unless you cancel.
+Avello Fleet Insights is a Windows app that reads your Reveal reports, lines them up with your invoices and timecards, and shows you only the few things worth a second look. Biggest dollars first.
+Download for Windows See pricing
+14-day free trial. $0 today. Windows 10 or 11. The Daily check screen. Everything in these pictures is made-up sample data, not a real company.
 
 What it does
 
 ## The checking still happens. It just takes minutes.
 Reveal knows where every truck was. Somebody still has to read thousands of rows to find the few that matter. Fleet Insights does the reading and hands you what's left.
 
-### Organizes your Reveal exports your way
-See the same data by truck, by driver, by day, by job or by the dollars at stake. We set it up around how you already work, with your reports and your names.
-
-### Flags anything that doesn't look right
-- A truck visit with no invoice
-- A job billed for less time than the truck was on site
-- A timecard that doesn't line up with truck activity
+### Flags what doesn't add up
+- An invoice with no truck visit on record
+- A job billed for less time than the truck was there
+- A stop with no job at that address
+- A timecard that doesn't line up with the truck
 - Heavy idling and after-hours use
 
-### One short list waiting every morning
-The items worth checking, biggest dollars first. Each one names the truck, the driver, the place and the time, and shows the times it was worked out from.
+### One short list, biggest dollars first
+Each item names the truck, the driver, the place and the time, and shows how it was worked out. Press Checked or Ignore and move on. The app remembers what you've dealt with.
 
-### Built to cut the hours spent checking logs by hand
-Nobody scrolls a spreadsheet looking for the odd row. You read the list, press Checked or Ignore on each item, and move on. The app keeps a record of what was checked.
+### Sorted the way you think
+See the same day by job, by driver, by day or for payroll. Open any day as a PDF or save it to Excel for the office.
+
+### Drop a report in, get a list out
+Save your Reveal export into the app's drop folder and it's read within seconds. Reveal can email that report to you every morning, so there's nothing to export by hand.
 
 ### Every item is a lead to review, never proof
-A parked truck doesn't mean someone wasn't working. Paperwork, shop time and travel between jobs are work too. So the app shows the reported time, the truck activity and the difference, and stops there. It gives you a good question to ask. You decide what it means.
+A parked truck doesn't mean someone wasn't working. Paperwork, supply runs and travel between jobs are work too. So the app shows the reported time, what the truck did and the difference, and stops there. It gives you a fair question to ask. You decide what it means.
 
-How it works
+See it
 
-## Three steps, and Reveal can do the first one for you
+## What the app looks like
+Made-up sample data, the same sample you can open inside the app before you load your own reports.
+Home. What's waiting, what it's worth, and where to start. Calendar. Every day at a glance. Red and amber dots show what's still to check.
+
+Who it's for
+
+## Owners and office managers of service fleets
+- You run HVAC, plumbing, electrical, pest control or another field service business with trucks on the road.
+- Your trucks are on Verizon Connect Reveal.
+- Someone in the office spends hours checking GPS against jobs, invoices or timecards, or nobody has time to check at all.
+- You run up to 20 trucks. Running more? Email us.
+
+### What you need
+- Verizon Connect Reveal and its Detailed report, exported as CSV
+- One Windows 10 or 11 PC in the office
+- Optional: your invoice and timecard exports, to spot missed billing and compare timecards
+With the GPS report alone, it still shows idling, after-hours use, stops with no job and trackers that went quiet.
+
+Getting started
+
+## Up and running in about 10 minutes
 
 1
-Export from Verizon Connect RevealSave the Detailed report into one folder. Reveal can email that report to you on a schedule.
+Get your license codeSend us a message and we'll email you a code for your business. It works on up to 2 PCs.
 2
-Fleet Insights reads itIt lines the GPS report up with your timecards and invoices, if you have those exports too.
+Download and install the appOne installer for Windows 10 or 11. Open it, enter your code, and answer five quick questions about how you work.
 3
-You get one short listOpen the app in the morning and work through it in a few minutes.
+Start your free trialPick a plan and add a card on Stripe's secure page. Nothing is charged today.
+4
+Drop in your first Reveal reportYour first short list is ready in seconds. From then on, open the app in the morning and work through it.
 It isn't another tracker. There's nothing to install in your trucks, and you keep using Reveal for maps and everything else it does.
 
 Privacy
 
-## Your GPS data stays on your own PC
-- The app runs on one Windows PC in your office.
-- Your GPS, timecard and invoice files stay on that PC. The app doesn't upload them anywhere.
-- The app goes online to check your license and look for updates. The question box on the Help page and sharing feedback are optional.
+## Your reports stay on your own PC
+- Your GPS, invoice and timecard files never leave the PC the app runs on. We can't see them.
+- The app goes online to check your license and look for updates. If the internet is down, it keeps working for up to 7 days.
+- The question box on the Help page and sharing feedback are optional. Feedback sharing is off unless you turn it on.
 
-### What about setup?
-We set the app up with you on your own PC, using your own files. If you'd rather send us a sample report so we can do the first run for you, that's your choice. It's never required.
+### Payments
+Cards are handled by Stripe. You type your card on Stripe's page in your browser, never in the app, and we never see the full number.
+Privacy policy · Terms of service
 
 Pricing
 
 ## Simple monthly pricing by fleet size
 
-### Up to 10 trucks
+### Starter
 $59 a month
+- Up to 10 trucks
 - 14-day free trial
-- Setup included
+- Billed monthly, cancel any time
 
-### Up to 20 trucks
+### Fleet
 $129 a month
+- Up to 20 trucks
 - 14-day free trial
-- Setup included
+- Billed monthly, cancel any time
 
-### More than 20 trucks
-Quoted for your fleet
-- Tell us how many trucks you run
-- We'll send you a price
-Start your free trial
-Free for 14 days. Setup included. The trial asks for a card up front: $0 today, first charge on day 15 unless you cancel.
+### How the free trial works
+- You add a card when the trial starts. $0 today.
+- Stripe emails you a reminder 7 days before the trial ends.
+- Your card is first charged on day 15, unless you cancel before then. After that it renews monthly until you cancel.
+- Cancel any time in the app: Account, then Manage billing. If you cancel during the trial, you aren't charged.
+- If a subscription ends, the app goes read-only. Everything already in it stays on your PC for you to open and export.
+Plus any sales tax that applies. One free trial per business. No refunds for partial months. Full details in the terms of service.
+Download for Windows Get your license code
 
 Questions
 
 ## What fleet owners ask first
 
+Windows says "Windows protected your PC" when I run the installer. Is that safe?
+Yes. Windows shows that blue box for new apps it hasn't seen many times before, and our installer isn't signed with a code-signing certificate yet. Press More info, check that the app is AvelloFleetInsights-Setup.exe, then press Run anyway. Only download the installer from this page. Some antivirus tools ask a similar question; if yours blocks it, call or email us and we'll walk you through it.
 Do I have to replace Verizon Connect Reveal?
 No. Fleet Insights works from the reports Reveal already makes. You keep Reveal for live maps and tracking, and nothing new goes in your trucks.
 Is a flagged item proof that something is wrong?
-No. An item is a lead to review, never proof. GPS time isn't the same as work time, and there's often a good reason behind a gap. Each item shows the times it came from, so you can ask a fair question.
+No. An item is a lead to review, never proof. GPS time isn't the same as work time, and there's often a good reason behind a gap. Each item shows how it was worked out, so you can ask a fair question.
+Why do you need a card for a free trial?
+So the app can keep working without a gap if you decide to stay. Nothing is charged for the first 14 days, Stripe emails you a reminder 7 days before the first charge, and you can cancel from the app before day 15 and pay nothing.
 Where does my GPS data go?
-Nowhere. The app runs on your own Windows PC and your files stay there. It goes online only to check your license and look for updates, plus the optional question box on the Help page.
-What do I need to run it?
-Verizon Connect Reveal with the Detailed report, one Windows 10 or 11 PC, and someone who can spend a few minutes on the list each morning. Add your invoice export to spot missed billing, and your timecard export to compare timecards. With GPS alone it still shows idling, after-hours use and trackers that went quiet.
-How does the free trial work?
-You get 14 days free, with setup included. The trial asks for a card up front: $0 today, and your card is first charged on day 15 unless you cancel before then. Stripe emails you a reminder 7 days before. We install the app with you on one office PC, load a few weeks of your own reports and walk through your first list together. Cancel before day 15 and you pay nothing.
+Nowhere. Your reports, invoices and timecards stay on your own PC, and we can't see them. The app only goes online to check your license and look for updates.
+Can I use it on more than one computer?
+Yes. One license code works on up to 2 PCs, for example the owner's and the office manager's.
 Does it work with other GPS systems?
-Not today. It reads Verizon Connect Reveal exports only. If you use a different system, tell us which one and we'll let you know honestly whether we can help.
+Not today. It reads Verizon Connect Reveal reports only. If you use a different system, tell us which one and we'll let you know honestly whether we can help.
+Does it run on a Mac?
+Not yet. It needs a Windows 10 or 11 PC.
 
 ## Try it on your own Reveal reports
-Free for 14 days, with setup included. The trial asks for a card up front: $0 today, first charge on day 15 unless you cancel. Questions first? Email, call or text Harris anytime. Start your free trial
+14 days free, $0 today. Questions first? Email, call or text Harris anytime.
+Download for Windows Get your license code
 harris@avellolabs.com Call or text 856-470-6300
 Avello Fleet Insights is an independent product from Avello Labs. It isn't affiliated with or endorsed by Verizon Connect. Verizon Connect and Reveal are trademarks of their owners.
