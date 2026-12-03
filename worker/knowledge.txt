@@ -782,9 +782,9 @@ Ads stop the day you stop paying. Work that helps people find you keeps doing it
 For service fleets on Verizon Connect Reveal
 
 # Your Verizon Connect Reveal reports, turned into one short list every morning
-Avello Fleet Insights organizes your Reveal exports and flags anything that doesn't look right. It's built to cut the hours spent checking logs by hand. Watch the demo video A 90-second demo. Everything on screen is made-up sample data, not a real company.
+Avello Fleet Insights organizes your Reveal exports and flags anything that doesn't look right. It's built to cut the hours spent checking logs by hand.
 Start your free trial See pricing
-Free for 14 days. Setup included. No card needed.
+Free for 14 days. Setup included. The trial asks for a card up front: $0 today, first charge on day 15 unless you cancel.
 
 What it does
 
@@ -826,7 +826,7 @@ Privacy
 ## Your GPS data stays on your own PC
 - The app runs on one Windows PC in your office.
 - Your GPS, timecard and invoice files stay on that PC. The app doesn't upload them anywhere.
-- The only time the app uses the internet is to check for an update.
+- The app goes online to check your license and look for updates. The question box on the Help page and sharing feedback are optional.
 
 ### What about setup?
 We set the app up with you on your own PC, using your own files. If you'd rather send us a sample report so we can do the first run for you, that's your choice. It's never required.
@@ -850,7 +850,7 @@ Quoted for your fleet
 - Tell us how many trucks you run
 - We'll send you a price
 Start your free trial
-Free for 14 days. Setup included. No card needed.
+Free for 14 days. Setup included. The trial asks for a card up front: $0 today, first charge on day 15 unless you cancel.
 
 Questions
 
@@ -861,15 +861,15 @@ No. Fleet Insights works from the reports Reveal already makes. You keep Reveal 
 Is a flagged item proof that something is wrong?
 No. An item is a lead to review, never proof. GPS time isn't the same as work time, and there's often a good reason behind a gap. Each item shows the times it came from, so you can ask a fair question.
 Where does my GPS data go?
-Nowhere. The app runs on your own Windows PC and your files stay there. The only time it uses the internet is to check for an update.
+Nowhere. The app runs on your own Windows PC and your files stay there. It goes online only to check your license and look for updates, plus the optional question box on the Help page.
 What do I need to run it?
 Verizon Connect Reveal with the Detailed report, one Windows 10 or 11 PC, and someone who can spend a few minutes on the list each morning. Add your invoice export to spot missed billing, and your timecard export to compare timecards. With GPS alone it still shows idling, after-hours use and trackers that went quiet.
 How does the free trial work?
-You get 14 days free, with setup included and no card needed. We install the app with you on one office PC, load a few weeks of your own reports and walk through your first list together. After 14 days, you decide if it's worth keeping.
+You get 14 days free, with setup included. The trial asks for a card up front: $0 today, and your card is first charged on day 15 unless you cancel before then. Stripe emails you a reminder 7 days before. We install the app with you on one office PC, load a few weeks of your own reports and walk through your first list together. Cancel before day 15 and you pay nothing.
 Does it work with other GPS systems?
 Not today. It reads Verizon Connect Reveal exports only. If you use a different system, tell us which one and we'll let you know honestly whether we can help.
 
 ## Try it on your own Reveal reports
-Free for 14 days, with setup included and no card needed. Questions first? Email, call or text Harris anytime. Start your free trial
+Free for 14 days, with setup included. The trial asks for a card up front: $0 today, first charge on day 15 unless you cancel. Questions first? Email, call or text Harris anytime. Start your free trial
 harris@avellolabs.com Call or text 856-470-6300
 Avello Fleet Insights is an independent product from Avello Labs. It isn't affiliated with or endorsed by Verizon Connect. Verizon Connect and Reveal are trademarks of their owners.
