@@ -26,7 +26,7 @@
   // Visitors from the Fleet Insights page (/?offer=fleet#contact) see the free trial request: only name and email are required.
   var offer = form ? new URLSearchParams(location.search).get("offer") : null;
   var toolOffer = offer === "tool", fleetOffer = offer === "fleet";
-  var thanks = fleetOffer ? "Thanks! We'll email you within 1 business day to set up your free trial."
+  var thanks = fleetOffer ? "Thanks! We'll email you your license code within 1 business day."
                           : "Thanks! We'll email you within 1 business day to pick a time for your call.";
   if (toolOffer || fleetOffer) {
     document.querySelectorAll("[data-offer]").forEach(function (el) { el.hidden = el.getAttribute("data-offer").split(" ").indexOf(offer) < 0; });

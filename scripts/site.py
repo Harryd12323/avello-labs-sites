@@ -212,9 +212,16 @@ def social_tags(text, url):
     desc = _meta(own, "property", "og:description") or _meta(own, "name", "description") or HOME_DESCRIPTION
     basics = {"og:type": "website", "og:site_name": "Avello Labs", "og:title": title, "og:description": desc, "og:url": SITE + url}
     tags = [("property", k, v) for k, v in basics.items() if not _meta(own, "property", k)]
-    # A blog post with a picture (scripts/blogimage.py) shares that picture; every other page shares the logo image.
+    # A blog post with a picture (scripts/blogimage.py) shares that picture. Any other page can name its own 1200x630
+    # picture in its head (<meta name="share:image" content="/assets/..."> plus share:image-alt); the rest share the logo.
     picture = post_image(own)
-    image, alt = (SITE + picture["og"], picture["alt"]) if picture else (OG_IMAGE, OG_IMAGE_ALT)
+    own_image, own_alt = _meta(own, "name", "share:image"), _meta(own, "name", "share:image-alt")
+    if picture:
+        image, alt = SITE + picture["og"], picture["alt"]
+    elif own_image.startswith("/assets/") and own_alt and (ROOT / own_image.strip("/")).exists():
+        image, alt = SITE + own_image, own_alt
+    else:
+        image, alt = OG_IMAGE, OG_IMAGE_ALT
     tags += [("property", "og:image", image), ("property", "og:image:width", "1200"), ("property", "og:image:height", "630"),
              ("property", "og:image:alt", alt), ("name", "twitter:card", "summary_large_image"),
              ("name", "twitter:title", title), ("name", "twitter:description", desc), ("name", "twitter:image", image)]
@@ -286,7 +293,8 @@ def faq_schema(text):
     pairs = [p for b in blocks for p in re.findall(r"<details>\s*<summary>(.*?)</summary>(.*?)</details>", b, re.S)]
 
     def plain(s):
-        return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s)).split())
+        text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s)).split())
+        return re.sub(r" ([,.;:!?)])", r"\1", text)      # "<b>More info</b>, then" -> "More info, then"
 
     data = {"@context": "https://schema.org", "@type": "FAQPage",
             "mainEntity": [{"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}

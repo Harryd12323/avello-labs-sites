@@ -6,7 +6,8 @@
 .fleet-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line-bright);
                      border-radius: var(--radius); background: var(--bg-2); box-shadow: 0 30px 80px -40px color-mix(in srgb, var(--blue-2) 70%, transparent); }
 .fleet-video figcaption { margin-top: .7rem; color: var(--muted); font-size: .88rem; }
-.fleet-trial { margin-top: 1rem; color: var(--muted); font-size: .95rem; }
+.fleet-trial { margin-top: 1rem; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+.fleet-trial a, .fleet-split .checklist a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .fleet-hero .hero-ctas { margin-top: 2rem; }
 
 .fleet-block h2 { max-width: 26ch; }
