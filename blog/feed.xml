@@ -6,7 +6,14 @@
     <description>Practical website, search and AI answer tips for small local businesses.</description>
     <language>en-us</language>
     <atom:link href="https://avellolabs.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 04 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Is my website mobile friendly? A two-minute check on your own phone</title>
+      <link>https://avellolabs.com/blog/is-my-website-mobile-friendly/</link>
+      <guid isPermaLink="true">https://avellolabs.com/blog/is-my-website-mobile-friendly/</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Is my website mobile friendly? Run this two-minute test on your own phone, spot the signs of a failing site, and learn what to fix first.</description>
+    </item>
     <item>
       <title>Google referrals decline local business owners should know about</title>
       <link>https://avellolabs.com/blog/ziff-davis-google-referrals-decline/</link>
