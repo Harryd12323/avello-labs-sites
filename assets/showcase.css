@@ -1,7 +1,10 @@
-/* /styles/: the showcase page. Tiles with a small live demo each, the sample site cards and the notes.
+/* /styles/: the showcase page. The style picker, tiles with a small live demo each, the sample site cards and the notes.
    The effects themselves are in /assets/fx/fx.css. */
-.fx-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1.5rem; }
-.fx-filter[hidden] { display: none; }
+/* The filter and the picker need the script. fx.js (in the head) marks the page fx-on or fx-plain when scripts run,
+   so they show from the first paint and nothing jumps. */
+.fx-filter, .fx-pick { display: none; }
+.fx-on .fx-filter, .fx-plain .fx-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1.5rem; }
+.fx-on .fx-pick, .fx-plain .fx-pick { display: block; }
 .fx-filter-label { color: var(--muted); font-size: .9rem; margin-right: .25rem; }
 .fx-chip { min-height: 44px; padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--line-bright); background: var(--panel); color: var(--muted);
   font-size: .92rem; font-weight: 500; cursor: pointer; }
@@ -86,3 +89,54 @@
 .fx-tile-stage .fx-frames, .fx-tile-stage .fx-frames-pin { height: 100%; }
 .fx-tile-stage .fx-frames-photo { display: none; }
 .fx-tile-stage .fx-frames.is-live .fx-frames-photo { display: block; }
+
+/* ---- View on your phone (wide screens with a mouse only) ---- */
+.fx-qr { display: none; }
+@media (min-width: 66rem) and (hover: hover) {
+  .page-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 3rem; align-items: end; }
+  .page-hero .wrap > * { grid-column: 1; }
+  .page-hero .wrap > .fx-qr { grid-column: 2; grid-row: 1 / span 3; display: flex; align-items: center; gap: 1rem; max-width: 22rem; padding: .9rem;
+    border: 1px solid var(--line-bright); border-radius: var(--radius); background: var(--panel); }
+  .fx-qr img { flex: none; width: 104px; height: 104px; border-radius: 8px; }
+  .fx-qr p { color: var(--muted); font-size: .9rem; }
+  .fx-qr b { display: block; margin-bottom: .2rem; color: var(--text); font-weight: 600; font-size: 1rem; }
+}
+
+/* ---- Which style fits your business? ---- */
+.fx-pick { margin-bottom: 4rem; padding: 1.5rem 1.25rem; border: 1px solid var(--line-bright); border-radius: var(--radius); background: var(--panel); }
+.fx-pick h2 { margin-top: .4rem; }
+.fx-pick-form { display: grid; gap: 1.4rem; margin-top: 1.5rem; }
+.fx-pick fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.fx-pick legend { padding: 0; font-weight: 600; color: var(--text); }
+.fx-pick-opts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
+.fx-pick-opts label { position: relative; display: inline-flex; cursor: pointer; }
+.fx-pick-opts input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.fx-pick-opts span { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--line-bright);
+  background: var(--bg, #070a19); color: var(--muted); font-size: .92rem; font-weight: 500; }
+.fx-pick-opts label:hover span { color: var(--text); border-color: var(--blue); }
+.fx-pick-opts input:checked + span { background: var(--grad-btn); color: var(--btn-ink); border-color: transparent; font-weight: 600; }
+.fx-pick-opts input:focus-visible + span { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.fx-pick-hint { margin-top: .7rem; color: var(--muted); font-size: .88rem; max-width: 44rem; }
+.fx-pick-out { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.fx-pick-wait { color: var(--muted); }
+.fx-pick-h { font-size: 1.15rem; font-weight: 600; }
+.fx-pick-list { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1rem; }
+@media (min-width: 56rem) { .fx-pick-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fx-pick-card { display: flex; flex-direction: column; padding: 1.1rem; border: 1px solid var(--line-bright); border-radius: var(--radius); background: var(--bg, #070a19); }
+.fx-pick-card h4 { font-size: 1.1rem; font-weight: 600; }
+.fx-pick-card p { margin-top: .45rem; color: var(--muted); font-size: .95rem; }
+.fx-pick-card .fx-pick-why { color: var(--text); }
+.fx-pick-card .fx-pick-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; padding-top: 1rem; }
+.fx-pick-site { margin-top: 1.1rem; color: var(--muted); }
+.fx-all-h { margin-bottom: 1.25rem; }
+
+/* ---- How it works ---- */
+.fx-how { margin-top: 5rem; }
+.fx-steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.75rem; }
+@media (min-width: 56rem) { .fx-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fx-steps li { counter-increment: step; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--muted); }
+.fx-steps li::before { content: counter(step); display: grid; place-items: center; width: 2.2rem; height: 2.2rem; margin-bottom: .9rem; border-radius: 50%;
+  background: var(--grad-btn); color: var(--btn-ink); font-weight: 700; }
+.fx-steps b { display: block; margin-bottom: .3rem; color: var(--text); font-weight: 600; font-size: 1.1rem; }
+.fx-todo { padding: 0 .3em; border: 1px dashed var(--cyan); border-radius: 4px; color: var(--cyan); }
+.fx-pick-skip { margin-top: .4rem; color: var(--muted); font-size: .95rem; }

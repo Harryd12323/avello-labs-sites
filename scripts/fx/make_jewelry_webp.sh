@@ -32,12 +32,16 @@ enc() {
 enc "$SRC/hero-wide.png" "$DST/hero-wide.webp" 180000 84 -sharp_yuv
 enc "$SRC/hero-tall.png" "$DST/hero-tall.webp" 180000 84 -sharp_yuv
 
-# turntable: 800px RGBA at 35 KB or less, 400px RGBA at 10 KB or less
+# turntable: 120 frames, 800px RGBA at 30 KB or less (this WebP is only the fallback; make_avif.py makes the
+# AVIF most visitors get, about 9 KB a frame). The tile's small set is every third frame: 40 at 400px, 10 KB or less.
 i=1
-while [ $i -le 40 ]; do
+while [ $i -le 120 ]; do
   n=$(printf '%03d' $i)
-  enc "$SRC/flip/f_$n.png" "$DST/flip/f_$n.webp" 35000 82 -alpha_q 90
-  enc "$SRC/flip/f_$n.png" "$DST/flip-s/f_$n.webp" 10000 80 -alpha_q 85 -resize 400 400
+  enc "$SRC/flip/f_$n.png" "$DST/flip/f_$n.webp" 30000 80 -alpha_q 90
+  if [ $(( (i - 1) % 3 )) -eq 0 ]; then
+    k=$(printf '%03d' $(( (i - 1) / 3 + 1 )))
+    enc "$SRC/flip/f_$n.png" "$DST/flip-s/f_$k.webp" 10000 80 -alpha_q 85 -resize 400 400
+  fi
   i=$((i + 1))
 done
 enc "$SRC/flip-start.png" "$DST/flip-start.webp" 35000 84 -alpha_q 90

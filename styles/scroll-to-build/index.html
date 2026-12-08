@@ -16,6 +16,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<!-- the opening frame, fetched at once so the film has a picture before its script arrives -->
+<link rel="preload" as="image" type="image/avif" href="/assets/fx/img/build/seq/m_001.avif" media="(max-width: 700px)">
+<link rel="preload" as="image" type="image/avif" href="/assets/fx/img/build/seq/d_001.avif" media="(min-width: 701px)">
 <link rel="stylesheet" href="/assets/fx/fx.css">
 <link rel="stylesheet" href="/assets/fx/demo.css">
 <script src="/assets/fx/fx.js"></script>
@@ -24,13 +27,14 @@
 <header class="demo-bar">
   <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
   <p class="demo-bar-note"><b>Demo</b><span> by Avello Labs</span></p>
+  <details class="demo-qr"><summary>View on your phone</summary><div><img src="/assets/fx/qr/scroll-to-build.svg" width="132" height="132" loading="lazy" alt="QR code for this page"><p>Point your phone's camera at the code to open this page there.</p></div></details>
   <a class="demo-bar-cta" href="/#contact">Book a free call</a>
 </header>
 
 <main>
   <section class="fx-frames" data-fx="frames" data-src="/assets/fx/img/build/seq/d_{n}.webp" data-src-mobile="/assets/fx/img/build/seq/m_{n}.webp" data-count="60" data-len="5">
     <div class="fx-frames-pin">
-      <img class="fx-frames-still" src="/assets/fx/img/build/seq/d_060.webp" width="1120" height="630" alt="A finished single-story house at blue hour, its windows glowing warm and the porch light on">
+      <picture><source type="image/avif" srcset="/assets/fx/img/build/seq/d_060.avif"><img class="fx-frames-still" src="/assets/fx/img/build/seq/d_060.webp" width="1120" height="630" alt="A finished single-story house at blue hour, its windows glowing warm and the porch light on"></picture>
       <div class="fx-frames-caps">
         <div class="fx-cap" data-from="0" data-to=".08" data-pos="middle"><p class="d-kicker">Style demo</p><h1>Scroll to build</h1><p>Scroll down slowly. The house goes up as you go.</p></div>
         <div class="fx-cap" data-from=".14" data-to=".33" data-pos="bottom"><h2>Walls up.</h2><p>It's a short film cut into still pictures. Scrolling picks which one you see.</p></div>

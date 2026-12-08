@@ -24,6 +24,7 @@
 <header class="demo-bar">
   <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
   <p class="demo-bar-note"><b>Demo site</b>, not a real business</p>
+  <details class="demo-qr"><summary>View on your phone</summary><div><img src="/assets/fx/qr/jeweler.svg" width="132" height="132" loading="lazy" alt="QR code for this page"><p>Point your phone's camera at the code to open this page there.</p></div></details>
   <a class="demo-bar-cta" href="/#contact">Book a free call</a>
 </header>
 
@@ -36,7 +37,9 @@
     <div class="fx-mask-pin">
       <div class="fx-mask-clip">
         <picture>
+          <source type="image/avif" media="(max-width: 700px)" srcset="/assets/fx/img/jewelry/hero-tall.avif">
           <source media="(max-width: 700px)" srcset="/assets/fx/img/jewelry/hero-tall.webp">
+          <source type="image/avif" srcset="/assets/fx/img/jewelry/hero-wide.avif">
           <img class="fx-mask-img" src="/assets/fx/img/jewelry/hero-wide.webp" alt="A gold ring with a blue sapphire, lit by one beam of light on a dark surface">
         </picture>
         <div class="fx-mask-shade"></div>
@@ -63,15 +66,15 @@
     </div>
   </section>
 
-  <section id="stone" class="fx-frames" data-fx="frames" data-src="/assets/fx/img/jewelry/flip/f_{n}.webp" data-count="40" data-fit="contain" data-zoom=".66" data-bg="#0c1730,#2a0d1c" data-len="2.5"
+  <section id="stone" class="fx-frames" data-fx="frames" data-src="/assets/fx/img/jewelry/flip/f_{n}.webp" data-count="120" data-smooth data-drag data-fit="contain" data-zoom=".66" data-bg="#0c1730,#2a0d1c" data-len="2.5"
            data-alt="A gold ring turning. Its stone changes from blue sapphire to red ruby halfway round.">
     <div class="fx-frames-pin">
       <div class="d-stills">
-        <img src="/assets/fx/img/jewelry/flip-start.webp" width="800" height="800" loading="lazy" alt="A gold ring with a blue sapphire">
-        <img src="/assets/fx/img/jewelry/flip-end.webp" width="800" height="800" loading="lazy" alt="The same gold ring with a red ruby">
+        <picture><source type="image/avif" srcset="/assets/fx/img/jewelry/flip-start.avif"><img src="/assets/fx/img/jewelry/flip-start.webp" width="800" height="800" loading="lazy" alt="A gold ring with a blue sapphire"></picture>
+        <picture><source type="image/avif" srcset="/assets/fx/img/jewelry/flip-end.avif"><img src="/assets/fx/img/jewelry/flip-end.webp" width="800" height="800" loading="lazy" alt="The same gold ring with a red ruby"></picture>
       </div>
       <div class="fx-frames-caps">
-        <div class="fx-cap" data-from="0" data-to=".4" data-pos="top"><p class="d-kicker">Your stone</p><h2>Sapphire.</h2><p>Deep blue, set in yellow gold.</p></div>
+        <div class="fx-cap" data-from="0" data-to=".4" data-pos="top"><p class="d-kicker">Your stone</p><h2>Sapphire.</h2><p>Deep blue, set in yellow gold. Scroll or drag to turn it.</p></div>
         <div class="fx-cap" data-from=".6" data-pos="bottom"><h2>Or ruby.</h2><p>The same setting, made for the stone you choose.</p></div>
       </div>
     </div>
@@ -85,14 +88,14 @@
     </div>
     <div class="fx-cc" data-fx="curved-carousel" data-label="Recent pieces. Use the left and right arrow keys to turn it.">
       <ul class="fx-cc-list">
-        <li><img src="/assets/fx/img/jewelry/pieces/p_01.webp" width="640" height="800" loading="lazy" alt="A diamond solitaire ring in yellow gold"><span>Solitaire in yellow gold</span></li>
-        <li><img src="/assets/fx/img/jewelry/pieces/p_02.webp" width="640" height="800" loading="lazy" alt="A blue sapphire ring in white gold"><span>Sapphire in white gold</span></li>
-        <li><img src="/assets/fx/img/jewelry/pieces/p_03.webp" width="640" height="800" loading="lazy" alt="A ruby ring in rose gold"><span>Ruby in rose gold</span></li>
-        <li><img src="/assets/fx/img/jewelry/pieces/p_04.webp" width="640" height="800" loading="lazy" alt="A gold cluster ring with an oval center stone ringed by smaller stones"><span>Halo cluster ring</span></li>
-        <li><img src="/assets/fx/img/jewelry/pieces/p_05.webp" width="640" height="800" loading="lazy" alt="A woven yellow gold ring set with diamonds"><span>Woven gold ring</span></li>
-        <li><img src="/assets/fx/img/jewelry/pieces/p_06.webp" width="640" height="800" loading="lazy" alt="A stone-set band in an open ring box"><span>Eternity band, boxed</span></li>
-        <li><img src="/assets/fx/img/jewelry/pieces/p_07.webp" width="640" height="800" loading="lazy" alt="Three loose diamonds in different cuts"><span>Loose diamonds</span></li>
-        <li><img src="/assets/fx/img/jewelry/pieces/p_08.webp" width="640" height="800" loading="lazy" alt="A loose ruby, sapphire and emerald"><span>Colored stones</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces/p_01.avif"><img src="/assets/fx/img/jewelry/pieces/p_01.webp" width="640" height="800" loading="lazy" alt="A diamond solitaire ring in yellow gold"></picture><span>Solitaire in yellow gold</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces/p_02.avif"><img src="/assets/fx/img/jewelry/pieces/p_02.webp" width="640" height="800" loading="lazy" alt="A blue sapphire ring in white gold"></picture><span>Sapphire in white gold</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces/p_03.avif"><img src="/assets/fx/img/jewelry/pieces/p_03.webp" width="640" height="800" loading="lazy" alt="A ruby ring in rose gold"></picture><span>Ruby in rose gold</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces/p_04.avif"><img src="/assets/fx/img/jewelry/pieces/p_04.webp" width="640" height="800" loading="lazy" alt="A gold cluster ring with an oval center stone ringed by smaller stones"></picture><span>Halo cluster ring</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces/p_05.avif"><img src="/assets/fx/img/jewelry/pieces/p_05.webp" width="640" height="800" loading="lazy" alt="A woven yellow gold ring set with diamonds"></picture><span>Woven gold ring</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces/p_06.avif"><img src="/assets/fx/img/jewelry/pieces/p_06.webp" width="640" height="800" loading="lazy" alt="A stone-set band in an open ring box"></picture><span>Eternity band, boxed</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces/p_07.avif"><img src="/assets/fx/img/jewelry/pieces/p_07.webp" width="640" height="800" loading="lazy" alt="Three loose diamonds in different cuts"></picture><span>Loose diamonds</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces/p_08.avif"><img src="/assets/fx/img/jewelry/pieces/p_08.webp" width="640" height="800" loading="lazy" alt="A loose ruby, sapphire and emerald"></picture><span>Colored stones</span></li>
       </ul>
     </div>
   </section>

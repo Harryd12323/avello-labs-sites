@@ -71,6 +71,34 @@ So far these are used in test stills only. Nothing from them is on the site yet.
 | Diamond ring (Solitaire) | Jp Mamuse | BlenderKit free | Royalty free | No | jewelry (spare) | https://www.blenderkit.com/get-blenderkit/f46e3b3a-11a1-4125-a386-9ced5b787f88/ | `blenderkit/diamond_ring_solitaire/` |
 | Diamond Ring | Deep Sea | BlenderKit free | Royalty free | No | jewelry test | https://www.blenderkit.com/get-blenderkit/7d40de0e-85c8-476c-a295-ba04e2025409/ | `blenderkit/diamond_ring_deepsea/` |
 
+## Added for the three newer sample sites (2026-12-07)
+
+Fetched by `scripts/fx/fetch_assets.py` like the rest. Used by `real_spa.py` (/styles/med-spa/), `real_restaurant.py`
+(/styles/restaurant/) and `real_garden.py` (/styles/landscaper/).
+
+**CC-BY, credited in the footer of /styles/restaurant/ and in the /styles/ fine print:**
+
+| Asset | Author | Licence | Used for | Source | Local folder |
+| --- | --- | --- | --- | --- | --- |
+| "Pizza Margherita" | yoshimura.manufacturing (https://sketchfab.com/yoshimura.manufacturing) | CC-BY 4.0 | restaurant table, menu 1 | https://sketchfab.com/3d-models/pizza-margherita-058dc197d2b5417a8f178cca22324442 | `sketchfab/pizza_margherita/` |
+| "Pizza" | Rigsters (https://sketchfab.com/rigsters) | CC-BY 4.0 | restaurant menu 4 | https://sketchfab.com/3d-models/pizza-40d50989fec1460f8838b608d999ccd0 | `sketchfab/pizza_rigsters/` |
+| "Scan 2023-04-21T20:29:16.075Z" (spaghetti with clams) | EGFoodScans (https://sketchfab.com/Exuberance1323) | CC-BY 4.0 | restaurant table, menu 2. Its notched bowl rim is cut away and the food set into BlenderKit's free "White Soup Dish/Plate" (Calebe Moreira, royalty free) | https://sketchfab.com/3d-models/scan-2023-04-21t202916075z-d6a37390d8684a95954430dbb50f9046 | `sketchfab/pasta_vongole/` |
+| "Melon plate" | alban (https://sketchfab.com/alban) | CC-BY 4.0 | restaurant table, menu 3 | https://sketchfab.com/3d-models/melon-plate-3502e3ee9af04429beb345bc998626a8 | `sketchfab/melon_plate/` |
+| "Cannoli" | jtressle (https://sketchfab.com/jtressle) | CC-BY 4.0 | restaurant table, menu 6 | https://sketchfab.com/3d-models/cannoli-ce72b7cb24f04cf4879c76fcf1cdd674 | `sketchfab/cannoli/` |
+| "Focaccia" | krchlo (https://sketchfab.com/krchlo) | CC-BY 4.0 | restaurant table, menu 5 | https://sketchfab.com/3d-models/focaccia-5787ed1f965e436b96c5bb5fc95eb4a7 | `sketchfab/focaccia/` |
+
+**BlenderKit free plan (royalty free, no credit needed; the bathrobe is CC0). Model files stay out of git:**
+Serum Bottle (3D Modeler), Cosmetics jar (Shahzad Khan), Glass Pump Bottle (Deep Sea), Rolled towels-02 and Towel and
+stones and candles (jhon maycon), Candle Glass Recip (Daniel Quaresma), Parabolic vase with orchid (Duy Ngo): all used
+in the med spa pictures. White Soup Dish/Plate (Calebe Moreira) is the pasta's plate in the restaurant pictures. Downloaded but not used: white plate deep (Blendkit Community), Modern Fluted Marble Reception Desk (GoldFish CG), Bathrobe
+(Alexander Handjiev), Round Mirror (Jan Hecl). Folders: `blenderkit/<name>/`, ids in `fetch_assets.py`.
+
+**Poly Haven (CC0, no credit needed), folders `polyhaven/<name>/`:**
+- Med spa: models ceramic_vase_02, wooden_bowl_02; textures white_oak_veneer, beige_wall_001; skies en_suite, ferndale_studio_06.
+- Restaurant: models wine_bottles_01, brass_candleholders, brass_goblets, carved_wooden_plate, wooden_cutting_board; texture wood_table_worn; sky comfy_cafe.
+- Garden: models tree_small_02, calathea_orbifolia_01, flower_gazania, flower_ursinia, periwinkle_plant, grass_medium_01, weed_plant_02, dandelion_01, grass_medium_02, outdoor_table_chair_set_01, potted_plant_01, potted_plant_02, painted_wooden_bench, planter_box_01, watering_can_metal_01, boulder_01; textures brown_mud_dry, red_brick_03, concrete_pavers, brown_mud_leaves_01, grass_ground; sky greenwich_park_02.
+- Downloaded but not used: grass_bermuda_01 (rendered black), shrub_01 to shrub_04, jacaranda_tree, planter_pot_clay, trowel_01, rock_moss_set_01, stone_fire_pit, lemon, wooden_bowl_01, dining_chair_02, ceramic_vase_01, ceramic_vase_03, modern_arm_chair_01, side_table_01, textures marble_01 (for the spa), white_plaster_02, waffle_pique_cotton, gingham_check, forest_ground_05, skies garden_nook, medieval_cafe, fireplace, bathroom.
+
 ## Other candidates from the search, not downloaded (2026-12-07)
 
 Some rows below were downloaded after this list was made; the table above is the record of what is on disk.

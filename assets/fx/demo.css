@@ -1,4 +1,4 @@
-/* Style demos: the standalone pages under /styles/ (one full demo per effect, and three sample sites for
+/* Style demos: the standalone pages under /styles/ (one full demo per effect, and six sample sites for
    invented businesses). They have their own look, so they don't use site.css. Effects: fx.css. Phone first. */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -28,6 +28,17 @@ body.demo {
 .demo-bar-note b { color: #e8ecf7; font-weight: 600; }
 .demo-bar-cta { min-height: 34px !important; padding: 0 14px; border-radius: 999px; font-weight: 700; color: #061325 !important;
   background: linear-gradient(135deg, #4d74f2 0%, #62aff9 55%, #22d3ee 100%); }
+/* "View on your phone": a QR code for this page, on wide screens with a mouse only. */
+.demo-qr { display: none; position: relative; }
+@media (min-width: 900px) and (hover: hover) { .demo-qr { display: block; } }
+.demo-qr summary { display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #2b386c; color: #e8ecf7;
+  cursor: pointer; list-style: none; white-space: nowrap; }
+.demo-qr summary::-webkit-details-marker { display: none; }
+.demo-qr summary:hover, .demo-qr[open] summary { border-color: #62aff9; }
+.demo-qr > div { position: absolute; right: 0; top: calc(100% + 10px); width: 164px; padding: 16px; border-radius: 12px; background: #fff; color: #061325;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .45); text-align: center; }
+.demo-qr img { display: block; width: 132px; height: 132px; }
+.demo-qr p { margin: 8px 0 0; font-size: .78rem; line-height: 1.3; color: #061325; }
 @media (max-width: 520px) { .demo-bar { gap: 6px; font-size: .74rem; } .demo-bar-note span, .demo-bar-back span { display: none; }
   .demo-bar-note { white-space: normal; line-height: 1.2; } .demo-bar-cta { padding: 0 11px; } }
 
@@ -35,6 +46,8 @@ body.demo {
 .d-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 26px; border-radius: 999px;
   background: var(--fx-accent); color: var(--fx-accent-ink); border: 2px solid var(--fx-accent); font: 700 1rem/1.2 var(--font-b);
   text-decoration: none; cursor: pointer; }
+/* links inherit their color on these pages, so a filled button inside a sample page has to ask for its own ink */
+.demo main a.d-btn:not(.ghost) { color: var(--fx-accent-ink); }
 .d-btn:hover { filter: brightness(1.08); }
 .d-btn.ghost { background: transparent; color: inherit; border-color: color-mix(in srgb, currentColor 45%, transparent); }
 .d-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.6rem; }
@@ -92,17 +105,17 @@ figure { margin: 0; }
 /* Carousel */
 .d-cc { padding: 0 0 4vh; }
 /* Product flip: the picture is fitted inside the screen, so keep the words clear of it */
-.fx-frames[data-fit="contain"].is-live .fx-cap[data-pos="top"] { text-align: center; }
-.fx-frames[data-fit="contain"].is-live .fx-cap[data-pos="bottom"] { text-align: center; bottom: max(9vh, 60px); }
+.fx-on .fx-frames:not(.fx-failed)[data-fit="contain"] .fx-cap[data-pos="top"] { text-align: center; }
+.fx-on .fx-frames:not(.fx-failed)[data-fit="contain"] .fx-cap[data-pos="bottom"] { text-align: center; bottom: max(9vh, 60px); }
 .fx-frames[data-fit="contain"] .fx-cap p { margin-left: auto; margin-right: auto; }
 .d-stills { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; max-width: 46rem; margin: 0 auto; padding: 24px 16px 0; }
-.fx-frames.is-live .d-stills { display: none; }
+.fx-on .fx-frames:not(.fx-failed) .d-stills { display: none; }
 .d-stills img { display: block; width: 100%; height: auto; border-radius: 16px; }
-.d-stills img:first-child { background: #0c1730; }
-.d-stills img:last-child { background: #2a0d1c; }
+.d-stills picture:first-child img { background: #0c1730; }
+.d-stills picture:last-child img { background: #2a0d1c; }
 /* Camera build: with motion off, the photo follows the still camera */
 .fx-frames-photo { max-height: 80vh; object-fit: cover; }
-.fx-frames.is-live .fx-frames-photo { max-height: none; }
+.fx-on .fx-frames:not(.fx-failed) .fx-frames-photo { max-height: none; }
 /* Tunnel */
 .fx-tunnel-end h2 { font-size: clamp(2rem, 8vw, 4rem); }
 .fx-tunnel-end p { margin-top: .7rem; color: var(--fx-muted); }
@@ -206,3 +219,54 @@ body.theme-contractor { --fx-bg: #101010; --fx-text: #f5f5f2; --fx-muted: #b4b4a
 .theme-contractor .fx-cc-panel, .theme-contractor .fx-cc-list li { border-radius: 4px; }
 .theme-contractor .s-cols > div { border-left: 4px solid var(--fx-accent); padding-left: 1rem; }
 .c-stripe { height: 14px; background: repeating-linear-gradient(-45deg, #ffc21a 0 18px, #111 18px 36px); }
+
+/* ---------- Sample site 4: the skin studio (calm: warm white, sage green, a quiet classical serif, soft corners) ---------- */
+body.theme-spa { --fx-bg: #f5f2eb; --fx-text: #26352e; --fx-muted: #5d6b63; --fx-accent: #4f7361; --fx-accent-ink: #fff; --fx-panel: #ebe6da;
+  --line: rgba(38, 53, 46, .16);
+  --font-h: "Marcellus", ui-serif, Georgia, serif; --font-b: "Jost", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.theme-spa h1, .theme-spa h2, .theme-spa h3 { font-weight: 400; letter-spacing: 0; }
+.theme-spa .s-brand { letter-spacing: .2em; text-transform: uppercase; font-size: 1.05rem; }
+.theme-spa .d-kicker { letter-spacing: .24em; font-weight: 600; }
+.theme-spa .d-btn { letter-spacing: .06em; font-weight: 600; padding: 13px 28px; }
+.theme-spa .fx-mask-shade { background: linear-gradient(180deg, rgba(245, 242, 235, .5), rgba(245, 242, 235, 0) 45%); }
+@media (min-width: 900px) { .theme-spa .fx-mask-shade { background: linear-gradient(90deg, rgba(245, 242, 235, .55), rgba(245, 242, 235, 0) 55%); } }
+.theme-spa .fx-mask-copy h1 { font-size: clamp(2.6rem, 10vw, 5.2rem); font-weight: 400; line-height: 1.02; text-shadow: none; }
+.theme-spa .s-sec h2 { font-size: clamp(2.2rem, 8vw, 3.8rem); }
+.theme-spa .s-cols > div { border-top: 1px solid rgba(79, 115, 97, .45); padding-top: 1.2rem; }
+.theme-spa .fx-cc-panel, .theme-spa .fx-cc-list li { border-radius: 120px 120px 14px 14px; }
+.theme-spa .fx-cc-panel span, .theme-spa .fx-cc-list span { font-family: var(--font-h); font-size: 1.1rem; font-weight: 400; }
+.theme-spa .fx-cap h2 { font-size: clamp(2.2rem, 8vw, 4rem); font-weight: 400; text-shadow: none; }
+.theme-spa .fx-cap p { text-shadow: none; }
+.theme-spa .d-stills picture:first-child img { background: #efe6d6; }
+.theme-spa .d-stills picture:last-child img { background: #dfeae3; }
+
+/* ---------- Sample site 5: the trattoria (warm and bold: near black, cream, tomato red, a fat display serif) ---------- */
+body.theme-restaurant { --fx-bg: #15100c; --fx-text: #f6ecdd; --fx-muted: #c2b3a0; --fx-accent: #e2532e; --fx-accent-ink: #fff; --fx-panel: #211914;
+  --font-h: "DM Serif Display", ui-serif, Georgia, serif; --font-b: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.theme-restaurant h1, .theme-restaurant h2, .theme-restaurant h3 { font-weight: 400; letter-spacing: -.01em; }
+.theme-restaurant .s-brand { font-size: 1.3rem; }
+.theme-restaurant .b-hero::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(21, 16, 12, .7), rgba(21, 16, 12, 0) 55%); }
+@media (min-width: 900px) { .theme-restaurant .b-hero::after { background: linear-gradient(90deg, rgba(21, 16, 12, .78), rgba(21, 16, 12, 0) 58%); } }
+.theme-restaurant .b-hero-copy { z-index: 1; }
+.theme-restaurant .d-btn { border-radius: 6px; }
+.theme-restaurant .fx-pinch-card { border: 1px solid rgba(246, 236, 221, .14); border-radius: 10px; }
+.theme-restaurant .fx-pinch-body h3 { font-size: 1.7rem; }
+.r-tag { display: inline-block; margin-bottom: .5rem; color: var(--fx-accent); font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.r-band { background: #1d1510; }
+.theme-restaurant .d-reveal .fx-reveal { border-radius: 10px; box-shadow: 0 22px 60px rgba(0, 0, 0, .5); }
+
+/* ---------- Sample site 6: the landscaper (fresh and bold: deep green, cream, lime, a round heavy sans) ---------- */
+body.theme-garden { --fx-bg: #0f2318; --fx-text: #f3f1e4; --fx-muted: #b5c2b0; --fx-accent: #c3e06a; --fx-accent-ink: #10230f; --fx-panel: #173223;
+  --font-h: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; --font-b: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.theme-garden h1, .theme-garden h2, .theme-garden h3 { font-weight: 800; letter-spacing: -.025em; }
+.theme-garden .s-brand { font-weight: 800; font-size: 1.3rem; }
+.theme-garden .d-btn { font-weight: 800; }
+.theme-garden .fx-cap h1, .theme-garden .fx-cap h2 { font-size: clamp(2.5rem, 10.5vw, 5.4rem); line-height: 1; }
+.theme-garden .s-sec h2 { font-size: clamp(2.4rem, 9.5vw, 4.4rem); }
+.theme-garden .d-reveal .fx-reveal { border-radius: 28px; }
+.theme-garden .fx-cc-panel, .theme-garden .fx-cc-list li { border-radius: 22px; }
+.theme-garden .s-cols > div { background: var(--fx-panel); border-radius: 20px; padding: 1.3rem; }
+.theme-garden .s-cols { margin-top: 3rem; }
+.theme-garden .s-nav, .theme-garden .s-nav a { text-shadow: 0 1px 10px rgba(0, 0, 0, .75), 0 0 2px rgba(0, 0, 0, .6); }
+@media (max-width: 520px) { .theme-restaurant .b-hero .d-btn { padding: 12px 16px; } .theme-restaurant .b-hero .d-actions { flex-wrap: nowrap; gap: 10px; } }

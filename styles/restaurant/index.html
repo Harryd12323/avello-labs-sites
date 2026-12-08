@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- A standalone style demo: its own look, no shared header or footer, so site.py sync leaves it alone.
+     Kept out of search (noindex) and out of the sitemap; /styles/ is the page people should land on. -->
+<meta name="avello-standalone" content="style-demo">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'; form-action 'none'">
+<title>Warm Restaurant Sample Site | Avello Labs</title>
+<meta name="description" content="A sample site for an invented trattoria, built to show a warm, bold style: soft fade ups, menu cards that squish as you scroll, and a table you set with a wipe.">
+<link rel="canonical" href="https://avellolabs.com/styles/restaurant/">
+<link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="/assets/fx/fx.css">
+<link rel="stylesheet" href="/assets/fx/demo.css">
+<script src="/assets/fx/fx.js"></script>
+</head>
+<body class="demo theme-restaurant">
+<header class="demo-bar">
+  <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
+  <p class="demo-bar-note"><b>Demo site</b>, not a real business</p>
+  <details class="demo-qr"><summary>View on your phone</summary><div><img src="/assets/fx/qr/restaurant.svg" width="132" height="132" loading="lazy" alt="QR code for this page"><p>Point your phone's camera at the code to open this page there.</p></div></details>
+  <a class="demo-bar-cta" href="/#contact">Book a free call</a>
+</header>
+
+<nav class="s-nav" aria-label="Sample site">
+  <a class="s-brand" href="#top">Trattoria Montebrina</a>
+  <ul class="s-links"><li><a href="#menu">Menu</a></li><li><a href="#table">Your table</a></li><li><a href="#visit">Reserve</a></li></ul>
+</nav>
+<main id="top" data-fx="fade-up">
+  <section class="b-hero">
+    <picture>
+          <source type="image/avif" media="(max-width: 700px), (orientation: portrait) and (max-width: 1100px)" srcset="/assets/fx/img/restaurant/hero-tall.avif">
+          <source media="(max-width: 700px), (orientation: portrait) and (max-width: 1100px)" srcset="/assets/fx/img/restaurant/hero-tall.webp">
+          <source type="image/avif" srcset="/assets/fx/img/restaurant/hero-wide.avif">
+          <img class="b-hero-img" src="/assets/fx/img/restaurant/hero-wide.webp" alt="A candlelit wooden table set with a margherita pizza, pasta with clams, melon and ham, focaccia, cannoli and a bottle of red wine">
+        </picture>
+    <div class="b-hero-copy">
+      <p class="d-kicker fx-rise">Wood fire and slow sauce</p>
+      <h1 class="fx-rise">Pull up a chair.</h1>
+      <p class="d-lede fx-rise">Pizza from the wood oven, pasta made that morning, and a table that's yours for the evening.</p>
+      <div class="d-actions fx-rise"><a class="d-btn" href="#visit">Reserve a table</a><a class="d-btn ghost" href="#menu">See the menu</a></div>
+    </div>
+  </section>
+
+  <section id="menu" class="s-sec">
+    <div class="d-wrap s-head">
+      <p class="d-kicker fx-up">The menu</p>
+      <h2 class="fx-up">Six things we're proud of.</h2>
+      <p class="s-lede fx-up">Scroll quickly and the cards squeeze like fresh dough.</p>
+    </div>
+    <div class="d-pinch" data-fx="pinch-scroll">
+      <ul class="fx-pinch-list">
+      <li class="fx-pinch-card">
+        <picture><source type="image/avif" srcset="/assets/fx/img/restaurant/menu/m_01.avif"><img src="/assets/fx/img/restaurant/menu/m_01.webp" width="800" height="600" loading="lazy" alt="A wood-fired margherita pizza with basil leaves"></picture>
+        <div class="fx-pinch-body"><span class="r-tag">From the oven</span><h3>Margherita</h3><p>Tomato, mozzarella and basil on a blistered crust.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <picture><source type="image/avif" srcset="/assets/fx/img/restaurant/menu/m_02.avif"><img src="/assets/fx/img/restaurant/menu/m_02.webp" width="800" height="600" loading="lazy" alt="A white bowl of spaghetti with clams and parsley"></picture>
+        <div class="fx-pinch-body"><span class="r-tag">Pasta</span><h3>Spaghetti with clams</h3><p>Garlic, parsley and a splash of white wine.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <picture><source type="image/avif" srcset="/assets/fx/img/restaurant/menu/m_03.avif"><img src="/assets/fx/img/restaurant/menu/m_03.webp" width="800" height="600" loading="lazy" alt="Slices of melon with cured ham and cherry tomatoes on a white plate"></picture>
+        <div class="fx-pinch-body"><span class="r-tag">To start</span><h3>Melon and cured ham</h3><p>Ripe melon, thin ham and a few tomatoes.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <picture><source type="image/avif" srcset="/assets/fx/img/restaurant/menu/m_04.avif"><img src="/assets/fx/img/restaurant/menu/m_04.webp" width="800" height="600" loading="lazy" alt="A pizza topped with prosciutto and rocket leaves on a wooden board"></picture>
+        <div class="fx-pinch-body"><span class="r-tag">From the oven</span><h3>Prosciutto and rocket</h3><p>Ham and peppery leaves, added after the bake.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <picture><source type="image/avif" srcset="/assets/fx/img/restaurant/menu/m_05.avif"><img src="/assets/fx/img/restaurant/menu/m_05.webp" width="800" height="600" loading="lazy" alt="A round focaccia topped with tomatoes, green olives and herbs"></picture>
+        <div class="fx-pinch-body"><span class="r-tag">For the table</span><h3>Focaccia</h3><p>Olives, tomatoes and herbs, baked each afternoon.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <picture><source type="image/avif" srcset="/assets/fx/img/restaurant/menu/m_06.avif"><img src="/assets/fx/img/restaurant/menu/m_06.webp" width="800" height="600" loading="lazy" alt="A cannolo dipped in chocolate and pistachio, dusted with sugar"></picture>
+        <div class="fx-pinch-body"><span class="r-tag">To finish</span><h3>Cannoli</h3><p>Crisp shells filled to order, dipped in pistachio.</p></div>
+      </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="table" class="s-sec r-band">
+    <div class="d-wrap s-head">
+      <p class="d-kicker fx-up">Your table</p>
+      <h2 class="fx-up">Candles lit. Now the food.</h2>
+      <p class="s-lede fx-up">Run your mouse or a finger across the table and dinner arrives.</p>
+    </div>
+    <figure class="d-reveal fx-up">
+      <div class="fx-reveal" data-fx="cursor-reveal" data-slider-label="Slide to compare the table before and after dinner is served">
+        <picture><source type="image/avif" srcset="/assets/fx/img/restaurant/reveal/after-s.avif 800w, /assets/fx/img/restaurant/reveal/after.avif 1600w" sizes="(max-width: 700px) 100vw, 900px"><img class="fx-reveal-under" src="/assets/fx/img/restaurant/reveal/after.webp" srcset="/assets/fx/img/restaurant/reveal/after-s.webp 800w, /assets/fx/img/restaurant/reveal/after.webp 1600w" sizes="(max-width: 700px) 100vw, 900px" width="1600" height="1200" loading="lazy" alt="The same table with pizza, pasta, melon and ham, focaccia and cannoli served"></picture>
+        <picture><source type="image/avif" srcset="/assets/fx/img/restaurant/reveal/before-s.avif 800w, /assets/fx/img/restaurant/reveal/before.avif 1600w" sizes="(max-width: 700px) 100vw, 900px"><img class="fx-reveal-top" src="/assets/fx/img/restaurant/reveal/before.webp" srcset="/assets/fx/img/restaurant/reveal/before-s.webp 800w, /assets/fx/img/restaurant/reveal/before.webp 1600w" sizes="(max-width: 700px) 100vw, 900px" width="1600" height="1200" loading="lazy" alt="A dark wooden table with a bottle of red wine and two lit candles, waiting for dinner"></picture>
+      </div>
+    </figure>
+  </section>
+
+  <section id="visit" class="s-sec">
+    <div class="d-wrap s-visit">
+      <div>
+        <p class="d-kicker fx-up">Reserve</p>
+        <h2 class="fx-up">Come hungry. Stay late.</h2>
+        <p class="s-lede fx-up">We hold a few tables for walk-ins every night. For a group, call ahead and we'll push some together.</p>
+        <div class="d-actions fx-up"><a class="d-btn" href="#visit">Reserve a table</a></div>
+      </div>
+      <address class="fx-up">
+        <b>Trattoria Montebrina</b>5 Placeholder Square<br>Sampletown
+        <b>Open</b>Wednesday to Sunday, evenings
+        <b>Call</b>(555) 010-0128
+      </address>
+    </div>
+  </section>
+  <div class="s-foot"><div class="d-wrap">
+    <p>Trattoria Montebrina is an invented name. This is a sample site, so the address, phone number and buttons above don't go anywhere.</p>
+    <p>Styles used on this page: <a href="/styles/fade-up/">fade ups</a>, <a href="/styles/pinch-scroll/">pinch scroll</a> and <a href="/styles/cursor-reveal/">cursor reveal</a>.</p>
+  </div></div>
+</main>
+
+<footer class="d-cta">
+  <div class="d-wrap">
+    <h2>Want your site to feel like this?</h2>
+    <p>Montebrina is a sample we built to show a warm, bold style. Book a free 20-minute call, tell us about your business, and we'll suggest what would suit it.</p>
+    <div class="d-actions">
+      <a class="d-btn" href="/#contact">Book a free call</a>
+      <a class="d-btn ghost" href="/styles/">See all styles</a>
+    </div>
+    <p class="d-small">Trattoria Montebrina is not a real business. The pictures are our own 3D renders, not photos of a real business. Built by <a href="/">Avello Labs</a>.</p>
+    <p class="d-small">Food scan credits: this work is based on <a href="https://sketchfab.com/3d-models/pizza-margherita-058dc197d2b5417a8f178cca22324442" rel="noopener">"Pizza Margherita"</a> by <a href="https://sketchfab.com/yoshimura.manufacturing" rel="noopener">yoshimura.manufacturing</a>, <a href="https://sketchfab.com/3d-models/pizza-40d50989fec1460f8838b608d999ccd0" rel="noopener">"Pizza"</a> by <a href="https://sketchfab.com/rigsters" rel="noopener">Rigsters</a>, <a href="https://sketchfab.com/3d-models/scan-2023-04-21t202916075z-d6a37390d8684a95954430dbb50f9046" rel="noopener">"Scan 2023-04-21T20:29:16.075Z"</a> by <a href="https://sketchfab.com/Exuberance1323" rel="noopener">EGFoodScans</a>, <a href="https://sketchfab.com/3d-models/melon-plate-3502e3ee9af04429beb345bc998626a8" rel="noopener">"Melon plate"</a> by <a href="https://sketchfab.com/alban" rel="noopener">alban</a>, <a href="https://sketchfab.com/3d-models/cannoli-ce72b7cb24f04cf4879c76fcf1cdd674" rel="noopener">"Cannoli"</a> by <a href="https://sketchfab.com/jtressle" rel="noopener">jtressle</a> and <a href="https://sketchfab.com/3d-models/focaccia-5787ed1f965e436b96c5bb5fc95eb4a7" rel="noopener">"Focaccia"</a> by <a href="https://sketchfab.com/krchlo" rel="noopener">krchlo</a>, each licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>. The scans were resized and relit.</p>
+  </div>
+</footer>
+</body>
+</html>

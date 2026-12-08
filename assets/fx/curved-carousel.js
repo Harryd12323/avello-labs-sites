@@ -9,7 +9,7 @@ FX.effects["curved-carousel"] = function (root, FX) {
   var mini = FX.mini(root), el = FX.el;
   var items = [].slice.call(list.children).map(function (li) {
     var im = li.querySelector("img"), s = li.querySelector("span");
-    return { src: im.getAttribute("src"), alt: im.alt, title: s ? s.textContent : "" };
+    return { src: FX.pic(im.getAttribute("src")), alt: im.alt, title: s ? s.textContent : "" };
   });
   if (items.length < 3) return;
 

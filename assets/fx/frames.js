@@ -4,10 +4,11 @@
    Settings on the element: data-src="/path/f_{n}.webp" (plus data-src-mobile, data-src-mini), data-count
    (plus data-count-mini), data-len (how many screens of scrolling), data-auto (mini: milliseconds per pass).
    data-zoom=".72" draws the picture smaller on wide screens (fit "contain" only), leaving room for the words.
+   data-smooth eases toward the frame you scrolled to and blends neighboring frames, so a turn reads as one motion;
+   data-drag (with data-smooth) also lets a sideways drag or swipe turn it, with a little coasting after you let go.
    data-alt describes the moving picture for screen readers (otherwise the still picture's alt is used).
-   Optional ending (the camera demo): data-end=".8" plays the frames over the first 80% of the scroll; a
-   .fx-frames-flash element (data-flash="from,full,hold,gone", data-lens="x,y" as parts of the picture, plus
-   data-lens-mobile) grows out of that point to white, then clears onto .fx-frames-photo.
+   Optional ending (the camera demo): data-end=".8" plays the frames over the first 80% of the scroll, then the
+   picture simply fades to .fx-frames-photo.
    Words: any child with data-from / data-to (0 to 1) fades in for that part of the scroll.
    Plain version: the still pictures and the words, as written in the page. */
 FX.effects.frames = function (root, FX) {
@@ -15,7 +16,7 @@ FX.effects.frames = function (root, FX) {
   if (FX.plain) return;
   var pin = root.querySelector(".fx-frames-pin"), d = root.dataset, mini = FX.mini(root);
   var phone = window.innerWidth <= 700;
-  var tpl = (mini && d.srcMini) || (phone && d.srcMobile) || d.src;
+  var tpl = FX.pic((mini && d.srcMini) || (phone && d.srcMobile) || d.src);
   var count = +((mini && d.countMini) || d.count) || 0;
   if (!pin || !tpl || !count) return;
   var contain = d.fit === "contain";
@@ -37,10 +38,8 @@ FX.effects.frames = function (root, FX) {
   });
   var FADE = 0.04;
 
-  // The optional flash and photo ending
-  var END = +d.end || 1, flash = root.querySelector(".fx-frames-flash"), photo = root.querySelector(".fx-frames-photo");
-  var F = flash ? (flash.dataset.flash || "").split(",").map(Number) : null, lens = [0.5, 0.5], lastFlash = -1, lastPhoto = -1;
-  if (flash) lens = ((phone && !mini && flash.dataset.lensMobile) || flash.dataset.lens || "0.5,0.5").split(",").map(Number);
+  // The optional ending: a plain fade from the last frame to a photo
+  var END = +d.end || 1, photo = root.querySelector(".fx-frames-photo"), lastPhoto = -1;
   function ramp(x, a, b) { return FX.clamp((x - a) / (b - a), 0, 1); }
 
   // Background that changes color halfway (product flip)
@@ -51,18 +50,22 @@ FX.effects.frames = function (root, FX) {
   if (!(bg[0] && bg[1])) bg = null;
   var lastBg = "";
 
-  // Preload every frame, coarse to fine (every 8th first), so scrubbing works early on a slow connection.
-  var imgs = new Array(count), ready = new Array(count), loaded = 0, lastDrawn = -1, target = 0, cw = 0, ch = 0;
-  var order = [], seen = {};
-  [8, 4, 2, 1].forEach(function (step) { for (var i = 0; i < count; i += step) if (!seen[i]) { seen[i] = 1; order.push(i); } });
+  // Loading, coarse to fine: every 8th frame straight away, so the first picture shows and scrubbing roughly works.
+  // The rest wait until the visitor starts to scroll or tap (the mini version, already on screen, takes them all).
+  var imgs = new Array(count), ready = new Array(count), loaded = 0, lastDrawn = -1, lastKey = "", target = 0, cw = 0, ch = 0;
+  var order = [], seen = {}, coarse = 0;
+  [8, 4, 2, 1].forEach(function (step) {
+    for (var i = 0; i < count; i += step) if (!seen[i]) { seen[i] = 1; order.push(i); }
+    if (step === 8) coarse = order.length;
+  });
   function done(i, ok) {
     if (ok) ready[i] = true;
     loaded++;
     fill.style.transform = "scaleX(" + loaded / count + ")";
     if (loaded === count) bar.classList.add("is-done");
-    if (ok && (lastDrawn < 0 || Math.abs(i - target) < Math.abs(lastDrawn - target))) { lastDrawn = -1; draw(target); }
+    if (ok && (lastDrawn < 0 || Math.abs(i - target) <= Math.abs(lastDrawn - target) + 1)) { lastDrawn = -1; lastKey = ""; draw(target); }
   }
-  order.forEach(function (i) {
+  function fetchFrame(i) {
     var im = new Image();
     im.decoding = "async"; imgs[i] = im;
     im.onload = function () {
@@ -71,45 +74,91 @@ FX.effects.frames = function (root, FX) {
     };
     im.onerror = function () { done(i, false); };
     im.src = url(i);
-  });
+  }
+  order.slice(0, coarse).forEach(fetchFrame);
+  function rest() { bar.classList.add("is-on"); order.slice(coarse).forEach(fetchFrame); }
+  if (mini || window.pageYOffset > 4) rest(); else FX.onBegin(rest);
 
   function measure() {
     var w = pin.clientWidth, h = pin.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
     var bw = Math.round(w * dpr), bh = Math.round(h * dpr);
-    if (bw && bh && (bw !== cw || bh !== ch)) { cw = canvas.width = bw; ch = canvas.height = bh; lastDrawn = -1; draw(target); }
+    if (bw && bh && (bw !== cw || bh !== ch)) { cw = canvas.width = bw; ch = canvas.height = bh; lastDrawn = -1; lastKey = ""; draw(target); }
   }
   function nearest(i) {
     if (ready[i]) return i;
     for (var k = 1; k < count; k++) { if (ready[i - k]) return i - k; if (ready[i + k]) return i + k; }
     return -1;
   }
-  function draw(i) {
-    var j = nearest(i);
-    if (j < 0 || j === lastDrawn || !cw) return;
+  function draw(x) {      // x may fall between two frames: the next one is then laid over at that strength
+    var i0 = Math.floor(x), f = x - i0, j = nearest(f < 0.5 ? i0 : Math.min(i0 + 1, count - 1)), j2 = -1;
+    if (f > 0.04 && f < 0.96 && ready[i0] && ready[i0 + 1]) { j = i0; j2 = i0 + 1; }
+    var key = j + ":" + j2 + ":" + (j2 < 0 ? 0 : Math.round(f * 24));
+    if (j < 0 || key === lastKey || !cw) return;
     if (contain) ctx.clearRect(0, 0, cw, ch);
     var z = contain && cw > ch ? +d.zoom || 1 : 1;
     if (z !== 1) ctx.setTransform(z, 0, 0, z, cw * (1 - z) / 2, ch * (1 - z) * 0.85);
     FX.fit(ctx, imgs[j], cw, ch, contain);
+    if (j2 >= 0) { ctx.globalAlpha = f; FX.fit(ctx, imgs[j2], cw, ch, contain); ctx.globalAlpha = 1; }
+    if (contain) {   // where the picture's own side edges fall inside the screen, fade them so a shadow isn't cut off
+      var iw0 = imgs[j].naturalWidth, ih0 = imgs[j].naturalHeight, s0 = Math.min(cw / iw0, ch / ih0), dw = iw0 * s0, x0 = (cw - dw) / 2, e = dw * 0.14;
+      if (z !== 1 || x0 > 1) {
+        ctx.globalCompositeOperation = "destination-out";
+        [[x0, x0 + e], [x0 + dw, x0 + dw - e]].forEach(function (g) {
+          var grad = ctx.createLinearGradient(g[0], 0, g[1], 0);
+          grad.addColorStop(0, "rgba(0,0,0,1)"); grad.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = grad; ctx.fillRect(Math.min(g[0], g[1]) - 1, 0, e + 2, ch);
+        });
+        ctx.globalCompositeOperation = "source-over";
+      }
+    }
     if (z !== 1) ctx.setTransform(1, 0, 0, 1, 0, 0);
-    lastDrawn = j;
-    if (flash) {   // where the lens is on screen (the picture is cropped to fill it), so the flash starts from there
-      var iw = imgs[j].naturalWidth, ih = imgs[j].naturalHeight, s = Math.max(cw / iw, ch / ih);
-      flash.style.transformOrigin = (((cw - iw * s) / 2 + lens[0] * iw * s) / cw * 100).toFixed(1) + "% " +
-        (((ch - ih * s) / 2 + lens[1] * ih * s) / ch * 100).toFixed(1) + "%";
-      flash.style.setProperty("--fx-lens", flash.style.transformOrigin);
+    lastDrawn = j; lastKey = key;
+  }
+
+  // Smooth mode: the picture eases toward where the scroll (plus any drag) says it should be.
+  var smooth = d.smooth != null && !mini, cur = -1, scrollP = 0, dragOff = 0, vel = 0, dragging = false, glide = null;
+  function wanted() { return FX.clamp(FX.clamp(scrollP / END, 0, 1) * (count - 1) + dragOff, 0, count - 1); }
+  function render(p) {
+    if (!smooth) { paint(p, Math.round(FX.clamp(p / END, 0, 1) * (count - 1))); return; }
+    if (Math.abs(p - scrollP) > 0.0004 && !dragging) dragOff *= 0.8;      // scrolling takes the turn back from a drag
+    scrollP = p;
+    if (cur < 0) { cur = wanted(); paint(p, cur); }
+    glide.kick();
+  }
+  if (smooth) {
+    glide = FX.loop(root, function () {
+      if (!dragging && Math.abs(vel) > 0.01) { dragOff += vel; vel *= 0.93; } else if (!dragging) vel = 0;
+      var w = wanted();
+      dragOff = w - FX.clamp(scrollP / END, 0, 1) * (count - 1);          // never bank a drag past either end
+      var gap = w - cur;
+      cur = Math.abs(gap) < 0.02 ? w : cur + gap * 0.2;
+      paint(cur / (count - 1) * END, cur);
+      return dragging || cur !== w || Math.abs(vel) > 0.01;
+    });
+    if (d.drag != null) {
+      var lastX = 0;
+      pin.style.touchAction = "pan-y"; pin.style.cursor = "grab";
+      pin.addEventListener("pointerdown", function (e) {
+        if (e.target.closest && e.target.closest("a, button")) return;
+        dragging = true; lastX = e.clientX; vel = 0; pin.style.cursor = "grabbing"; glide.kick();
+      });
+      window.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        var step = (e.clientX - lastX) * (count - 1) / Math.max(320, pin.clientWidth * 0.9);
+        lastX = e.clientX; dragOff += step; vel = step; glide.kick();
+      }, { passive: true });
+      ["pointerup", "pointercancel"].forEach(function (t) {
+        window.addEventListener(t, function () { if (dragging) { dragging = false; pin.style.cursor = "grab"; glide.kick(); } }, { passive: true });
+      });
     }
   }
 
-  function render(p) {
-    target = Math.round(FX.clamp(p / END, 0, 1) * (count - 1));
-    draw(target);
-    if (F && F.length === 4) {
-      var up = ramp(p, F[0], F[1]), fo = Math.round(Math.min(Math.min(1, up * 2.5), 1 - ramp(p, F[2], F[3])) * 100) / 100;
-      if (fo !== lastFlash) { lastFlash = fo; flash.style.opacity = fo; }
-      if (fo) flash.style.transform = "scale(" + (0.1 + 4.6 * up * up * up).toFixed(3) + ")";
-      var po = p >= F[1] ? 1 : 0;
-      if (photo && po !== lastPhoto) { lastPhoto = po; photo.style.opacity = po; }
-      if (photo && po) photo.style.transform = "scale(" + (1.07 - 0.07 * ramp(p, F[1], 1)).toFixed(4) + ")";
+  function paint(p, at) {
+    target = Math.round(at);
+    draw(at);
+    if (photo && END < 1) {
+      var po = Math.round(ramp(p, END, END + 0.07) * 50) / 50;
+      if (po !== lastPhoto) { lastPhoto = po; photo.style.opacity = po; }
     }
     for (var k = 0; k < caps.length; k++) {
       var c = caps[k], o = 0;

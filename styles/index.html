@@ -70,20 +70,66 @@
       <p class="crumbs"><a href="/">Home</a> / Styles</p>
       <h1>Styles we can <span class="grad-text">build</span></h1>
       <p class="lede">Every demo below is running live on this page, the same way it would on your site. Tap one to open the full version. They're built for phones first, each loads only when you scroll to it, and each has a still version for visitors who turn motion off.</p>
+      <div class="fx-qr">
+        <img src="/assets/fx/qr/styles.svg" width="104" height="104" loading="lazy" alt="QR code for avellolabs.com/styles/">
+        <p><b>View on your phone</b>Point your phone's camera at the code. These styles are made for a phone first, so that's the best place to try them.</p>
+      </div>
     </div>
   </section>
 
   <div class="page-body">
     <div class="wrap">
-      <div class="fx-filter" role="group" aria-label="Show styles by feel" hidden>
+      <section class="fx-pick" aria-labelledby="pick-h">
+        <p class="eyebrow">Three quick questions</p>
+        <h2 id="pick-h">Which style fits your business?</h2>
+        <p class="fx-pick-skip">Or <a class="text-link" href="#all-styles">skip to all nine styles</a>.</p>
+        <form class="fx-pick-form" id="fx-pick">
+          <fieldset>
+            <legend>1. What kind of business is it?</legend>
+            <div class="fx-pick-opts">
+              <label><input type="radio" name="kind" value="food"><span>Food and drink</span></label>
+              <label><input type="radio" name="kind" value="trades"><span>Home services and building</span></label>
+              <label><input type="radio" name="kind" value="health"><span>Health and beauty</span></label>
+              <label><input type="radio" name="kind" value="shops"><span>Shops and makers</span></label>
+              <label><input type="radio" name="kind" value="events"><span>Photo, events and venues</span></label>
+              <label><input type="radio" name="kind" value="other"><span>Something else</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>2. How should it feel?</legend>
+            <div class="fx-pick-opts">
+              <label><input type="radio" name="feel" value="luxury"><span>Luxury</span></label>
+              <label><input type="radio" name="feel" value="playful"><span>Playful</span></label>
+              <label><input type="radio" name="feel" value="calm"><span>Calm</span></label>
+              <label><input type="radio" name="feel" value="bold"><span>Bold</span></label>
+              <label><input type="radio" name="feel" value="futuristic"><span>Futuristic</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>3. How much do you want to spend on the look?</legend>
+            <div class="fx-pick-opts">
+              <label><input type="radio" name="budget" value="1"><span>Keep it simple</span></label>
+              <label><input type="radio" name="budget" value="2"><span>A few showpieces</span></label>
+              <label><input type="radio" name="budget" value="3"><span>The full show</span></label>
+            </div>
+            <p class="fx-pick-hint">The frame by frame styles cost more to make, because we film or render a set of pictures for them. We'll give you a real price on the call.</p>
+          </fieldset>
+        </form>
+        <div class="fx-pick-out" id="fx-pick-out" aria-live="polite">
+          <p class="fx-pick-wait">Answer all three and we'll suggest two or three styles.</p>
+        </div>
+      </section>
+
+      <h2 class="fx-all-h" id="all-styles">All nine styles</h2>
+      <div class="fx-filter" role="group" aria-label="Show styles by feel">
         <span class="fx-filter-label">Feel:</span>
         <button type="button" class="fx-chip" aria-pressed="true" data-vibe="all">All</button><button type="button" class="fx-chip" aria-pressed="false" data-vibe="luxury">Luxury</button><button type="button" class="fx-chip" aria-pressed="false" data-vibe="playful">Playful</button><button type="button" class="fx-chip" aria-pressed="false" data-vibe="calm">Calm</button><button type="button" class="fx-chip" aria-pressed="false" data-vibe="bold">Bold</button><button type="button" class="fx-chip" aria-pressed="false" data-vibe="futuristic">Futuristic</button>
       </div>
       <p class="sr-only" id="fx-count" aria-live="polite"></p>
       <ul class="fx-tiles" id="fx-tiles">
-        <li class="fx-tile" data-vibes="luxury calm bold">
+        <li class="fx-tile" data-for="shops health food events" data-weight="1" data-warm="/assets/fx/img/jewelry/hero-tall.webp" data-warm-wide="/assets/fx/img/jewelry/hero-wide.webp" data-vibes="luxury calm bold">
           <div class="fx-tile-stage" aria-hidden="true">
-            <div class="fx-mask" data-fx="mask-reveal" data-fx-mode="mini"><div class="fx-mask-pin"><div class="fx-mask-clip"><img class="fx-mask-img" src="/assets/fx/img/jewelry/hero-s.webp" width="800" height="500" loading="lazy" alt=""><div class="fx-mask-shade"></div></div><div class="fx-mask-copy"><p class="t-h">Made to be handed down.</p><p class="t-p">Fine jewelry, made by hand</p></div></div></div>
+            <div class="fx-mask" data-fx="mask-reveal" data-fx-mode="mini"><div class="fx-mask-pin"><div class="fx-mask-clip"><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/hero-s.avif"><img class="fx-mask-img" src="/assets/fx/img/jewelry/hero-s.webp" width="800" height="500" loading="lazy" alt=""></picture><div class="fx-mask-shade"></div></div><div class="fx-mask-copy"><p class="t-h">Made to be handed down.</p><p class="t-p">Fine jewelry, made by hand</p></div></div></div>
           </div>
           <div class="fx-tile-body">
             <h3><a class="fx-tile-link" href="/styles/mask-reveal/">Mask reveal</a></h3>
@@ -93,9 +139,9 @@
             <p class="fx-open">Open the full demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
           </div>
         </li>
-        <li class="fx-tile" data-vibes="futuristic playful">
+        <li class="fx-tile" data-for="trades events shops" data-weight="2" data-warm="/assets/fx/img/jewelry/pieces/p_01.webp /assets/fx/img/jewelry/pieces/p_02.webp /assets/fx/img/jewelry/pieces/p_08.webp" data-vibes="futuristic playful">
           <div class="fx-tile-stage" aria-hidden="true">
-            <div class="fx-cc" data-fx="curved-carousel" data-fx-mode="mini"><ul class="fx-cc-list"><li><img src="/assets/fx/img/jewelry/pieces-s/p_01.webp" width="320" height="400" loading="lazy" alt=""></li><li><img src="/assets/fx/img/jewelry/pieces-s/p_02.webp" width="320" height="400" loading="lazy" alt=""></li><li><img src="/assets/fx/img/jewelry/pieces-s/p_03.webp" width="320" height="400" loading="lazy" alt=""></li><li><img src="/assets/fx/img/jewelry/pieces-s/p_04.webp" width="320" height="400" loading="lazy" alt=""></li><li><img src="/assets/fx/img/jewelry/pieces-s/p_05.webp" width="320" height="400" loading="lazy" alt=""></li><li><img src="/assets/fx/img/jewelry/pieces-s/p_06.webp" width="320" height="400" loading="lazy" alt=""></li><li><img src="/assets/fx/img/jewelry/pieces-s/p_07.webp" width="320" height="400" loading="lazy" alt=""></li><li><img src="/assets/fx/img/jewelry/pieces-s/p_08.webp" width="320" height="400" loading="lazy" alt=""></li></ul></div>
+            <div class="fx-cc" data-fx="curved-carousel" data-fx-mode="mini"><ul class="fx-cc-list"><li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces-s/p_01.avif"><img src="/assets/fx/img/jewelry/pieces-s/p_01.webp" width="320" height="400" loading="lazy" alt=""></picture></li><li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces-s/p_02.avif"><img src="/assets/fx/img/jewelry/pieces-s/p_02.webp" width="320" height="400" loading="lazy" alt=""></picture></li><li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces-s/p_03.avif"><img src="/assets/fx/img/jewelry/pieces-s/p_03.webp" width="320" height="400" loading="lazy" alt=""></picture></li><li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces-s/p_04.avif"><img src="/assets/fx/img/jewelry/pieces-s/p_04.webp" width="320" height="400" loading="lazy" alt=""></picture></li><li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces-s/p_05.avif"><img src="/assets/fx/img/jewelry/pieces-s/p_05.webp" width="320" height="400" loading="lazy" alt=""></picture></li><li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces-s/p_06.avif"><img src="/assets/fx/img/jewelry/pieces-s/p_06.webp" width="320" height="400" loading="lazy" alt=""></picture></li><li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces-s/p_07.avif"><img src="/assets/fx/img/jewelry/pieces-s/p_07.webp" width="320" height="400" loading="lazy" alt=""></picture></li><li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces-s/p_08.avif"><img src="/assets/fx/img/jewelry/pieces-s/p_08.webp" width="320" height="400" loading="lazy" alt=""></picture></li></ul></div>
           </div>
           <div class="fx-tile-body">
             <h3><a class="fx-tile-link" href="/styles/curved-carousel/">Curved carousel</a></h3>
@@ -105,9 +151,9 @@
             <p class="fx-open">Open the full demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
           </div>
         </li>
-        <li class="fx-tile" data-vibes="playful bold">
+        <li class="fx-tile" data-for="food trades health" data-weight="1" data-warm="/assets/fx/img/bakery/menu/m_01.webp /assets/fx/img/bakery/menu/m_02.webp" data-vibes="playful bold">
           <div class="fx-tile-stage" aria-hidden="true">
-            <div class="t-pinch" data-fx="pinch-scroll" data-fx-mode="mini"><ul class="fx-pinch-list"><li class="fx-pinch-card"><img src="/assets/fx/img/bakery/menu-s/m_01.webp" width="400" height="300" loading="lazy" alt=""></li><li class="fx-pinch-card"><img src="/assets/fx/img/bakery/menu-s/m_02.webp" width="400" height="300" loading="lazy" alt=""></li><li class="fx-pinch-card"><img src="/assets/fx/img/bakery/menu-s/m_03.webp" width="400" height="300" loading="lazy" alt=""></li><li class="fx-pinch-card"><img src="/assets/fx/img/bakery/menu-s/m_04.webp" width="400" height="300" loading="lazy" alt=""></li><li class="fx-pinch-card"><img src="/assets/fx/img/bakery/menu-s/m_05.webp" width="400" height="300" loading="lazy" alt=""></li></ul></div>
+            <div class="t-pinch" data-fx="pinch-scroll" data-fx-mode="mini"><ul class="fx-pinch-list"><li class="fx-pinch-card"><picture><source type="image/avif" srcset="/assets/fx/img/bakery/menu-s/m_01.avif"><img src="/assets/fx/img/bakery/menu-s/m_01.webp" width="400" height="300" loading="lazy" alt=""></picture></li><li class="fx-pinch-card"><picture><source type="image/avif" srcset="/assets/fx/img/bakery/menu-s/m_02.avif"><img src="/assets/fx/img/bakery/menu-s/m_02.webp" width="400" height="300" loading="lazy" alt=""></picture></li><li class="fx-pinch-card"><picture><source type="image/avif" srcset="/assets/fx/img/bakery/menu-s/m_03.avif"><img src="/assets/fx/img/bakery/menu-s/m_03.webp" width="400" height="300" loading="lazy" alt=""></picture></li><li class="fx-pinch-card"><picture><source type="image/avif" srcset="/assets/fx/img/bakery/menu-s/m_04.avif"><img src="/assets/fx/img/bakery/menu-s/m_04.webp" width="400" height="300" loading="lazy" alt=""></picture></li><li class="fx-pinch-card"><picture><source type="image/avif" srcset="/assets/fx/img/bakery/menu-s/m_05.avif"><img src="/assets/fx/img/bakery/menu-s/m_05.webp" width="400" height="300" loading="lazy" alt=""></picture></li></ul></div>
           </div>
           <div class="fx-tile-body">
             <h3><a class="fx-tile-link" href="/styles/pinch-scroll/">Pinch scroll</a></h3>
@@ -117,9 +163,9 @@
             <p class="fx-open">Open the full demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
           </div>
         </li>
-        <li class="fx-tile" data-vibes="futuristic bold playful">
+        <li class="fx-tile" data-for="trades health" data-weight="2" data-warm="/assets/fx/img/build/reveal/framed-s.webp /assets/fx/img/build/reveal/finished-s.webp" data-warm-wide="/assets/fx/img/build/reveal/framed.webp /assets/fx/img/build/reveal/finished.webp" data-vibes="futuristic bold playful">
           <div class="fx-tile-stage" aria-hidden="true">
-            <div class="fx-reveal" data-fx="cursor-reveal" data-fx-mode="mini"><img class="fx-reveal-under" src="/assets/fx/img/build/reveal/framed-s.webp" width="800" height="600" loading="lazy" alt=""><img class="fx-reveal-top" src="/assets/fx/img/build/reveal/finished-s.webp" width="800" height="600" loading="lazy" alt=""></div>
+            <div class="fx-reveal" data-fx="cursor-reveal" data-fx-mode="mini"><picture><source type="image/avif" srcset="/assets/fx/img/build/reveal/framed-s.avif"><img class="fx-reveal-under" src="/assets/fx/img/build/reveal/framed-s.webp" width="800" height="600" loading="lazy" alt=""></picture><picture><source type="image/avif" srcset="/assets/fx/img/build/reveal/finished-s.avif"><img class="fx-reveal-top" src="/assets/fx/img/build/reveal/finished-s.webp" width="800" height="600" loading="lazy" alt=""></picture></div>
           </div>
           <div class="fx-tile-body">
             <h3><a class="fx-tile-link" href="/styles/cursor-reveal/">Cursor reveal</a></h3>
@@ -129,9 +175,9 @@
             <p class="fx-open">Open the full demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
           </div>
         </li>
-        <li class="fx-tile" data-vibes="luxury bold futuristic">
+        <li class="fx-tile" data-for="trades shops" data-weight="3" data-warm="/assets/fx/img/build/seq/m_001.webp" data-warm-wide="/assets/fx/img/build/seq/d_001.webp" data-vibes="luxury bold futuristic">
           <div class="fx-tile-stage" aria-hidden="true">
-            <div class="fx-frames" data-fx="frames" data-fx-mode="mini" data-src="/assets/fx/img/build/seq-s/s_{n}.webp" data-count="30" data-auto="5200"><div class="fx-frames-pin"><img class="fx-frames-still" src="/assets/fx/img/build/seq-s/s_030.webp" width="480" height="270" loading="lazy" alt=""></div></div>
+            <div class="fx-frames" data-fx="frames" data-fx-mode="mini" data-src="/assets/fx/img/build/seq-s/s_{n}.webp" data-count="30" data-auto="5200"><div class="fx-frames-pin"><picture><source type="image/avif" srcset="/assets/fx/img/build/seq-s/s_030.avif"><img class="fx-frames-still" src="/assets/fx/img/build/seq-s/s_030.webp" width="480" height="270" loading="lazy" alt=""></picture></div></div>
           </div>
           <div class="fx-tile-body">
             <h3><a class="fx-tile-link" href="/styles/scroll-to-build/">Scroll to build</a></h3>
@@ -141,21 +187,21 @@
             <p class="fx-open">Open the full demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
           </div>
         </li>
-        <li class="fx-tile" data-vibes="luxury bold">
+        <li class="fx-tile" data-for="events" data-weight="3" data-warm="/assets/fx/img/camera/seq/m_001.webp" data-warm-wide="/assets/fx/img/camera/seq/d_001.webp" data-vibes="luxury bold">
           <div class="fx-tile-stage" aria-hidden="true">
-            <div class="fx-frames" data-fx="frames" data-fx-mode="mini" data-src="/assets/fx/img/camera/seq-s/s_{n}.webp" data-count="32" data-auto="6500" data-end=".8"><div class="fx-frames-pin"><img class="fx-frames-still" src="/assets/fx/img/camera/seq-s/s_024.webp" width="480" height="270" loading="lazy" alt=""><img class="fx-frames-photo" src="/assets/fx/img/jewelry/hero-s.webp" width="800" height="500" loading="lazy" alt=""><div class="fx-frames-flash" data-flash=".74,.8,.825,.93" data-lens=".548,.533"></div></div></div>
+            <div class="fx-frames" data-fx="frames" data-fx-mode="mini" data-src="/assets/fx/img/camera/seq-s/s_{n}.webp" data-count="30" data-auto="6500" data-end=".8"><div class="fx-frames-pin"><picture><source type="image/avif" srcset="/assets/fx/img/camera/seq-s/s_024.avif"><img class="fx-frames-still" src="/assets/fx/img/camera/seq-s/s_024.webp" width="480" height="270" loading="lazy" alt=""></picture><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/hero-s.avif"><img class="fx-frames-photo" src="/assets/fx/img/jewelry/hero-s.webp" width="800" height="500" loading="lazy" alt=""></picture></div></div>
           </div>
           <div class="fx-tile-body">
             <h3><a class="fx-tile-link" href="/styles/camera-build/">Camera build</a></h3>
-            <p>A camera puts itself together as you scroll, fires its flash, and the flash clears onto your best photo.</p>
+            <p>A camera puts itself together as you scroll, then the picture fades to your best photo.</p>
             <ul class="fx-tags" aria-label="Feel"><li>luxury</li><li>bold</li></ul>
             <p class="fx-for"><b>Great for:</b> photographers, videographers, camera shops, film studios.</p>
             <p class="fx-open">Open the full demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
           </div>
         </li>
-        <li class="fx-tile" data-vibes="playful bold luxury">
+        <li class="fx-tile" data-for="shops food" data-weight="3" data-warm="/assets/fx/img/jewelry/flip/f_001.webp" data-vibes="playful bold luxury">
           <div class="fx-tile-stage" aria-hidden="true">
-            <div class="fx-frames t-flip" data-fx="frames" data-fx-mode="mini" data-fit="contain" data-bg="#0c1730,#2a0d1c" data-src="/assets/fx/img/jewelry/flip-s/f_{n}.webp" data-count="40" data-auto="4200"><div class="fx-frames-pin"><img class="fx-frames-still" src="/assets/fx/img/jewelry/flip-s/f_001.webp" width="400" height="400" loading="lazy" alt=""></div></div>
+            <div class="fx-frames t-flip" data-fx="frames" data-fx-mode="mini" data-fit="contain" data-bg="#0c1730,#2a0d1c" data-src="/assets/fx/img/jewelry/flip-s/f_{n}.webp" data-count="40" data-auto="4200"><div class="fx-frames-pin"><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/flip-s/f_001.avif"><img class="fx-frames-still" src="/assets/fx/img/jewelry/flip-s/f_001.webp" width="400" height="400" loading="lazy" alt=""></picture></div></div>
           </div>
           <div class="fx-tile-body">
             <h3><a class="fx-tile-link" href="/styles/product-flip/">Product flip</a></h3>
@@ -165,9 +211,9 @@
             <p class="fx-open">Open the full demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
           </div>
         </li>
-        <li class="fx-tile" data-vibes="futuristic bold playful">
+        <li class="fx-tile" data-for="events food" data-weight="2" data-vibes="futuristic bold playful">
           <div class="fx-tile-stage" aria-hidden="true">
-            <div class="fx-tunnel" data-fx="image-tunnel" data-fx-mode="mini"><div class="fx-tunnel-pin"><ul class="fx-tunnel-list"><li><img src="/assets/fx/img/build/projects-s/p_01.webp" width="320" height="400" loading="lazy" alt=""></li><li><img src="/assets/fx/img/build/projects-s/p_02.webp" width="320" height="400" loading="lazy" alt=""></li><li><img src="/assets/fx/img/build/projects-s/p_03.webp" width="320" height="400" loading="lazy" alt=""></li><li><img src="/assets/fx/img/build/projects-s/p_04.webp" width="320" height="400" loading="lazy" alt=""></li><li><img src="/assets/fx/img/jewelry/pieces-s/p_01.webp" width="320" height="400" loading="lazy" alt=""></li><li><img src="/assets/fx/img/jewelry/pieces-s/p_02.webp" width="320" height="400" loading="lazy" alt=""></li><li><img src="/assets/fx/img/jewelry/pieces-s/p_03.webp" width="320" height="400" loading="lazy" alt=""></li><li><img src="/assets/fx/img/jewelry/pieces-s/p_04.webp" width="320" height="400" loading="lazy" alt=""></li></ul></div></div>
+            <div class="fx-tunnel" data-fx="image-tunnel" data-fx-mode="mini"><div class="fx-tunnel-pin"><ul class="fx-tunnel-list"><li><picture><source type="image/avif" srcset="/assets/fx/img/build/projects-s/p_01.avif"><img src="/assets/fx/img/build/projects-s/p_01.webp" width="320" height="400" loading="lazy" alt=""></picture></li><li><picture><source type="image/avif" srcset="/assets/fx/img/build/projects-s/p_02.avif"><img src="/assets/fx/img/build/projects-s/p_02.webp" width="320" height="400" loading="lazy" alt=""></picture></li><li><picture><source type="image/avif" srcset="/assets/fx/img/build/projects-s/p_03.avif"><img src="/assets/fx/img/build/projects-s/p_03.webp" width="320" height="400" loading="lazy" alt=""></picture></li><li><picture><source type="image/avif" srcset="/assets/fx/img/build/projects-s/p_04.avif"><img src="/assets/fx/img/build/projects-s/p_04.webp" width="320" height="400" loading="lazy" alt=""></picture></li><li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces-s/p_01.avif"><img src="/assets/fx/img/jewelry/pieces-s/p_01.webp" width="320" height="400" loading="lazy" alt=""></picture></li><li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces-s/p_02.avif"><img src="/assets/fx/img/jewelry/pieces-s/p_02.webp" width="320" height="400" loading="lazy" alt=""></picture></li><li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces-s/p_03.avif"><img src="/assets/fx/img/jewelry/pieces-s/p_03.webp" width="320" height="400" loading="lazy" alt=""></picture></li><li><picture><source type="image/avif" srcset="/assets/fx/img/jewelry/pieces-s/p_04.avif"><img src="/assets/fx/img/jewelry/pieces-s/p_04.webp" width="320" height="400" loading="lazy" alt=""></picture></li></ul></div></div>
           </div>
           <div class="fx-tile-body">
             <h3><a class="fx-tile-link" href="/styles/image-tunnel/">Image tunnel</a></h3>
@@ -177,7 +223,7 @@
             <p class="fx-open">Open the full demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
           </div>
         </li>
-        <li class="fx-tile" data-vibes="calm luxury">
+        <li class="fx-tile" data-for="food trades health shops events" data-weight="1" data-vibes="calm luxury">
           <div class="fx-tile-stage" aria-hidden="true">
             <div class="t-fade" data-fx="fade-up" data-fx-mode="mini"><p class="t-h fx-rise">Good things take time.</p><p class="t-p fx-rise">A calm page for a calm business.</p><div class="t-row fx-up"><i></i><i></i><i></i></div><span class="t-btn fx-up">Book a visit</span></div>
           </div>
@@ -191,13 +237,24 @@
         </li>
       </ul>
 
+      <section class="fx-how" aria-labelledby="how-h">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-h">From a style you like to a live site</h2>
+        <ol class="fx-steps">
+          <li><b>Pick a style.</b> Try the demos, or answer the three questions above and we'll narrow it down with you on a free call.</li>
+          <li><b>We build it with your photos.</b> Our sample pictures come out, and your own work, words and colors go in.</li>
+          <!-- PLACEHOLDER: Harris to set the timing before this page goes live. No made-up numbers. -->
+          <li><b>Live in <span class="fx-todo">X</span> weeks.</b> We'll tell you the date before we start, and it depends on how soon we have your content.</li>
+        </ol>
+      </section>
+
       <section class="fx-sites" aria-labelledby="sites-h">
         <p class="eyebrow">Put together</p>
-        <h2 id="sites-h">Three sample sites</h2>
+        <h2 id="sites-h">Six sample sites</h2>
         <p class="lede">Each one mixes a few of the styles above into a single look. The businesses are invented and the pages are demos, so you can see how a style holds together across a whole site.</p>
         <ul class="fx-site-cards">
-          <li class="fx-site">
-            <img src="/assets/fx/img/jewelry/hero-s.webp" width="800" height="500" loading="lazy" alt="">
+          <li class="fx-site" data-for="shops">
+            <picture><source type="image/avif" srcset="/assets/fx/img/jewelry/hero-s.avif"><img src="/assets/fx/img/jewelry/hero-s.webp" width="800" height="500" loading="lazy" alt=""></picture>
             <div class="fx-site-body">
               <p class="fx-site-style">Luxury</p>
               <h3><a class="fx-tile-link" href="/styles/jeweler/">Liorelle, a jeweler</a></h3>
@@ -205,8 +262,8 @@
               <p class="fx-flag">Sample site for an invented business</p>
             </div>
           </li>
-          <li class="fx-site">
-            <img src="/assets/fx/img/bakery/hero-s.webp" width="800" height="500" loading="lazy" alt="">
+          <li class="fx-site" data-for="food">
+            <picture><source type="image/avif" srcset="/assets/fx/img/bakery/hero-s.avif"><img src="/assets/fx/img/bakery/hero-s.webp" width="800" height="500" loading="lazy" alt=""></picture>
             <div class="fx-site-body">
               <p class="fx-site-style">Cozy</p>
               <h3><a class="fx-tile-link" href="/styles/bakery/">Pennywhistle, a bakery</a></h3>
@@ -214,11 +271,38 @@
               <p class="fx-flag">Sample site for an invented business</p>
             </div>
           </li>
-          <li class="fx-site">
-            <img src="/assets/fx/img/build/card-s.webp" width="800" height="500" loading="lazy" alt="">
+          <li class="fx-site" data-for="trades">
+            <picture><source type="image/avif" srcset="/assets/fx/img/build/card-s.avif"><img src="/assets/fx/img/build/card-s.webp" width="800" height="500" loading="lazy" alt=""></picture>
             <div class="fx-site-body">
               <p class="fx-site-style">Bold</p>
               <h3><a class="fx-tile-link" href="/styles/contractor/">Brackenbeam, a builder</a></h3>
+              <p>Scroll to build, cursor reveal, curved carousel and fade ups.</p>
+              <p class="fx-flag">Sample site for an invented business</p>
+            </div>
+          </li>
+          <li class="fx-site" data-for="health">
+            <picture><source type="image/avif" srcset="/assets/fx/img/spa/hero-s.avif"><img src="/assets/fx/img/spa/hero-s.webp" width="800" height="500" loading="lazy" alt=""></picture>
+            <div class="fx-site-body">
+              <p class="fx-site-style">Calm</p>
+              <h3><a class="fx-tile-link" href="/styles/med-spa/">Sorrelwick, a skin studio</a></h3>
+              <p>Mask reveal, curved carousel, product flip and fade ups.</p>
+              <p class="fx-flag">Sample site for an invented business</p>
+            </div>
+          </li>
+          <li class="fx-site" data-for="food">
+            <picture><source type="image/avif" srcset="/assets/fx/img/restaurant/hero-s.avif"><img src="/assets/fx/img/restaurant/hero-s.webp" width="800" height="500" loading="lazy" alt=""></picture>
+            <div class="fx-site-body">
+              <p class="fx-site-style">Warm</p>
+              <h3><a class="fx-tile-link" href="/styles/restaurant/">Montebrina, a trattoria</a></h3>
+              <p>Fade ups, pinch scroll and cursor reveal.</p>
+              <p class="fx-flag">Sample site for an invented business</p>
+            </div>
+          </li>
+          <li class="fx-site" data-for="trades">
+            <picture><source type="image/avif" srcset="/assets/fx/img/garden/card-s.avif"><img src="/assets/fx/img/garden/card-s.webp" width="800" height="500" loading="lazy" alt=""></picture>
+            <div class="fx-site-body">
+              <p class="fx-site-style">Fresh</p>
+              <h3><a class="fx-tile-link" href="/styles/landscaper/">Mosswicket, a landscaper</a></h3>
               <p>Scroll to build, cursor reveal, curved carousel and fade ups.</p>
               <p class="fx-flag">Sample site for an invented business</p>
             </div>
@@ -231,11 +315,11 @@
         <h2 id="notes-h">Good looking, and still quick</h2>
         <ul>
           <li><b>Phones first.</b> Every style is designed on a phone screen, then widened for bigger ones.</li>
-          <li><b>Nothing loads early.</b> Each demo on this page fetched its script and pictures only when it came near your screen.</li>
+          <li><b>Nothing loads early.</b> Each demo on this page fetched its script and pictures only when it came near your screen. The frame by frame films load a few frames first and the rest once you start scrolling.</li>
           <li><b>A still version.</b> If a visitor's phone or computer is set to reduce motion, they get the same content without the movement.</li>
-          <li><b>Safari, Chrome and Firefox.</b> The styles are built to work in all three.</li>
+          <li><b>Tested in Chrome and Safari.</b> We've checked every page here in Chrome and in Safari's browser engine, at phone and desktop sizes. Safari can't draw the image tunnel's tube, so there it shows the same pictures sliding past in columns. We haven't tested Firefox yet.</li>
           <li><b>One big effect is usually plenty.</b> We'll tell you when a style would slow your site down or get between a visitor and your phone number.</li>
-          <li><b>About the pictures.</b> They're our own 3D renders, made to look like photos. On your site they'd be pictures of your own work. The camera is based on <a href="https://sketchfab.com/3d-models/nikon-d6-a258ee3070fe43abb8686cab42ef86d4" rel="noopener">"Nikon D6"</a> by <a href="https://sketchfab.com/theclippingpathservice" rel="noopener">The Clipping Path Service, LLC.</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>. The model was changed: markings removed, lens glass and lighting redone. Ring model credit: this work is based on <a href="https://sketchfab.com/3d-models/antique-diamond-engagement-ring-052e699d724243cd98f76efcf847b39a" rel="noopener">"Antique Diamond Engagement Ring"</a> by <a href="https://sketchfab.com/muratgt" rel="noopener">muratgt</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>. The model was changed: new stones, metals and lighting. Pastry scan credits: this work is based on <a href="https://sketchfab.com/3d-models/almond-croissant-shack15-ferry-building-03f6493537284dbd998d4b3a7dbffc29" rel="noopener">"Almond Croissant (@Shack15, Ferry Building)"</a> by <a href="https://sketchfab.com/edemaistre" rel="noopener">Emm</a>, <a href="https://sketchfab.com/3d-models/scan-8c140109caaa47389e0d081ab35ad72f" rel="noopener">"Трубочка с заварным кремом [Scan]"</a> by <a href="https://sketchfab.com/hoxsvl.scan" rel="noopener">hoxsvl.scan</a> and <a href="https://sketchfab.com/3d-models/homemade-bread-rawscan-f95a2e18d8454902a779360306d680c5" rel="noopener">"Homemade Bread .::RAWscan::."</a> by <a href="https://sketchfab.com/spogna" rel="noopener">Andrea Spognetta (Spogna)</a>, each licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>. The scans were resized and relit.</li>
+          <li><b>About the pictures.</b> They're our own 3D renders, made to look like photos. On your site they'd be pictures of your own work. The camera is based on <a href="https://sketchfab.com/3d-models/nikon-d6-a258ee3070fe43abb8686cab42ef86d4" rel="noopener">"Nikon D6"</a> by <a href="https://sketchfab.com/theclippingpathservice" rel="noopener">The Clipping Path Service, LLC.</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>. The model was changed: markings removed, lens glass and lighting redone. Ring model credit: this work is based on <a href="https://sketchfab.com/3d-models/antique-diamond-engagement-ring-052e699d724243cd98f76efcf847b39a" rel="noopener">"Antique Diamond Engagement Ring"</a> by <a href="https://sketchfab.com/muratgt" rel="noopener">muratgt</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>. The model was changed: new stones, metals and lighting. Pastry scan credits: this work is based on <a href="https://sketchfab.com/3d-models/almond-croissant-shack15-ferry-building-03f6493537284dbd998d4b3a7dbffc29" rel="noopener">"Almond Croissant (@Shack15, Ferry Building)"</a> by <a href="https://sketchfab.com/edemaistre" rel="noopener">Emm</a>, <a href="https://sketchfab.com/3d-models/scan-8c140109caaa47389e0d081ab35ad72f" rel="noopener">"Трубочка с заварным кремом [Scan]"</a> by <a href="https://sketchfab.com/hoxsvl.scan" rel="noopener">hoxsvl.scan</a> and <a href="https://sketchfab.com/3d-models/homemade-bread-rawscan-f95a2e18d8454902a779360306d680c5" rel="noopener">"Homemade Bread .::RAWscan::."</a> by <a href="https://sketchfab.com/spogna" rel="noopener">Andrea Spognetta (Spogna)</a>, each licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>. The scans were resized and relit. Restaurant food scan credits: this work is based on <a href="https://sketchfab.com/3d-models/pizza-margherita-058dc197d2b5417a8f178cca22324442" rel="noopener">"Pizza Margherita"</a> by <a href="https://sketchfab.com/yoshimura.manufacturing" rel="noopener">yoshimura.manufacturing</a>, <a href="https://sketchfab.com/3d-models/pizza-40d50989fec1460f8838b608d999ccd0" rel="noopener">"Pizza"</a> by <a href="https://sketchfab.com/rigsters" rel="noopener">Rigsters</a>, <a href="https://sketchfab.com/3d-models/scan-2023-04-21t202916075z-d6a37390d8684a95954430dbb50f9046" rel="noopener">"Scan 2023-04-21T20:29:16.075Z"</a> by <a href="https://sketchfab.com/Exuberance1323" rel="noopener">EGFoodScans</a>, <a href="https://sketchfab.com/3d-models/melon-plate-3502e3ee9af04429beb345bc998626a8" rel="noopener">"Melon plate"</a> by <a href="https://sketchfab.com/alban" rel="noopener">alban</a>, <a href="https://sketchfab.com/3d-models/cannoli-ce72b7cb24f04cf4879c76fcf1cdd674" rel="noopener">"Cannoli"</a> by <a href="https://sketchfab.com/jtressle" rel="noopener">jtressle</a> and <a href="https://sketchfab.com/3d-models/focaccia-5787ed1f965e436b96c5bb5fc95eb4a7" rel="noopener">"Focaccia"</a> by <a href="https://sketchfab.com/krchlo" rel="noopener">krchlo</a>, each licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>. The scans were resized and relit.</li>
         </ul>
       </section>
 

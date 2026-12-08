@@ -4,7 +4,7 @@
 #   B="/opt/homebrew/bin/blender -b --factory-startup --disable-autoexec" ; S=scripts/fx/real_jewelry.py
 #   $B -P $S -- hero OUT              # OUT/hero-wide.png 1920x1200 and hero-tall.png 1000x1600 (sapphire)
 #   $B -P $S -- flipstill OUT         # OUT/flip-start.png (sapphire) and flip-end.png (ruby): 800x800, see-through
-#   $B -P $S -- flip OUT [19-22]      # OUT/flip/f_001.png ... f_040.png: the ring turning once, stone changing halfway
+#   $B -P $S -- flip OUT [19-22]      # OUT/flip/f_001.png ... f_120.png: the ring turning once in 3 degree steps, stone changing halfway
 #   $B -P $S -- pieces OUT [3,5]      # OUT/pieces/p_01.png ... p_08.png 640x800
 # Add scale=0.5 or spp=64 for a quick look.
 import bpy, sys, os, math
@@ -20,6 +20,7 @@ SCALE, SPP = float(kw.get("scale", 1)), int(kw.get("spp", 320))
 BK, SK = R.A + "/blenderkit", R.A + "/sketchfab"
 STONES = {"diamond": ((1, 1, 1), 2.417), "sapphire": ((0.03, 0.10, 0.75), 1.77), "ruby": ((0.80, 0.02, 0.07), 1.77),
           "emerald": ((0.03, 0.55, 0.20), 1.58)}
+FLIP_N = 120             # frames in one full turn of the product flip
 GOLD = {"yellow": (1.0, 0.72, 0.30), "rose": (0.95, 0.60, 0.48), "white": (0.86, 0.86, 0.84)}
 
 
@@ -118,12 +119,12 @@ elif cmd == "flipstill":
     turntable(0, None); go("flip-start", 800, 800)
     turntable(0, ("ruby", 1.0)); go("flip-end", 800, 800)
 elif cmd == "flip":
-    frames = range(1, 41)
+    frames = range(1, FLIP_N + 1)
     if len(pos) > 2:
         a, b = (pos[2].split("-") + [pos[2]])[:2]; frames = range(int(a), int(b) + 1)
-    for i in frames:      # sapphire for frames 1-18, changing over 19-22, ruby for 23-40
-        t = min(1.0, max(0.0, (i - 18) / 5.0))
-        turntable((i - 1) * 9.0, ("ruby", t) if t > 0 else None); go("flip/f_%03d" % i, 800, 800)
+    for i in frames:      # sapphire for frames 1-54, changing over 55-69, ruby for 70-120
+        t = min(1.0, max(0.0, (i - 54) / 15.0))
+        turntable((i - 1) * 360.0 / FLIP_N, ("ruby", t) if t > 0 else None); go("flip/f_%03d" % i, 800, 800)
 elif cmd == "pieces":
     only = [int(v) for v in pos[2].split(",")] if len(pos) > 2 else range(1, 9)
     def bk(name):

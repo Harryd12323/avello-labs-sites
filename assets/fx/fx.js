@@ -2,7 +2,9 @@
    Every demo is an element with data-fx="<name>". Its script (/assets/fx/<name>.js) and pictures load only when
    the element comes near the screen. data-fx-mode="mini" is the small self-playing version used in the showcase
    tiles; without it the effect follows the visitor (scroll, drag, pointer).
-   The plain version (reduced motion, or ?plain=1 in the address) is the page's own HTML: effects leave it alone. */
+   The plain version (reduced motion, or ?plain=1 in the address) is the page's own HTML: effects leave it alone.
+   Pictures: every .webp in /assets/fx/img/ has a smaller .avif twin (scripts/fx/make_avif.py). The pages offer both
+   with <picture>; pictures loaded by script go through FX.pic(), which picks the .avif when the browser can show it. */
 (function () {
   "use strict";
   var doc = document.documentElement;
@@ -23,6 +25,28 @@
   };
   FX.mini = function (el) { return el.getAttribute("data-fx-mode") === "mini"; };
   FX.ease = function (p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+
+  /* AVIF: a 2 pixel test picture tells us if the browser can show it. Effects start once we know (a few milliseconds). */
+  var avif = false;
+  var avifKnown = new Promise(function (resolve) {
+    var im = new Image();
+    im.onload = function () { avif = im.width === 2; resolve(); };
+    im.onerror = function () { resolve(); };
+    im.src = "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAHgAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAJm1kYXQSAAoIGAA2iAhoNCAyEBxHh4Xd0000wsAAAJA1jdA=";
+  });
+  FX.pic = function (url) { return avif && url ? url.replace(/^(\/assets\/fx\/img\/.*)\.webp$/, "$1.avif") : url; };
+
+  /* cb() runs once the visitor first scrolls, taps, clicks or presses a key (straight away if they already have).
+     Big picture sets wait for this, so a page that is only glanced at stays light. */
+  var began = false, waiting = [], EV = ["scroll", "pointerdown", "touchstart", "wheel", "keydown"];
+  function begin() {
+    if (began) return;
+    began = true;
+    EV.forEach(function (e) { window.removeEventListener(e, begin, true); });
+    waiting.forEach(function (cb) { cb(); }); waiting = [];
+  }
+  EV.forEach(function (e) { window.addEventListener(e, begin, { capture: true, passive: true }); });
+  FX.onBegin = function (cb) { if (began) cb(); else waiting.push(cb); };
 
   /* Calls cb(true/false) as el enters and leaves the screen. */
   FX.watch = function (el, cb, margin) {
@@ -138,7 +162,7 @@
     if (el._fx) return;
     el._fx = true;
     var name = el.getAttribute("data-fx");
-    load(name).then(function () {
+    Promise.all([load(name), avifKnown]).then(function () {
       FX.effects[name](el, FX);
       el.classList.add("fx-ready");
     }).catch(function (err) {

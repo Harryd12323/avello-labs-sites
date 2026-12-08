@@ -24,6 +24,7 @@
 <header class="demo-bar">
   <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
   <p class="demo-bar-note"><b>Demo</b><span> by Avello Labs</span></p>
+  <details class="demo-qr"><summary>View on your phone</summary><div><img src="/assets/fx/qr/cursor-reveal.svg" width="132" height="132" loading="lazy" alt="QR code for this page"><p>Point your phone's camera at the code to open this page there.</p></div></details>
   <a class="demo-bar-cta" href="/#contact">Book a free call</a>
 </header>
 
@@ -38,8 +39,8 @@
   <section class="d-stage">
     <figure class="d-reveal">
       <div class="fx-reveal" data-fx="cursor-reveal" data-slider-label="Slide to compare the finished house with its frame">
-        <img class="fx-reveal-under" src="/assets/fx/img/build/reveal/framed.webp" width="1600" height="1200" alt="The house as a bare timber frame">
-        <img class="fx-reveal-top" src="/assets/fx/img/build/reveal/finished.webp" width="1600" height="1200" alt="The same house, finished">
+        <picture><source type="image/avif" srcset="/assets/fx/img/build/reveal/framed-s.avif 800w, /assets/fx/img/build/reveal/framed.avif 1600w" sizes="(max-width: 700px) 100vw, 900px"><img class="fx-reveal-under" src="/assets/fx/img/build/reveal/framed.webp" srcset="/assets/fx/img/build/reveal/framed-s.webp 800w, /assets/fx/img/build/reveal/framed.webp 1600w" sizes="(max-width: 700px) 100vw, 900px" width="1600" height="1200" alt="The house as a bare timber frame"></picture>
+        <picture><source type="image/avif" srcset="/assets/fx/img/build/reveal/finished-s.avif 800w, /assets/fx/img/build/reveal/finished.avif 1600w" sizes="(max-width: 700px) 100vw, 900px"><img class="fx-reveal-top" src="/assets/fx/img/build/reveal/finished.webp" srcset="/assets/fx/img/build/reveal/finished-s.webp 800w, /assets/fx/img/build/reveal/finished.webp 1600w" sizes="(max-width: 700px) 100vw, 900px" width="1600" height="1200" alt="The same house, finished"></picture>
       </div>
       <figcaption>The wiped area closes again after a moment, so it never gets stuck.</figcaption>
     </figure>

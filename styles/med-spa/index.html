@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- A standalone style demo: its own look, no shared header or footer, so site.py sync leaves it alone.
+     Kept out of search (noindex) and out of the sitemap; /styles/ is the page people should land on. -->
+<meta name="avello-standalone" content="style-demo">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'; form-action 'none'">
+<title>Calm Med Spa Sample Site | Avello Labs</title>
+<meta name="description" content="A sample site for an invented skin studio, built to show a calm style: a slow mask reveal, a serum bottle that turns as you scroll, and a treatment carousel.">
+<link rel="canonical" href="https://avellolabs.com/styles/med-spa/">
+<link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Jost:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/fx/fx.css">
+<link rel="stylesheet" href="/assets/fx/demo.css">
+<script src="/assets/fx/fx.js"></script>
+</head>
+<body class="demo theme-spa">
+<header class="demo-bar">
+  <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
+  <p class="demo-bar-note"><b>Demo site</b>, not a real business</p>
+  <details class="demo-qr"><summary>View on your phone</summary><div><img src="/assets/fx/qr/med-spa.svg" width="132" height="132" loading="lazy" alt="QR code for this page"><p>Point your phone's camera at the code to open this page there.</p></div></details>
+  <a class="demo-bar-cta" href="/#contact">Book a free call</a>
+</header>
+
+<nav class="s-nav" aria-label="Sample site">
+  <a class="s-brand" href="#top">Sorrelwick</a>
+  <ul class="s-links"><li><a href="#treatments">Treatments</a></li><li><a href="#serum">Our serum</a></li><li><a href="#visit">Book</a></li></ul>
+</nav>
+<main id="top">
+  <section class="fx-mask" data-fx="mask-reveal">
+    <div class="fx-mask-pin">
+      <div class="fx-mask-clip">
+        <picture>
+          <source type="image/avif" media="(max-width: 700px)" srcset="/assets/fx/img/spa/hero-tall.avif">
+          <source media="(max-width: 700px)" srcset="/assets/fx/img/spa/hero-tall.webp">
+          <source type="image/avif" srcset="/assets/fx/img/spa/hero-wide.avif">
+          <img class="fx-mask-img" src="/assets/fx/img/spa/hero-wide.webp" alt="Rolled white towels, three unlabeled skincare bottles, a candle and a pink orchid on a pale wooden shelf">
+        </picture>
+        <div class="fx-mask-shade"></div>
+      </div>
+      <div class="fx-mask-copy">
+        <p class="d-kicker">Sorrelwick Skin Studio</p>
+        <h1>An hour that's only yours.</h1>
+        <p class="d-lede">Facials and skin treatments in a quiet room, with someone who has time to listen.</p>
+        <div class="d-actions"><a class="d-btn" href="#visit">Book a consultation</a><a class="d-btn ghost" href="#treatments">See treatments</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="treatments" class="s-sec" data-fx="fade-up">
+    <div class="d-wrap">
+      <p class="d-kicker fx-up">How a visit goes</p>
+      <h2 class="fx-up">Slow on purpose.</h2>
+      <p class="s-lede fx-up">We book one person at a time, so nobody is waiting on the other side of the door.</p>
+      <div class="s-cols">
+        <div class="fx-up"><h3>We talk first</h3><p>You tell us what bothers you and what you've already tried. We look at your skin in daylight.</p></div>
+        <div class="fx-up"><h3>One plan, written down</h3><p>You leave with a short plan in plain words, and what each step costs.</p></div>
+        <div class="fx-up"><h3>No hard sell</h3><p>If something on the shelf would help, we'll say so once. That's it.</p></div>
+      </div>
+    </div>
+    <div class="d-wrap s-head" data-fx="fade-up">
+      <p class="d-kicker fx-up">Treatments</p>
+      <h2 class="fx-up">What we do here.</h2>
+      <p class="s-lede fx-up">Turn the wheel, and tap one to see it closer.</p>
+    </div>
+    <div class="fx-cc" data-fx="curved-carousel" data-label="Treatments. Use the left and right arrow keys to turn it.">
+      <ul class="fx-cc-list">
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/spa/items/p_01.avif"><img src="/assets/fx/img/spa/items/p_01.webp" width="640" height="800" loading="lazy" alt="Rolled white towels tied with a band and an olive sprig"></picture><span>Signature facial</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/spa/items/p_02.avif"><img src="/assets/fx/img/spa/items/p_02.webp" width="640" height="800" loading="lazy" alt="A pump bottle, a dropper bottle and a cream jar, all unlabeled"></picture><span>Home care</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/spa/items/p_03.avif"><img src="/assets/fx/img/spa/items/p_03.webp" width="640" height="800" loading="lazy" alt="A candle in a glass jar beside smooth dark stones"></picture><span>Warm stone massage</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/spa/items/p_04.avif"><img src="/assets/fx/img/spa/items/p_04.webp" width="640" height="800" loading="lazy" alt="A pink orchid in a ribbed white vase"></picture><span>The quiet room</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/spa/items/p_05.avif"><img src="/assets/fx/img/spa/items/p_05.webp" width="640" height="800" loading="lazy" alt="An amber cream jar beside a small wooden bowl"></picture><span>Overnight cream</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/spa/items/p_06.avif"><img src="/assets/fx/img/spa/items/p_06.webp" width="640" height="800" loading="lazy" alt="A ceramic vase, rolled towels and a dropper bottle on a wooden shelf"></picture><span>Gift sets</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="serum" class="fx-frames" data-fx="frames" data-src="/assets/fx/img/spa/flip/f_{n}.webp" data-count="40" data-fit="contain" data-zoom=".66" data-bg="#efe6d6,#dfeae3" data-len="2.5"
+           data-alt="A dropper bottle turning. Its glass changes from coral to sea green halfway round.">
+    <div class="fx-frames-pin">
+      <div class="d-stills">
+        <picture><source type="image/avif" srcset="/assets/fx/img/spa/flip-start.avif"><img src="/assets/fx/img/spa/flip-start.webp" width="800" height="800" loading="lazy" alt="A coral glass dropper bottle"></picture>
+        <picture><source type="image/avif" srcset="/assets/fx/img/spa/flip-end.avif"><img src="/assets/fx/img/spa/flip-end.webp" width="800" height="800" loading="lazy" alt="The same dropper bottle in sea green glass"></picture>
+      </div>
+      <div class="fx-frames-caps">
+        <div class="fx-cap" data-from="0" data-to=".4" data-pos="top"><p class="d-kicker">Our serum</p><h2>For the evening.</h2><p>The coral bottle, for after you wash your face at night.</p></div>
+        <div class="fx-cap" data-from=".6" data-pos="bottom"><h2>Or the morning.</h2><p>The green one is lighter and sits well under sunscreen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="s-sec" data-fx="fade-up">
+    <div class="d-wrap s-visit">
+      <div>
+        <p class="d-kicker fx-up">Book</p>
+        <h2 class="fx-up">Start with a conversation.</h2>
+        <p class="s-lede fx-up">The first visit is a consultation. We look, we listen, and you decide what happens next.</p>
+        <div class="d-actions fx-up"><a class="d-btn" href="#visit">Book a consultation</a></div>
+      </div>
+      <address class="fx-up">
+        <b>Sorrelwick Skin Studio</b>21 Example Avenue<br>Sampletown
+        <b>Open</b>Tuesday to Saturday, by appointment
+        <b>Call</b>(555) 010-0163
+      </address>
+    </div>
+  </section>
+  <div class="s-foot"><div class="d-wrap">
+    <p>Sorrelwick Skin Studio is an invented name. This is a sample site, so the address, phone number and buttons above don't go anywhere.</p>
+    <p>Styles used on this page: <a href="/styles/mask-reveal/">mask reveal</a>, <a href="/styles/curved-carousel/">curved carousel</a>, <a href="/styles/product-flip/">product flip</a> and <a href="/styles/fade-up/">fade ups</a>.</p>
+  </div></div>
+</main>
+
+<footer class="d-cta">
+  <div class="d-wrap">
+    <h2>Want your site to feel like this?</h2>
+    <p>Sorrelwick is a sample we built to show a calm style. Book a free 20-minute call, tell us about your business, and we'll suggest what would suit it.</p>
+    <div class="d-actions">
+      <a class="d-btn" href="/#contact">Book a free call</a>
+      <a class="d-btn ghost" href="/styles/">See all styles</a>
+    </div>
+    <p class="d-small">Sorrelwick Skin Studio is not a real business. The pictures are our own 3D renders, not photos of a real business. Built by <a href="/">Avello Labs</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

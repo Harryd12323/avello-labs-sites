@@ -24,6 +24,7 @@
 <header class="demo-bar">
   <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
   <p class="demo-bar-note"><b>Demo</b><span> by Avello Labs</span></p>
+  <details class="demo-qr"><summary>View on your phone</summary><div><img src="/assets/fx/qr/mask-reveal.svg" width="132" height="132" loading="lazy" alt="QR code for this page"><p>Point your phone's camera at the code to open this page there.</p></div></details>
   <a class="demo-bar-cta" href="/#contact">Book a free call</a>
 </header>
 
@@ -32,7 +33,9 @@
     <div class="fx-mask-pin">
       <div class="fx-mask-clip">
         <picture>
+          <source type="image/avif" media="(max-width: 700px)" srcset="/assets/fx/img/jewelry/hero-tall.avif">
           <source media="(max-width: 700px)" srcset="/assets/fx/img/jewelry/hero-tall.webp">
+          <source type="image/avif" srcset="/assets/fx/img/jewelry/hero-wide.avif">
           <img class="fx-mask-img" src="/assets/fx/img/jewelry/hero-wide.webp" alt="A gold ring with a blue sapphire, lit by one beam of light on a dark surface">
         </picture>
         <div class="fx-mask-shade"></div>

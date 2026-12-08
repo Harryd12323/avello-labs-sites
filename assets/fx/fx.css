@@ -7,6 +7,10 @@
   --fx-panel: #0e1532; --fx-len: 3;
 }
 
+/* Each picture comes as AVIF with a WebP fallback; the <picture> wrapper takes no part in the layout. */
+picture { display: contents; }
+picture > source { display: none; }   /* some browsers would otherwise count them as grid items */
+
 /* ---------- Fade up ---------- */
 .fx-on [data-fx="fade-up"] .fx-rise, .fx-on [data-fx="fade-up"] .fx-up {
   opacity: 0; transform: translate3d(0, 28px, 0);
@@ -39,33 +43,34 @@
 .fx-frames { position: relative; background: var(--fx-bg); color: var(--fx-text); }
 .fx-frames-still { display: block; width: 100%; height: auto; }
 .fx-frames-caps { display: grid; gap: 1.4rem; padding: 2rem 20px; max-width: 44rem; margin: 0 auto; }
-/* Live: a pinned canvas with the words laid over it. */
-.fx-frames.is-live { height: calc((var(--fx-len) + 1) * 100vh); height: calc((var(--fx-len) + 1) * 100lvh); }
-.fx-frames.is-live .fx-frames-pin { position: -webkit-sticky; position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
-.fx-frames.is-live .fx-frames-still { display: none; }
+/* Live: a pinned canvas with the words laid over it. The layout applies as soon as fx.js has said motion is on
+   (before frames.js arrives), so nothing below jumps when the pictures start. data-len sets how many screens long. */
+.fx-frames[data-len="2"] { --fx-len: 2; } .fx-frames[data-len="2.5"] { --fx-len: 2.5; } .fx-frames[data-len="3"] { --fx-len: 3; }
+.fx-frames[data-len="4"] { --fx-len: 4; } .fx-frames[data-len="5"] { --fx-len: 5; } .fx-frames[data-len="6"] { --fx-len: 6; }
+.fx-on .fx-frames:not(.fx-failed) { height: calc((var(--fx-len) + 1) * 100vh); height: calc((var(--fx-len) + 1) * 100lvh); }
+.fx-on .fx-frames:not(.fx-failed) .fx-frames-pin { position: -webkit-sticky; position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+.fx-on .fx-frames:not(.fx-failed):not([data-fx-mode="mini"]) .fx-frames-still, .fx-on .fx-frames:not(.fx-failed) .fx-frames-still { display: none; }
 .fx-frames-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; }
-.fx-frames.is-live .fx-frames-caps { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: block; padding: 0; max-width: none; pointer-events: none; }
-.fx-frames.is-live .fx-cap { position: absolute; left: 0; right: 0; padding: 0 max(20px, 6vw); opacity: 0; visibility: hidden; will-change: opacity, transform; }
-.fx-frames.is-live .fx-cap[data-pos="top"] { top: max(14vh, 84px); }
-.fx-frames.is-live .fx-cap[data-pos="middle"] { top: 50%; margin-top: -3.5rem; text-align: center; }
-.fx-frames.is-live .fx-cap[data-pos="bottom"], .fx-frames.is-live .fx-cap:not([data-pos]) { bottom: max(16vh, 96px); }
-.fx-frames.is-live .fx-cap a { pointer-events: auto; }
-.fx-frames.is-live:not([data-fit="contain"]) .fx-cap { text-shadow: 0 1px 16px rgba(0, 0, 0, .7), 0 0 2px rgba(0, 0, 0, .5); }
-body:not(.theme-contractor) .fx-frames.is-live:not([data-fit="contain"]) .fx-cap .d-kicker { color: #fff; }
-/* Optional ending: a flash that grows out of one point, then a photo. Plain: the photo simply follows the still. */
+.fx-on .fx-frames:not(.fx-failed) .fx-frames-caps { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: block; padding: 0; max-width: none; pointer-events: none; }
+.fx-on .fx-frames:not(.fx-failed) .fx-cap { position: absolute; left: 0; right: 0; padding: 0 max(20px, 6vw); opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.fx-on .fx-frames:not(.fx-failed) .fx-cap[data-pos="top"] { top: max(14vh, 84px); }
+.fx-on .fx-frames:not(.fx-failed) .fx-cap[data-pos="middle"] { top: 50%; margin-top: -3.5rem; text-align: center; }
+.fx-on .fx-frames:not(.fx-failed) .fx-cap[data-pos="bottom"], .fx-on .fx-frames:not(.fx-failed) .fx-cap:not([data-pos]) { bottom: max(16vh, 96px); }
+.fx-on .fx-frames:not(.fx-failed) .fx-cap a { pointer-events: auto; }
+/* Until the script takes over, the opening words are already showing. */
+.fx-on .fx-frames:not(.fx-failed):not(.is-live) .fx-cap[data-from="0"] { opacity: 1; visibility: visible; }
+.fx-on .fx-frames:not(.fx-failed):not([data-fit="contain"]) .fx-cap { text-shadow: 0 1px 16px rgba(0, 0, 0, .7), 0 0 2px rgba(0, 0, 0, .5); }
+.fx-on body:not(.theme-contractor) .fx-frames:not(.fx-failed):not([data-fit="contain"]) .fx-cap .d-kicker { color: #fff; }
+/* Optional ending: the film fades to a photo. Plain: the photo simply follows the still. */
 .fx-frames-photo { display: block; width: 100%; height: auto; }
-.fx-frames-flash { display: none; }
-.fx-frames.is-live .fx-frames-photo, .fx-frames.is-live .fx-frames-flash { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0;
-  will-change: opacity, transform; }
-.fx-frames.is-live .fx-frames-photo { object-fit: cover; }
-.fx-frames.is-live .fx-frames-flash { display: block; pointer-events: none;
-  background: radial-gradient(circle at var(--fx-lens, 50% 50%), #fff 0, #fff 14%, rgba(255, 255, 255, .85) 24%, rgba(255, 255, 255, 0) 46%); }
-.fx-frames-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .12); transition: opacity .5s; }
+.fx-on .fx-frames:not(.fx-failed) .fx-frames-photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; object-fit: cover; will-change: opacity; }
+.fx-frames-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .12); opacity: 0; transition: opacity .5s; }
+.fx-frames-bar.is-on { opacity: 1; }
 .fx-frames-bar i { display: block; height: 100%; background: var(--fx-accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .2s; }
 .fx-frames-bar.is-done { opacity: 0; }
 /* Mini (showcase tile): no pinning, it fills its box. */
-.fx-frames[data-fx-mode="mini"].is-live { height: 100%; }
-.fx-frames[data-fx-mode="mini"].is-live .fx-frames-pin { position: relative; height: 100%; }
+.fx-on .fx-frames[data-fx-mode="mini"] { height: 100%; }
+.fx-on .fx-frames[data-fx-mode="mini"] .fx-frames-pin { position: relative; height: 100%; }
 
 /* ---------- Pinch scroll ---------- */
 .fx-pinch-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; --fx-skew: 0deg; --fx-sy: 1; }
@@ -95,6 +100,9 @@ body:not(.theme-contractor) .fx-frames.is-live:not([data-fit="contain"]) .fx-cap
   color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .7)); }
 /* Live: stage (perspective) > tilt (the cylinder's lean) > ring (turns) > panels. */
 .fx-cc.is-live .fx-cc-list { display: none; }
+/* Before the script arrives the wheel's space is already held, so the page below doesn't jump. */
+.fx-on .fx-cc:not(.fx-failed):not(.is-live):not([data-fx-mode="mini"]) { min-height: calc(clamp(96px, 50vw, 300px) * 1.25 + 158px); }
+.fx-on .fx-cc:not(.fx-failed):not(.is-live):not([data-fx-mode="mini"]) .fx-cc-list { display: none; }
 .fx-cc-stage { position: relative; height: calc(var(--fx-ph, 300px) + 110px); -webkit-perspective: 1300px; perspective: 1300px; overflow: hidden;
   touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .fx-cc-stage.is-dragging { cursor: grabbing; }
@@ -141,6 +149,11 @@ body:not(.theme-contractor) .fx-frames.is-live:not([data-fit="contain"]) .fx-cap
 .fx-tunnel-tube { position: absolute; left: 50%; top: 50%; width: 0; height: 0; -webkit-transform-style: preserve-3d; transform-style: preserve-3d; will-change: transform; }
 .fx-tunnel-cell { position: absolute; overflow: hidden; border-radius: 10px; background: var(--fx-panel); }
 .fx-tunnel-cell img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The flat version for Safari: columns of pictures sliding past each other. */
+.fx-tunnel-flat .fx-tunnel-tube { left: 0; top: 0; width: 100%; height: 100%; will-change: auto; }
+.fx-tunnel-flat::after { background: linear-gradient(180deg, var(--fx-bg) 0, transparent 26%, transparent 80%, var(--fx-bg) 100%); }
+.fx-tunnel-col { position: absolute; top: 0; will-change: transform; }
+.fx-tunnel-col img { display: block; width: 100%; object-fit: cover; border-radius: 10px; }
 .fx-tunnel.is-live .fx-tunnel-end { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%) scale(.94); padding: 0 20px; opacity: 0; visibility: hidden;
   transition: opacity .5s ease, transform .5s ease, visibility 0s .5s; }
 .fx-tunnel.is-live .fx-tunnel-end.is-in { opacity: 1; visibility: visible; transform: translateY(-50%); transition-delay: 0s; }

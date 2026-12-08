@@ -16,6 +16,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,900&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<!-- the opening frame, fetched at once so the film has a picture before its script arrives -->
+<link rel="preload" as="image" type="image/avif" href="/assets/fx/img/build/seq/m_001.avif" media="(max-width: 700px)">
+<link rel="preload" as="image" type="image/avif" href="/assets/fx/img/build/seq/d_001.avif" media="(min-width: 701px)">
 <link rel="stylesheet" href="/assets/fx/fx.css">
 <link rel="stylesheet" href="/assets/fx/demo.css">
 <script src="/assets/fx/fx.js"></script>
@@ -24,6 +27,7 @@
 <header class="demo-bar">
   <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
   <p class="demo-bar-note"><b>Demo site</b>, not a real business</p>
+  <details class="demo-qr"><summary>View on your phone</summary><div><img src="/assets/fx/qr/contractor.svg" width="132" height="132" loading="lazy" alt="QR code for this page"><p>Point your phone's camera at the code to open this page there.</p></div></details>
   <a class="demo-bar-cta" href="/#contact">Book a free call</a>
 </header>
 
@@ -34,7 +38,7 @@
 <main id="top">
   <section class="fx-frames" data-fx="frames" data-src="/assets/fx/img/build/seq/d_{n}.webp" data-src-mobile="/assets/fx/img/build/seq/m_{n}.webp" data-count="60" data-len="5">
     <div class="fx-frames-pin">
-      <img class="fx-frames-still" src="/assets/fx/img/build/seq/d_060.webp" width="1120" height="630" alt="A finished single-story house at blue hour, its windows glowing warm and the porch light on">
+      <picture><source type="image/avif" srcset="/assets/fx/img/build/seq/d_060.avif"><img class="fx-frames-still" src="/assets/fx/img/build/seq/d_060.webp" width="1120" height="630" alt="A finished single-story house at blue hour, its windows glowing warm and the porch light on"></picture>
       <div class="fx-frames-caps">
         <div class="fx-cap" data-from="0" data-to=".08" data-pos="middle"><p class="d-kicker">Brackenbeam Builders</p><h1>Built right, from the slab up.</h1><p>Scroll to watch one go up.</p></div>
         <div class="fx-cap" data-from=".14" data-to=".33" data-pos="bottom"><h2>Framed square.</h2><p>Straight walls start with a flat slab and a careful layout.</p></div>
@@ -55,8 +59,8 @@
     </div>
     <figure class="d-reveal">
       <div class="fx-reveal" data-fx="cursor-reveal" data-slider-label="Slide to compare the finished house with its frame">
-        <img class="fx-reveal-under" src="/assets/fx/img/build/reveal/framed.webp" width="1600" height="1200" loading="lazy" alt="The house as a bare timber frame">
-        <img class="fx-reveal-top" src="/assets/fx/img/build/reveal/finished.webp" width="1600" height="1200" loading="lazy" alt="The same house, finished">
+        <picture><source type="image/avif" srcset="/assets/fx/img/build/reveal/framed-s.avif 800w, /assets/fx/img/build/reveal/framed.avif 1600w" sizes="(max-width: 700px) 100vw, 900px"><img class="fx-reveal-under" src="/assets/fx/img/build/reveal/framed.webp" srcset="/assets/fx/img/build/reveal/framed-s.webp 800w, /assets/fx/img/build/reveal/framed.webp 1600w" sizes="(max-width: 700px) 100vw, 900px" width="1600" height="1200" loading="lazy" alt="The house as a bare timber frame"></picture>
+        <picture><source type="image/avif" srcset="/assets/fx/img/build/reveal/finished-s.avif 800w, /assets/fx/img/build/reveal/finished.avif 1600w" sizes="(max-width: 700px) 100vw, 900px"><img class="fx-reveal-top" src="/assets/fx/img/build/reveal/finished.webp" srcset="/assets/fx/img/build/reveal/finished-s.webp 800w, /assets/fx/img/build/reveal/finished.webp 1600w" sizes="(max-width: 700px) 100vw, 900px" width="1600" height="1200" loading="lazy" alt="The same house, finished"></picture>
       </div>
     </figure>
     <div class="d-wrap" data-fx="fade-up">
@@ -76,14 +80,14 @@
     </div>
     <div class="fx-cc" data-fx="curved-carousel" data-label="Project pictures. Use the left and right arrow keys to turn it.">
       <ul class="fx-cc-list">
-        <li><img src="/assets/fx/img/build/projects/p_01.webp" width="640" height="800" loading="lazy" alt="The finished house from the front at golden hour"><span>Front, golden hour</span></li>
-        <li><img src="/assets/fx/img/build/projects/p_02.webp" width="640" height="800" loading="lazy" alt="The finished house from one corner at midday"><span>Corner view</span></li>
-        <li><img src="/assets/fx/img/build/projects/p_03.webp" width="640" height="800" loading="lazy" alt="The porch and front door at dusk with the light on"><span>Porch and door</span></li>
-        <li><img src="/assets/fx/img/build/projects/p_04.webp" width="640" height="800" loading="lazy" alt="A close view of the roof edge"><span>Roof edge</span></li>
-        <li><img src="/assets/fx/img/build/projects/p_05.webp" width="640" height="800" loading="lazy" alt="A close view of a framed window"><span>Window detail</span></li>
-        <li><img src="/assets/fx/img/build/projects/p_06.webp" width="640" height="800" loading="lazy" alt="The stud frame of the house from a low angle"><span>Framing</span></li>
-        <li><img src="/assets/fx/img/build/projects/p_07.webp" width="640" height="800" loading="lazy" alt="The house with its wall and roof sheathing on"><span>Sheathing</span></li>
-        <li><img src="/assets/fx/img/build/projects/p_08.webp" width="640" height="800" loading="lazy" alt="The finished house at blue hour with its windows lit"><span>Blue hour</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/build/projects/p_01.avif"><img src="/assets/fx/img/build/projects/p_01.webp" width="640" height="800" loading="lazy" alt="The finished house from the front at golden hour"></picture><span>Front, golden hour</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/build/projects/p_02.avif"><img src="/assets/fx/img/build/projects/p_02.webp" width="640" height="800" loading="lazy" alt="The finished house from one corner at midday"></picture><span>Corner view</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/build/projects/p_03.avif"><img src="/assets/fx/img/build/projects/p_03.webp" width="640" height="800" loading="lazy" alt="The porch and front door at dusk with the light on"></picture><span>Porch and door</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/build/projects/p_04.avif"><img src="/assets/fx/img/build/projects/p_04.webp" width="640" height="800" loading="lazy" alt="A close view of the roof edge"></picture><span>Roof edge</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/build/projects/p_05.avif"><img src="/assets/fx/img/build/projects/p_05.webp" width="640" height="800" loading="lazy" alt="A close view of a framed window"></picture><span>Window detail</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/build/projects/p_06.avif"><img src="/assets/fx/img/build/projects/p_06.webp" width="640" height="800" loading="lazy" alt="The stud frame of the house from a low angle"></picture><span>Framing</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/build/projects/p_07.avif"><img src="/assets/fx/img/build/projects/p_07.webp" width="640" height="800" loading="lazy" alt="The house with its wall and roof sheathing on"></picture><span>Sheathing</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/build/projects/p_08.avif"><img src="/assets/fx/img/build/projects/p_08.webp" width="640" height="800" loading="lazy" alt="The finished house at blue hour with its windows lit"></picture><span>Blue hour</span></li>
       </ul>
     </div>
   </section>

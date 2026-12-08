@@ -24,6 +24,7 @@
 <header class="demo-bar">
   <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
   <p class="demo-bar-note"><b>Demo site</b>, not a real business</p>
+  <details class="demo-qr"><summary>View on your phone</summary><div><img src="/assets/fx/qr/bakery.svg" width="132" height="132" loading="lazy" alt="QR code for this page"><p>Point your phone's camera at the code to open this page there.</p></div></details>
   <a class="demo-bar-cta" href="/#contact">Book a free call</a>
 </header>
 
@@ -34,7 +35,9 @@
 <main id="top" data-fx="fade-up">
   <section class="b-hero">
     <picture>
+      <source type="image/avif" media="(max-width: 700px), (orientation: portrait) and (max-width: 1100px)" srcset="/assets/fx/img/bakery/hero-tall.avif">
       <source media="(max-width: 700px), (orientation: portrait) and (max-width: 1100px)" srcset="/assets/fx/img/bakery/hero-tall.webp">
+      <source type="image/avif" srcset="/assets/fx/img/bakery/hero-wide.avif">
       <img class="b-hero-img" src="/assets/fx/img/bakery/hero-wide.webp" alt="Croissants on a wooden board with two cakes and a loaf behind, in warm morning light">
     </picture>
     <div class="b-hero-copy">
@@ -54,27 +57,27 @@
     <div class="d-pinch" data-fx="pinch-scroll">
       <ul class="fx-pinch-list">
       <li class="fx-pinch-card">
-        <img src="/assets/fx/img/bakery/menu/m_01.webp" width="800" height="600" loading="lazy" alt="A golden butter croissant on a wooden table">
+        <picture><source type="image/avif" srcset="/assets/fx/img/bakery/menu/m_01.avif"><img src="/assets/fx/img/bakery/menu/m_01.webp" width="800" height="600" loading="lazy" alt="A golden butter croissant on a wooden table"></picture>
         <div class="fx-pinch-body"><span class="b-tag">The classic</span><h3>Butter croissant</h3><p>Rolled by hand and baked until the crust shatters.</p></div>
       </li>
       <li class="fx-pinch-card">
-        <img src="/assets/fx/img/bakery/menu/m_02.webp" width="800" height="600" loading="lazy" alt="An almond croissant dusted with sugar">
+        <picture><source type="image/avif" srcset="/assets/fx/img/bakery/menu/m_02.avif"><img src="/assets/fx/img/bakery/menu/m_02.webp" width="800" height="600" loading="lazy" alt="An almond croissant dusted with sugar"></picture>
         <div class="fx-pinch-body"><span class="b-tag">Rich</span><h3>Almond croissant</h3><p>Filled with almond cream and toasted on top.</p></div>
       </li>
       <li class="fx-pinch-card">
-        <img src="/assets/fx/img/bakery/menu/m_03.webp" width="800" height="600" loading="lazy" alt="A cream horn pastry filled with custard">
+        <picture><source type="image/avif" srcset="/assets/fx/img/bakery/menu/m_03.avif"><img src="/assets/fx/img/bakery/menu/m_03.webp" width="800" height="600" loading="lazy" alt="A cream horn pastry filled with custard"></picture>
         <div class="fx-pinch-body"><span class="b-tag">Kids' pick</span><h3>Cream horn</h3><p>Crisp pastry wrapped around vanilla custard.</p></div>
       </li>
       <li class="fx-pinch-card">
-        <img src="/assets/fx/img/bakery/menu/m_04.webp" width="800" height="600" loading="lazy" alt="A round country loaf of bread with a dark crust">
+        <picture><source type="image/avif" srcset="/assets/fx/img/bakery/menu/m_04.avif"><img src="/assets/fx/img/bakery/menu/m_04.webp" width="800" height="600" loading="lazy" alt="A round country loaf of bread with a dark crust"></picture>
         <div class="fx-pinch-body"><span class="b-tag">Daily bread</span><h3>Country loaf</h3><p>A dark crust and a soft, open middle.</p></div>
       </li>
       <li class="fx-pinch-card">
-        <img src="/assets/fx/img/bakery/menu/m_05.webp" width="800" height="600" loading="lazy" alt="A carrot cake with cream cheese frosting">
+        <picture><source type="image/avif" srcset="/assets/fx/img/bakery/menu/m_05.avif"><img src="/assets/fx/img/bakery/menu/m_05.webp" width="800" height="600" loading="lazy" alt="A carrot cake with cream cheese frosting"></picture>
         <div class="fx-pinch-body"><span class="b-tag">Weekends</span><h3>Carrot cake</h3><p>Warm spice under a thick cream cheese frosting.</p></div>
       </li>
       <li class="fx-pinch-card">
-        <img src="/assets/fx/img/bakery/menu/m_06.webp" width="800" height="600" loading="lazy" alt="A chocolate cake ringed with sliced strawberries">
+        <picture><source type="image/avif" srcset="/assets/fx/img/bakery/menu/m_06.avif"><img src="/assets/fx/img/bakery/menu/m_06.webp" width="800" height="600" loading="lazy" alt="A chocolate cake ringed with sliced strawberries"></picture>
         <div class="fx-pinch-body"><span class="b-tag">For sharing</span><h3>Strawberry chocolate cake</h3><p>Chocolate cream, ringed with fresh strawberries.</p></div>
       </li>
       </ul>
@@ -89,8 +92,8 @@
     </div>
     <figure class="d-reveal fx-up">
       <div class="fx-reveal" data-fx="cursor-reveal" data-slider-label="Slide to compare the empty counter before sunrise with the morning spread">
-        <img class="fx-reveal-under" src="/assets/fx/img/bakery/reveal/after.webp" width="1600" height="1200" loading="lazy" alt="The same counter in warm morning light, the board full of croissants with cakes and a loaf around it">
-        <img class="fx-reveal-top" src="/assets/fx/img/bakery/reveal/before.webp" width="1600" height="1200" loading="lazy" alt="An empty wooden board on the counter in dim blue light before sunrise">
+        <picture><source type="image/avif" srcset="/assets/fx/img/bakery/reveal/after-s.avif 800w, /assets/fx/img/bakery/reveal/after.avif 1600w" sizes="(max-width: 700px) 100vw, 900px"><img class="fx-reveal-under" src="/assets/fx/img/bakery/reveal/after.webp" srcset="/assets/fx/img/bakery/reveal/after-s.webp 800w, /assets/fx/img/bakery/reveal/after.webp 1600w" sizes="(max-width: 700px) 100vw, 900px" width="1600" height="1200" loading="lazy" alt="The same counter in warm morning light, the board full of croissants with cakes and a loaf around it"></picture>
+        <picture><source type="image/avif" srcset="/assets/fx/img/bakery/reveal/before-s.avif 800w, /assets/fx/img/bakery/reveal/before.avif 1600w" sizes="(max-width: 700px) 100vw, 900px"><img class="fx-reveal-top" src="/assets/fx/img/bakery/reveal/before.webp" srcset="/assets/fx/img/bakery/reveal/before-s.webp 800w, /assets/fx/img/bakery/reveal/before.webp 1600w" sizes="(max-width: 700px) 100vw, 900px" width="1600" height="1200" loading="lazy" alt="An empty wooden board on the counter in dim blue light before sunrise"></picture>
       </div>
     </figure>
   </section>
