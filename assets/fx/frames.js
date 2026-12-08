@@ -6,6 +6,10 @@
    data-zoom=".72" draws the picture smaller on wide screens (fit "contain" only), leaving room for the words.
    data-smooth eases toward the frame you scrolled to and blends neighboring frames, so a turn reads as one motion;
    data-drag (with data-smooth) also lets a sideways drag or swipe turn it, with a little coasting after you let go.
+   data-live="/assets/fx/ring3d/ring3d.js" (with data-smooth): draw the product live in 3D instead, when the device is up to
+   it. It starts on the first scroll or tap, like the rest of the frames would. The frames are the fallback: only every
+   8th loads at first, the rest if the live view can't start or turns out slow.
+   ?ring=frames in the address always shows the frames; ?ring=live skips the device check (for testing).
    data-alt describes the moving picture for screen readers (otherwise the still picture's alt is used).
    Optional ending (the camera demo): data-end=".8" plays the frames over the first 80% of the scroll, then the
    picture simply fades to .fx-frames-photo.
@@ -77,7 +81,10 @@ FX.effects.frames = function (root, FX) {
   }
   order.slice(0, coarse).forEach(fetchFrame);
   function rest() { bar.classList.add("is-on"); order.slice(coarse).forEach(fetchFrame); }
-  if (mini || window.pageYOffset > 4) rest(); else FX.onBegin(rest);
+  var wantLive = d.live && d.smooth != null && !mini && !/[?&]ring=frames(&|$)/.test(location.search), live = null, liveTried = false;
+  var restAsked = false, restDone = false;
+  function more() { restAsked = true; if (!restDone && (!wantLive || liveTried) && !live) { restDone = true; rest(); } }
+  if (mini || window.pageYOffset > 4) more(); else FX.onBegin(more);
 
   function measure() {
     var w = pin.clientWidth, h = pin.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -155,7 +162,8 @@ FX.effects.frames = function (root, FX) {
 
   function paint(p, at) {
     target = Math.round(at);
-    draw(at);
+    if (live) live.draw(at / count, FX.clamp((at - 53) / 15, 0, 1), smooth && (dragging || Math.abs(wanted() - cur) > 0.05));
+    else draw(at);
     if (photo && END < 1) {
       var po = Math.round(ramp(p, END, END + 0.07) * 50) / 50;
       if (po !== lastPhoto) { lastPhoto = po; photo.style.opacity = po; }
@@ -180,6 +188,34 @@ FX.effects.frames = function (root, FX) {
       var col = "rgb(" + bg[0].map(function (v, n) { return Math.round(v + (bg[1][n] - v) * t); }).join(",") + ")";
       if (col !== lastBg) { lastBg = col; pin.style.backgroundColor = col; }
     }
+  }
+
+  if (wantLive) {
+    var liveReady = function (view) {
+      liveTried = true;
+      if (view) {
+        live = view; canvas.style.visibility = "hidden"; root.classList.add("is-3d");
+        view.onSlow = function () {                      // too slow here after all: back to the frames
+          live = null; view.dispose(); canvas.style.visibility = ""; root.classList.remove("is-3d");
+          lastKey = ""; if (restAsked) more(); draw(cur < 0 ? target : cur);
+        };
+        paint(scrollP, cur < 0 ? wanted() : cur);
+      }
+      if (restAsked) more();
+    };
+    var go3d = function () {
+      FX.ring3d(pin, { zoom: d.zoom, force: /[?&]ring=live(&|$)/.test(location.search) }).then(liveReady, function (e) {
+        if (window.console) console.info("Live 3D not used here, showing the frames:", e && e.message);
+        liveReady(null);
+      });
+    };
+    var load3d = function () {                         // only once the visitor scrolls or taps, so opening the page stays light
+      if (FX.ring3d) { go3d(); return; }
+      var sc = document.createElement("script");
+      sc.src = d.live; sc.onload = go3d; sc.onerror = function () { liveReady(null); };
+      document.head.appendChild(sc);
+    };
+    if (window.pageYOffset > 4) load3d(); else FX.onBegin(load3d);
   }
 
   measure();

@@ -19,3 +19,4 @@ __pycache__/
 
 # Claude Code project notes: kept on this Mac only, never pushed (the repo is public)
 CLAUDE.md
+scripts/fx/ring3d/node_modules

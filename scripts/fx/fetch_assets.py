@@ -23,7 +23,7 @@ POLYHAVEN = {
     "wood_table_worn": ("texture", "2k"), "marble_01": ("texture", "2k"), "rough_linen": ("texture", "2k"),
     "lythwood_room": ("hdri", "2k"), "brown_photostudio_02": ("hdri", "2k"),
     # jewelry
-    "studio_small_09": ("hdri", "2k"), "monochrome_studio_02": ("hdri", "2k"), "velour_velvet": ("texture", "2k"),
+    "studio_small_09": ("hdri", "2k"), "studio_small_08": ("hdri", "1k"), "monochrome_studio_02": ("hdri", "2k"), "velour_velvet": ("texture", "2k"),
     "slab_tiles": ("texture", "2k"),
     # house
     "oriented_strand_board": ("texture", "2k"), "plywood": ("texture", "2k"), "white_planks_clean": ("texture", "2k"),

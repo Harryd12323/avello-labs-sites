@@ -71,6 +71,15 @@ So far these are used in test stills only. Nothing from them is on the site yet.
 | Diamond ring (Solitaire) | Jp Mamuse | BlenderKit free | Royalty free | No | jewelry (spare) | https://www.blenderkit.com/get-blenderkit/f46e3b3a-11a1-4125-a386-9ced5b787f88/ | `blenderkit/diamond_ring_solitaire/` |
 | Diamond Ring | Deep Sea | BlenderKit free | Royalty free | No | jewelry test | https://www.blenderkit.com/get-blenderkit/7d40de0e-85c8-476c-a295-ba04e2025409/ | `blenderkit/diamond_ring_deepsea/` |
 
+## Live 3D ring (2026-12-08)
+
+`assets/fx/ring3d/` (built by `scripts/fx/ring3d/build.sh`): the product flip and jeweler ring drawn live with Three.js.
+- Ring model: the same "Antique Diamond Engagement Ring" by muratgt (Sketchfab, CC-BY 4.0) as the rendered frames,
+  exported as `ring.glb` (no textures). Its credit is already in the footer of both pages and the /styles/ fine print.
+- Studio light: Poly Haven "Studio Small 08" (CC0, no credit needed), `studio.hdr` at 512 x 256.
+- Code: three.js and three-mesh-bvh (MIT; their licence notices are kept at the end of `ring3d.js`). The lighting and
+  material approach follows our earlier jewellery builders; no designs, presets or branding from that project are used.
+
 ## Added for the three newer sample sites (2026-12-07)
 
 Fetched by `scripts/fx/fetch_assets.py` like the rest. Used by `real_spa.py` (/styles/med-spa/), `real_restaurant.py`
