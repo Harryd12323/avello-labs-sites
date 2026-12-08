@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- A standalone style demo: its own look, no shared header or footer, so site.py sync leaves it alone.
+     Kept out of search (noindex) and out of the sitemap; /styles/ is the page people should land on. -->
+<meta name="avello-standalone" content="style-demo">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'; form-action 'none'">
+<title>Curved Carousel Demo | Avello Labs</title>
+<meta name="description" content="A live demo of the curved carousel: pictures sit on a big turning wheel you can drag, swipe or steer with the arrow keys. Tap the front one to open it.">
+<link rel="canonical" href="https://avellolabs.com/styles/curved-carousel/">
+<link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/assets/fx/fx.css">
+<link rel="stylesheet" href="/assets/fx/demo.css">
+<script src="/assets/fx/fx.js"></script>
+</head>
+<body class="demo">
+<header class="demo-bar">
+  <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
+  <p class="demo-bar-note"><b>Demo</b><span> by Avello Labs</span></p>
+  <a class="demo-bar-cta" href="/#contact">Book a free call</a>
+</header>
+
+<main>
+  <section class="d-intro" data-fx="fade-up">
+    <div class="d-wrap">
+      <p class="d-kicker fx-rise">Style demo</p>
+      <h1 class="fx-rise">Curved carousel</h1>
+      <p class="d-lede fx-rise">Your pictures sit on a big wheel. Drag or swipe to turn it, and tap the one in front to see it larger.</p>
+    </div>
+  </section>
+  <section class="d-cc">
+    <div class="fx-cc" data-fx="curved-carousel" data-autoplay data-label="Sample jewelry pieces. Use the left and right arrow keys to turn it.">
+      <ul class="fx-cc-list">
+        <li><img src="/assets/fx/img/jewelry/pieces/p_01.webp" width="640" height="800" loading="lazy" alt="A diamond solitaire ring in yellow gold"><span>Solitaire in yellow gold</span></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_02.webp" width="640" height="800" loading="lazy" alt="A blue sapphire ring in white gold"><span>Sapphire in white gold</span></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_03.webp" width="640" height="800" loading="lazy" alt="A ruby ring in rose gold"><span>Ruby in rose gold</span></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_04.webp" width="640" height="800" loading="lazy" alt="A gold cluster ring with an oval center stone ringed by smaller stones"><span>Halo cluster ring</span></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_05.webp" width="640" height="800" loading="lazy" alt="A woven yellow gold ring set with diamonds"><span>Woven gold ring</span></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_06.webp" width="640" height="800" loading="lazy" alt="A stone-set band in an open ring box"><span>Eternity band, boxed</span></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_07.webp" width="640" height="800" loading="lazy" alt="Three loose diamonds in different cuts"><span>Loose diamonds</span></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_08.webp" width="640" height="800" loading="lazy" alt="A loose ruby, sapphire and emerald"><span>Colored stones</span></li>
+      </ul>
+    </div>
+  </section>
+  <section class="d-facts" data-fx="fade-up">
+    <div class="d-wrap">
+      <dl>
+        <div class="fx-up"><dt>The feel</dt><dd>Futuristic and playful. It invites people to touch it.</dd></div>
+        <div class="fx-up"><dt>Great for</dt><dd>Photographers, contractors' project galleries, car dealers, event venues, agencies and studios.</dd></div>
+        <div class="fx-up"><dt>On a phone</dt><dd>Medium. One thing moves per frame while it turns, and nothing runs when it's still.</dd></div>
+        <div class="fx-up"><dt>With motion turned off</dt><dd>The same pictures in a simple grid.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="d-cta">
+  <div class="d-wrap">
+    <h2>Want your site to feel like this?</h2>
+    <p>This is one of the styles we build into client sites. Book a free 20-minute call, tell us about your business, and we'll suggest what would suit it.</p>
+    <div class="d-actions">
+      <a class="d-btn" href="/#contact">Book a free call</a>
+      <a class="d-btn ghost" href="/styles/">See all styles</a>
+    </div>
+    <p class="d-small">The pictures are our own 3D renders, not photos of a real business. Built by <a href="/">Avello Labs</a>.</p>
+    <p class="d-small">Ring model credit: this work is based on <a href="https://sketchfab.com/3d-models/antique-diamond-engagement-ring-052e699d724243cd98f76efcf847b39a" rel="noopener">"Antique Diamond Engagement Ring"</a> by <a href="https://sketchfab.com/muratgt" rel="noopener">muratgt</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>. The model was changed: new stones, metals and lighting.</p>
+  </div>
+</footer>
+</body>
+</html>

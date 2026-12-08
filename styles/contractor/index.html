@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- A standalone style demo: its own look, no shared header or footer, so site.py sync leaves it alone.
+     Kept out of search (noindex) and out of the sitemap; /styles/ is the page people should land on. -->
+<meta name="avello-standalone" content="style-demo">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'; form-action 'none'">
+<title>Bold Contractor Sample Site | Avello Labs</title>
+<meta name="description" content="A sample site for an invented builder, built to show a bold style: a house that goes up as you scroll, a see-inside reveal and a turning project wheel.">
+<link rel="canonical" href="https://avellolabs.com/styles/contractor/">
+<link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,900&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="/assets/fx/fx.css">
+<link rel="stylesheet" href="/assets/fx/demo.css">
+<script src="/assets/fx/fx.js"></script>
+</head>
+<body class="demo theme-contractor">
+<header class="demo-bar">
+  <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
+  <p class="demo-bar-note"><b>Demo site</b>, not a real business</p>
+  <a class="demo-bar-cta" href="/#contact">Book a free call</a>
+</header>
+
+<nav class="s-nav" aria-label="Sample site">
+  <a class="s-brand" href="#top">Bracken<i>beam</i></a>
+  <ul class="s-links"><li><a href="#inside">See inside</a></li><li><a href="#projects">Projects</a></li><li><a href="#quote">Free estimate</a></li></ul>
+</nav>
+<main id="top">
+  <section class="fx-frames" data-fx="frames" data-src="/assets/fx/img/build/seq/d_{n}.webp" data-src-mobile="/assets/fx/img/build/seq/m_{n}.webp" data-count="60" data-len="5">
+    <div class="fx-frames-pin">
+      <img class="fx-frames-still" src="/assets/fx/img/build/seq/d_060.webp" width="1120" height="630" alt="A finished single-story house at blue hour, its windows glowing warm and the porch light on">
+      <div class="fx-frames-caps">
+        <div class="fx-cap" data-from="0" data-to=".08" data-pos="middle"><p class="d-kicker">Brackenbeam Builders</p><h1>Built right, from the slab up.</h1><p>Scroll to watch one go up.</p></div>
+        <div class="fx-cap" data-from=".14" data-to=".33" data-pos="bottom"><h2>Framed square.</h2><p>Straight walls start with a flat slab and a careful layout.</p></div>
+        <div class="fx-cap" data-from=".39" data-to=".52" data-pos="bottom"><h2>Rafters up.</h2><p>The roof frame goes on while the walls are still open.</p></div>
+        <div class="fx-cap" data-from=".57" data-to=".69" data-pos="bottom"><h2>Dried in.</h2><p>Sheathed and closed up before the weather turns.</p></div>
+        <div class="fx-cap" data-from=".74" data-to=".87" data-pos="top"><h2>Finished clean.</h2><p>Siding, trim, windows and doors, done by the same crew that framed it.</p></div>
+        <div class="fx-cap" data-from=".91" data-pos="bottom"><h2>Welcome home.</h2><a class="d-btn" href="#quote">Get a free estimate</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="c-stripe" aria-hidden="true"></div>
+
+  <section id="inside" class="s-sec">
+    <div class="d-wrap s-head" data-fx="fade-up">
+      <p class="d-kicker fx-up">See inside</p>
+      <h2 class="fx-up">Good bones. <em>Go ahead and look.</em></h2>
+      <p class="s-lede fx-up">Run your mouse or a finger over the house to see the framing behind the siding.</p>
+    </div>
+    <figure class="d-reveal">
+      <div class="fx-reveal" data-fx="cursor-reveal" data-slider-label="Slide to compare the finished house with its frame">
+        <img class="fx-reveal-under" src="/assets/fx/img/build/reveal/framed.webp" width="1600" height="1200" loading="lazy" alt="The house as a bare timber frame">
+        <img class="fx-reveal-top" src="/assets/fx/img/build/reveal/finished.webp" width="1600" height="1200" loading="lazy" alt="The same house, finished">
+      </div>
+    </figure>
+    <div class="d-wrap" data-fx="fade-up">
+      <div class="s-cols">
+        <div class="fx-up"><h3>New homes</h3><p>From the first stake in the ground to the porch light.</p></div>
+        <div class="fx-up"><h3>Additions</h3><p>More room that looks like it was always there.</p></div>
+        <div class="fx-up"><h3>Garages and shops</h3><p>Framed, roofed and sided to match the house.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="s-sec">
+    <div class="d-wrap s-head" data-fx="fade-up">
+      <p class="d-kicker fx-up">Projects</p>
+      <h2 class="fx-up">Walk <em>around it.</em></h2>
+      <p class="s-lede fx-up">Turn the wheel, and tap a picture to see it larger.</p>
+    </div>
+    <div class="fx-cc" data-fx="curved-carousel" data-label="Project pictures. Use the left and right arrow keys to turn it.">
+      <ul class="fx-cc-list">
+        <li><img src="/assets/fx/img/build/projects/p_01.webp" width="640" height="800" loading="lazy" alt="The finished house from the front at golden hour"><span>Front, golden hour</span></li>
+        <li><img src="/assets/fx/img/build/projects/p_02.webp" width="640" height="800" loading="lazy" alt="The finished house from one corner at midday"><span>Corner view</span></li>
+        <li><img src="/assets/fx/img/build/projects/p_03.webp" width="640" height="800" loading="lazy" alt="The porch and front door at dusk with the light on"><span>Porch and door</span></li>
+        <li><img src="/assets/fx/img/build/projects/p_04.webp" width="640" height="800" loading="lazy" alt="A close view of the roof edge"><span>Roof edge</span></li>
+        <li><img src="/assets/fx/img/build/projects/p_05.webp" width="640" height="800" loading="lazy" alt="A close view of a framed window"><span>Window detail</span></li>
+        <li><img src="/assets/fx/img/build/projects/p_06.webp" width="640" height="800" loading="lazy" alt="The stud frame of the house from a low angle"><span>Framing</span></li>
+        <li><img src="/assets/fx/img/build/projects/p_07.webp" width="640" height="800" loading="lazy" alt="The house with its wall and roof sheathing on"><span>Sheathing</span></li>
+        <li><img src="/assets/fx/img/build/projects/p_08.webp" width="640" height="800" loading="lazy" alt="The finished house at blue hour with its windows lit"><span>Blue hour</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="quote" class="s-sec" data-fx="fade-up">
+    <div class="d-wrap s-visit">
+      <div>
+        <p class="d-kicker fx-up">Free estimate</p>
+        <h2 class="fx-up">Tell us what <em>you're building.</em></h2>
+        <p class="s-lede fx-up">We'll walk the site with you, measure up and send a written estimate.</p>
+        <div class="d-actions fx-up"><a class="d-btn" href="#quote">Get a free estimate</a></div>
+      </div>
+      <address class="fx-up">
+        <b>Brackenbeam Builders</b>40 Placeholder Road<br>Sampletown
+        <b>Open</b>Monday to Friday
+        <b>Call</b>(555) 010-0119
+      </address>
+    </div>
+  </section>
+  <div class="s-foot"><div class="d-wrap">
+    <p>Brackenbeam Builders is an invented name. This is a sample site, so the address, phone number and buttons above don't go anywhere.</p>
+    <p>Styles used on this page: <a href="/styles/scroll-to-build/">scroll to build</a>, <a href="/styles/cursor-reveal/">cursor reveal</a>, <a href="/styles/curved-carousel/">curved carousel</a> and <a href="/styles/fade-up/">fade ups</a>.</p>
+  </div></div>
+</main>
+
+<footer class="d-cta">
+  <div class="d-wrap">
+    <h2>Want your site to feel like this?</h2>
+    <p>Brackenbeam is a sample we built to show a bold style. Book a free 20-minute call, tell us about your business, and we'll suggest what would suit it.</p>
+    <div class="d-actions">
+      <a class="d-btn" href="/#contact">Book a free call</a>
+      <a class="d-btn ghost" href="/styles/">See all styles</a>
+    </div>
+    <p class="d-small">Brackenbeam Builders is not a real business. The pictures are our own 3D renders, not photos of a real business. Built by <a href="/">Avello Labs</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

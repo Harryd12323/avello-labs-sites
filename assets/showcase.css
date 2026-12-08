@@ -1,0 +1,88 @@
+/* /styles/: the showcase page. Tiles with a small live demo each, the sample site cards and the notes.
+   The effects themselves are in /assets/fx/fx.css. */
+.fx-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1.5rem; }
+.fx-filter[hidden] { display: none; }
+.fx-filter-label { color: var(--muted); font-size: .9rem; margin-right: .25rem; }
+.fx-chip { min-height: 44px; padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--line-bright); background: var(--panel); color: var(--muted);
+  font-size: .92rem; font-weight: 500; cursor: pointer; }
+.fx-chip:hover { color: var(--text); border-color: var(--blue); }
+.fx-chip[aria-pressed="true"] { background: var(--grad-btn); color: var(--btn-ink); border-color: transparent; font-weight: 600; }
+
+.fx-tiles { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+@media (min-width: 40rem) { .fx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 66rem) { .fx-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fx-tile { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
+  overflow: hidden; transition: border-color .2s, transform .2s; }
+.fx-tile[hidden] { display: none; }
+.fx-tile:hover { border-color: var(--line-bright); }
+@media (prefers-reduced-motion: no-preference) { .fx-tile:hover { transform: translateY(-3px); } }
+.fx-tile:focus-within { border-color: var(--cyan); }
+/* The whole tile is the link; the demo underneath plays on its own. */
+.fx-tile-link { color: var(--text); text-decoration: none; }
+.fx-tile-link::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: var(--radius); }
+.fx-tile-link:focus-visible { outline: none; }
+.fx-tile-link:focus-visible::after { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.fx-tile-stage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #05070f; border-bottom: 1px solid var(--line);
+  --fx-bg: #05070f; --fx-panel: #10183a; --fx-accent: var(--cyan); contain: layout paint; }
+.fx-tile-stage > * { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.fx-tile-body { display: flex; flex-direction: column; flex: 1; padding: 1.25rem 1.25rem 1.35rem; }
+.fx-tile-body h3 { font-size: 1.25rem; letter-spacing: -.01em; font-weight: 600; }
+.fx-tile-body > p { margin-top: .5rem; color: var(--muted); font-size: .98rem; }
+.fx-tags { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
+.fx-tags li { padding: .15rem .65rem; border-radius: 999px; border: 1px solid var(--line-bright); color: var(--blue); font-size: .78rem; font-weight: 600;
+  letter-spacing: .04em; text-transform: uppercase; }
+.fx-tile-body .fx-for { font-size: .92rem; }
+.fx-for b { color: var(--text); font-weight: 600; }
+.fx-tile-body .fx-open { margin-top: auto; padding-top: 1.1rem; display: inline-flex; align-items: center; gap: .4rem; color: var(--text); font-weight: 600; font-size: .95rem; }
+.fx-open svg { width: 16px; height: 16px; color: var(--cyan); transition: transform .15s; }
+.fx-tile:hover .fx-open svg { transform: translateX(3px); }
+
+/* ---- The small demos inside the tiles ---- */
+.fx-tile-stage .fx-mask { height: 100%; }
+.fx-tile-stage .fx-mask-shade { background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, .7)); }
+.fx-tile-stage .fx-mask-copy { padding: 0 1rem 1rem; }
+.t-h { font-size: 1.2rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; color: #fff; }
+.t-p { margin-top: .25rem; font-size: .8rem; color: #c9d2ea; }
+.fx-tile-stage .fx-cc-list { grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 10px; align-content: center; }
+.fx-tile-stage .fx-cc-list li { border-radius: 6px; }
+.t-pinch { overflow: hidden; background: #f4ead9; }
+.t-pinch .fx-pinch-list { gap: 10px; padding: 12px 22%; }
+.t-pinch .fx-pinch-card { border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 6px 16px rgba(60, 36, 20, .18); }
+.t-pinch .fx-pinch-card img { display: block; width: 100%; height: auto; }
+.fx-tile-stage .fx-reveal { aspect-ratio: auto; }
+.fx-tile-stage .fx-frames-still { width: 100%; height: 100%; object-fit: cover; }
+.t-flip, .t-flip .fx-frames-pin { background: #0c1730; }
+.fx-tile-stage .t-flip .fx-frames-still { object-fit: contain; }
+.fx-tile-stage .fx-tunnel-list { grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 10px; height: 100%; align-content: center; }
+.fx-tile-stage .fx-tunnel-list img { border-radius: 6px; }
+.fx-tile-stage .fx-tunnel-cell { border-radius: 5px; }
+.t-fade { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .55rem; padding: 0 1.4rem;
+  background: radial-gradient(120% 90% at 0% 0%, #16204d 0, #05070f 70%); }
+.t-fade .t-p { margin: 0; }
+.t-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-top: .3rem; }
+.t-row i { display: block; height: 38px; border-radius: 8px; background: #17214b; border: 1px solid #26336a; }
+.t-btn { display: inline-block; padding: .35rem .9rem; border-radius: 999px; background: var(--grad-btn); color: var(--btn-ink); font-size: .8rem; font-weight: 700; }
+
+/* ---- Sample sites ---- */
+.fx-sites, .fx-notes { margin-top: 5rem; }
+.fx-site-cards { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 2rem; }
+@media (min-width: 56rem) { .fx-site-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fx-site { position: relative; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); overflow: hidden; transition: border-color .2s; }
+.fx-site:hover { border-color: var(--line-bright); }
+.fx-site img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+.fx-site-body { padding: 1.25rem; }
+.fx-site-style { color: var(--blue); font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.fx-site-body h3 { margin-top: .35rem; font-size: 1.25rem; font-weight: 600; }
+.fx-site-body p + p, .fx-site-body h3 + p { margin-top: .5rem; color: var(--muted); font-size: .98rem; }
+.fx-site-body .fx-flag { display: inline-block; margin-top: .9rem; padding: .2rem .7rem; border-radius: 999px; border: 1px dashed var(--line-bright);
+  color: var(--muted); font-size: .8rem; }
+
+/* ---- Notes ---- */
+.fx-notes ul { list-style: none; margin-top: 1.75rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+@media (min-width: 56rem) { .fx-notes ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 3rem; } }
+.fx-notes li { padding-left: 1.1rem; border-left: 2px solid color-mix(in srgb, var(--cyan) 60%, transparent); color: var(--muted); }
+.fx-notes b { color: var(--text); font-weight: 600; }
+/* With motion off (or before a demo starts) the still picture fills the tile. */
+.fx-tile-stage .fx-frames, .fx-tile-stage .fx-frames-pin { height: 100%; }
+.fx-tile-stage .fx-frames-photo { display: none; }
+.fx-tile-stage .fx-frames.is-live .fx-frames-photo { display: block; }

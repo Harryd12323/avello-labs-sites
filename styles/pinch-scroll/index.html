@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- A standalone style demo: its own look, no shared header or footer, so site.py sync leaves it alone.
+     Kept out of search (noindex) and out of the sitemap; /styles/ is the page people should land on. -->
+<meta name="avello-standalone" content="style-demo">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'; form-action 'none'">
+<title>Pinch Scroll Demo | Avello Labs</title>
+<meta name="description" content="A live demo of pinch scroll: cards lean and squash the faster you scroll, then spring back with a small wobble when you stop. Best tried on a phone.">
+<link rel="canonical" href="https://avellolabs.com/styles/pinch-scroll/">
+<link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/assets/fx/fx.css">
+<link rel="stylesheet" href="/assets/fx/demo.css">
+<script src="/assets/fx/fx.js"></script>
+</head>
+<body class="demo">
+<header class="demo-bar">
+  <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
+  <p class="demo-bar-note"><b>Demo</b><span> by Avello Labs</span></p>
+  <a class="demo-bar-cta" href="/#contact">Book a free call</a>
+</header>
+
+<main>
+  <section class="d-intro" data-fx="fade-up">
+    <div class="d-wrap">
+      <p class="d-kicker fx-rise">Style demo</p>
+      <h1 class="fx-rise">Pinch scroll</h1>
+      <p class="d-lede fx-rise">Scroll fast and the cards squeeze. Stop and they bounce back. The faster you go, the more they give.</p>
+      <p class="d-hint fx-rise">Scroll down, quickly</p>
+    </div>
+  </section>
+  <section class="d-pinch" data-fx="pinch-scroll">
+    <ul class="fx-pinch-list">
+      <li class="fx-pinch-card">
+        <img src="/assets/fx/img/bakery/menu/m_01.webp" width="800" height="600" loading="lazy" alt="A golden butter croissant on a wooden table">
+        <div class="fx-pinch-body"><h2>Butter croissant</h2><p>Rolled by hand and baked until the crust shatters.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <img src="/assets/fx/img/bakery/menu/m_02.webp" width="800" height="600" loading="lazy" alt="An almond croissant dusted with sugar">
+        <div class="fx-pinch-body"><h2>Almond croissant</h2><p>Filled with almond cream and toasted on top.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <img src="/assets/fx/img/bakery/menu/m_03.webp" width="800" height="600" loading="lazy" alt="A cream horn pastry filled with custard">
+        <div class="fx-pinch-body"><h2>Cream horn</h2><p>Crisp pastry wrapped around vanilla custard.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <img src="/assets/fx/img/bakery/menu/m_04.webp" width="800" height="600" loading="lazy" alt="A round country loaf of bread with a dark crust">
+        <div class="fx-pinch-body"><h2>Country loaf</h2><p>A dark crust and a soft, open middle.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <img src="/assets/fx/img/bakery/menu/m_05.webp" width="800" height="600" loading="lazy" alt="A carrot cake with cream cheese frosting">
+        <div class="fx-pinch-body"><h2>Carrot cake</h2><p>Warm spice under a thick cream cheese frosting.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <img src="/assets/fx/img/bakery/menu/m_06.webp" width="800" height="600" loading="lazy" alt="A chocolate cake ringed with sliced strawberries">
+        <div class="fx-pinch-body"><h2>Strawberry chocolate cake</h2><p>Chocolate cream, ringed with fresh strawberries.</p></div>
+      </li>
+    </ul>
+  </section>
+  <section class="d-facts" data-fx="fade-up">
+    <div class="d-wrap">
+      <dl>
+        <div class="fx-up"><dt>The feel</dt><dd>Playful and bold. The page feels soft and springy under your thumb.</dd></div>
+        <div class="fx-up"><dt>Great for</dt><dd>Contractors' service lists, gyms, cafes, bakeries, creative studios and party businesses.</dd></div>
+        <div class="fx-up"><dt>On a phone</dt><dd>Light. Two numbers change per frame while you scroll, and it rests when the cards settle.</dd></div>
+        <div class="fx-up"><dt>With motion turned off</dt><dd>A normal list of cards that doesn't squeeze.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="d-cta">
+  <div class="d-wrap">
+    <h2>Want your site to feel like this?</h2>
+    <p>This is one of the styles we build into client sites. Book a free 20-minute call, tell us about your business, and we'll suggest what would suit it.</p>
+    <div class="d-actions">
+      <a class="d-btn" href="/#contact">Book a free call</a>
+      <a class="d-btn ghost" href="/styles/">See all styles</a>
+    </div>
+    <p class="d-small">The pictures are our own 3D renders, not photos of a real business. Built by <a href="/">Avello Labs</a>.</p>
+    <p class="d-small">Pastry scan credits: this work is based on <a href="https://sketchfab.com/3d-models/almond-croissant-shack15-ferry-building-03f6493537284dbd998d4b3a7dbffc29" rel="noopener">"Almond Croissant (@Shack15, Ferry Building)"</a> by <a href="https://sketchfab.com/edemaistre" rel="noopener">Emm</a>, <a href="https://sketchfab.com/3d-models/scan-8c140109caaa47389e0d081ab35ad72f" rel="noopener">"Трубочка с заварным кремом [Scan]"</a> by <a href="https://sketchfab.com/hoxsvl.scan" rel="noopener">hoxsvl.scan</a> and <a href="https://sketchfab.com/3d-models/homemade-bread-rawscan-f95a2e18d8454902a779360306d680c5" rel="noopener">"Homemade Bread .::RAWscan::."</a> by <a href="https://sketchfab.com/spogna" rel="noopener">Andrea Spognetta (Spogna)</a>, each licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>. The scans were resized and relit.</p>
+  </div>
+</footer>
+</body>
+</html>

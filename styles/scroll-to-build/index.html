@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- A standalone style demo: its own look, no shared header or footer, so site.py sync leaves it alone.
+     Kept out of search (noindex) and out of the sitemap; /styles/ is the page people should land on. -->
+<meta name="avello-standalone" content="style-demo">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'; form-action 'none'">
+<title>Scroll to Build Demo | Avello Labs</title>
+<meta name="description" content="A live demo of scroll to build: scrolling plays a short film frame by frame, so a house goes up as you move down the page and comes apart going back up.">
+<link rel="canonical" href="https://avellolabs.com/styles/scroll-to-build/">
+<link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/assets/fx/fx.css">
+<link rel="stylesheet" href="/assets/fx/demo.css">
+<script src="/assets/fx/fx.js"></script>
+</head>
+<body class="demo">
+<header class="demo-bar">
+  <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
+  <p class="demo-bar-note"><b>Demo</b><span> by Avello Labs</span></p>
+  <a class="demo-bar-cta" href="/#contact">Book a free call</a>
+</header>
+
+<main>
+  <section class="fx-frames" data-fx="frames" data-src="/assets/fx/img/build/seq/d_{n}.webp" data-src-mobile="/assets/fx/img/build/seq/m_{n}.webp" data-count="60" data-len="5">
+    <div class="fx-frames-pin">
+      <img class="fx-frames-still" src="/assets/fx/img/build/seq/d_060.webp" width="1120" height="630" alt="A finished single-story house at blue hour, its windows glowing warm and the porch light on">
+      <div class="fx-frames-caps">
+        <div class="fx-cap" data-from="0" data-to=".08" data-pos="middle"><p class="d-kicker">Style demo</p><h1>Scroll to build</h1><p>Scroll down slowly. The house goes up as you go.</p></div>
+        <div class="fx-cap" data-from=".14" data-to=".33" data-pos="bottom"><h2>Walls up.</h2><p>It's a short film cut into still pictures. Scrolling picks which one you see.</p></div>
+        <div class="fx-cap" data-from=".39" data-to=".52" data-pos="bottom"><h2>Rafters up.</h2><p>Scroll back up and it comes apart again.</p></div>
+        <div class="fx-cap" data-from=".58" data-to=".84" data-pos="top"><h2>Closed in.</h2><p>Words like these can come and go at any point in the scroll.</p></div>
+        <div class="fx-cap" data-from=".91" data-pos="bottom"><h2>Lights on.</h2><p>It ends on your best picture, with a button to call or book.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="d-facts" data-fx="fade-up">
+    <div class="d-wrap">
+      <dl>
+        <div class="fx-up"><dt>The feel</dt><dd>Luxury, bold, futuristic. It feels like a film the visitor controls.</dd></div>
+        <div class="fx-up"><dt>Great for</dt><dd>Custom home builders, real estate developments, architects, watch and jewelry makers, and product launches.</dd></div>
+        <div class="fx-up"><dt>On a phone</dt><dd>Heavy. It downloads a set of pictures, so phones get their own smaller set and nothing loads until you reach it.</dd></div>
+        <div class="fx-up"><dt>With motion turned off</dt><dd>The last picture, with the words as normal text under it.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="d-cta">
+  <div class="d-wrap">
+    <h2>Want your site to feel like this?</h2>
+    <p>This is one of the styles we build into client sites. Book a free 20-minute call, tell us about your business, and we'll suggest what would suit it.</p>
+    <div class="d-actions">
+      <a class="d-btn" href="/#contact">Book a free call</a>
+      <a class="d-btn ghost" href="/styles/">See all styles</a>
+    </div>
+    <p class="d-small">The pictures are our own 3D renders, not photos of a real business. Built by <a href="/">Avello Labs</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,148 @@
+/* Style demos: the effects' own styles, shared by the showcase tiles (/styles/), the full demos and the sample sites.
+   Scripts: /assets/fx/. Colors come from these variables, which each page or tile sets for itself.
+   Rule for every effect: with no script, with reduced motion, or with ?plain=1, the page must still read well.
+   So the "before" states live under .fx-on (set by fx.js when motion is allowed) and are undone by .fx-failed. */
+:root {
+  --fx-bg: #070a19; --fx-text: #e8ecf7; --fx-muted: #9aa6c4; --fx-accent: #62aff9; --fx-accent-ink: #061325;
+  --fx-panel: #0e1532; --fx-len: 3;
+}
+
+/* ---------- Fade up ---------- */
+.fx-on [data-fx="fade-up"] .fx-rise, .fx-on [data-fx="fade-up"] .fx-up {
+  opacity: 0; transform: translate3d(0, 28px, 0);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
+.fx-on [data-fx="fade-up"] .fx-rise.is-in, .fx-on [data-fx="fade-up"] .fx-up.is-in { opacity: 1; transform: none; }
+.fx-on [data-fx="fade-up"].fx-failed .fx-rise, .fx-on [data-fx="fade-up"].fx-failed .fx-up { opacity: 1; transform: none; }
+
+/* ---------- Mask reveal ---------- */
+.fx-mask { position: relative; height: 100vh; height: 100svh; background: var(--fx-bg); color: var(--fx-text); }
+.fx-mask-pin { position: relative; height: 100%; overflow: hidden; }
+.fx-mask-clip { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; }
+.fx-mask-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+.fx-mask-shade { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.fx-mask-copy { position: absolute; left: 0; right: 0; bottom: 0; top: 0; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 max(20px, env(safe-area-inset-left)) max(11vh, calc(env(safe-area-inset-bottom) + 32px)); }
+.fx-on .fx-mask:not(.fx-failed) .fx-mask-clip { -webkit-clip-path: inset(48% 50% 48% 50%); clip-path: inset(48% 50% 48% 50%); will-change: clip-path; }
+.fx-on .fx-mask:not(.fx-failed) .fx-mask-img { will-change: transform; }
+.fx-on .fx-mask:not(.fx-failed) .fx-mask-copy > * { opacity: 0; transform: translate3d(0, 24px, 0);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
+.fx-on .fx-mask.is-open .fx-mask-copy > * { opacity: 1; transform: none; }
+.fx-on .fx-mask.is-open .fx-mask-copy > :nth-child(2) { transition-delay: .12s; }
+.fx-on .fx-mask.is-open .fx-mask-copy > :nth-child(3) { transition-delay: .24s; }
+.fx-on .fx-mask.is-open .fx-mask-copy > :nth-child(4) { transition-delay: .36s; }
+/* Scroll mode: the section is taller and the picture stays pinned while it opens. */
+.fx-on .fx-mask[data-fx-mode="scroll"]:not(.fx-failed) { height: 230vh; height: 230lvh; }
+.fx-on .fx-mask[data-fx-mode="scroll"]:not(.fx-failed) .fx-mask-pin { position: -webkit-sticky; position: sticky; top: 0; height: 100vh; height: 100lvh; }
+
+/* ---------- Frame sequence (scroll to build, product flip) ---------- */
+/* Plain: the still picture(s), then the words as a normal list. */
+.fx-frames { position: relative; background: var(--fx-bg); color: var(--fx-text); }
+.fx-frames-still { display: block; width: 100%; height: auto; }
+.fx-frames-caps { display: grid; gap: 1.4rem; padding: 2rem 20px; max-width: 44rem; margin: 0 auto; }
+/* Live: a pinned canvas with the words laid over it. */
+.fx-frames.is-live { height: calc((var(--fx-len) + 1) * 100vh); height: calc((var(--fx-len) + 1) * 100lvh); }
+.fx-frames.is-live .fx-frames-pin { position: -webkit-sticky; position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+.fx-frames.is-live .fx-frames-still { display: none; }
+.fx-frames-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; }
+.fx-frames.is-live .fx-frames-caps { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: block; padding: 0; max-width: none; pointer-events: none; }
+.fx-frames.is-live .fx-cap { position: absolute; left: 0; right: 0; padding: 0 max(20px, 6vw); opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.fx-frames.is-live .fx-cap[data-pos="top"] { top: max(14vh, 84px); }
+.fx-frames.is-live .fx-cap[data-pos="middle"] { top: 50%; margin-top: -3.5rem; text-align: center; }
+.fx-frames.is-live .fx-cap[data-pos="bottom"], .fx-frames.is-live .fx-cap:not([data-pos]) { bottom: max(16vh, 96px); }
+.fx-frames.is-live .fx-cap a { pointer-events: auto; }
+.fx-frames.is-live:not([data-fit="contain"]) .fx-cap { text-shadow: 0 1px 16px rgba(0, 0, 0, .7), 0 0 2px rgba(0, 0, 0, .5); }
+body:not(.theme-contractor) .fx-frames.is-live:not([data-fit="contain"]) .fx-cap .d-kicker { color: #fff; }
+/* Optional ending: a flash that grows out of one point, then a photo. Plain: the photo simply follows the still. */
+.fx-frames-photo { display: block; width: 100%; height: auto; }
+.fx-frames-flash { display: none; }
+.fx-frames.is-live .fx-frames-photo, .fx-frames.is-live .fx-frames-flash { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0;
+  will-change: opacity, transform; }
+.fx-frames.is-live .fx-frames-photo { object-fit: cover; }
+.fx-frames.is-live .fx-frames-flash { display: block; pointer-events: none;
+  background: radial-gradient(circle at var(--fx-lens, 50% 50%), #fff 0, #fff 14%, rgba(255, 255, 255, .85) 24%, rgba(255, 255, 255, 0) 46%); }
+.fx-frames-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .12); transition: opacity .5s; }
+.fx-frames-bar i { display: block; height: 100%; background: var(--fx-accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .2s; }
+.fx-frames-bar.is-done { opacity: 0; }
+/* Mini (showcase tile): no pinning, it fills its box. */
+.fx-frames[data-fx-mode="mini"].is-live { height: 100%; }
+.fx-frames[data-fx-mode="mini"].is-live .fx-frames-pin { position: relative; height: 100%; }
+
+/* ---------- Pinch scroll ---------- */
+.fx-pinch-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; --fx-skew: 0deg; --fx-sy: 1; }
+.fx-on .fx-pinch-card { transform: skewY(var(--fx-skew)) scaleY(var(--fx-sy)); transform-origin: 50% 50%; }
+.fx-on .fx-pinch-list.is-moving .fx-pinch-card { will-change: transform; }
+
+/* ---------- Cursor reveal ---------- */
+.fx-reveal { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--fx-panel); touch-action: pan-y; }
+.fx-reveal img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+.fx-reveal-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; }
+.fx-reveal.is-live .fx-reveal-top { visibility: hidden; }
+.fx-reveal.is-live { cursor: crosshair; }
+/* Plain: a before/after slider */
+.fx-reveal-line { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); pointer-events: none; }
+.fx-reveal-range { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.fx-reveal.is-slider:focus-within { outline: 3px solid var(--fx-accent); outline-offset: 3px; }
+.fx-reveal.is-slider .fx-reveal-line::after { content: ""; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+
+/* ---------- Curved carousel ---------- */
+/* Plain: a grid. */
+.fx-cc-list { list-style: none; margin: 0 auto; padding: 0 16px; max-width: 1100px; display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.fx-cc-list li { position: relative; border-radius: 14px; overflow: hidden; background: var(--fx-panel); aspect-ratio: 4 / 5; }
+.fx-cc-list img, .fx-cc-panel img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fx-cc-list span, .fx-cc-panel span { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; text-align: left; font-weight: 600; font-size: .95rem;
+  color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .7)); }
+/* Live: stage (perspective) > tilt (the cylinder's lean) > ring (turns) > panels. */
+.fx-cc.is-live .fx-cc-list { display: none; }
+.fx-cc-stage { position: relative; height: calc(var(--fx-ph, 300px) + 110px); -webkit-perspective: 1300px; perspective: 1300px; overflow: hidden;
+  touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.fx-cc-stage.is-dragging { cursor: grabbing; }
+.fx-cc-stage:focus-visible { outline: 3px solid var(--fx-accent); outline-offset: -4px; border-radius: 16px; }
+.fx-cc-tilt, .fx-cc-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; -webkit-transform-style: preserve-3d; transform-style: preserve-3d; }
+.fx-cc-tilt { transform: rotateX(-7deg) rotateZ(-3deg); }
+.fx-cc-ring { will-change: transform; }
+.fx-cc-panel { position: absolute; left: calc(var(--fx-pw, 240px) / -2); top: calc(var(--fx-ph, 300px) / -2); width: var(--fx-pw, 240px); height: var(--fx-ph, 300px);
+  margin: 0; padding: 0; border: 0; border-radius: 14px; background: var(--fx-panel); overflow: hidden; cursor: pointer; font: inherit;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, .45); }
+.fx-cc-panel img { pointer-events: none; -webkit-user-drag: none; }
+.fx-cc-panel:focus-visible { outline: 3px solid var(--fx-accent); outline-offset: -3px; }
+.fx-cc-controls { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 20px; }
+.fx-cc-arrow { width: 48px; height: 48px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--fx-text) 30%, transparent);
+  background: color-mix(in srgb, var(--fx-text) 7%, transparent); color: var(--fx-text); cursor: pointer; font-size: 1.2rem; }
+.fx-cc-arrow:hover { border-color: var(--fx-accent); }
+.fx-cc-now { min-width: 11em; text-align: center; margin: 0; color: var(--fx-muted); font-size: .95rem; }
+.fx-cc-dialog { width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0 0 18px; border: 0; border-radius: 18px;
+  background: var(--fx-panel); color: var(--fx-text); overflow: auto; text-align: center; }
+.fx-cc-dialog::backdrop { background: rgba(0, 0, 0, .72); }
+.fx-cc-dialog img { display: block; width: 100%; max-height: 66vh; object-fit: cover; }
+.fx-cc-d-title { margin: 16px 20px 12px; font-weight: 600; }
+.fx-cc-d-close { min-height: 44px; padding: 10px 24px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--fx-text) 35%, transparent);
+  background: transparent; color: var(--fx-text); font: inherit; cursor: pointer; }
+/* Mini (showcase tile) */
+.fx-cc[data-fx-mode="mini"] .fx-cc-stage { height: 100%; -webkit-perspective: 700px; perspective: 700px; cursor: inherit; }
+.fx-cc[data-fx-mode="mini"] .fx-cc-panel { border-radius: 8px; box-shadow: 0 8px 22px rgba(0, 0, 0, .45); cursor: inherit; }
+.fx-cc[data-fx-mode="mini"] .fx-cc-panel span { display: none; }
+
+/* ---------- Image tunnel ---------- */
+/* Plain: a grid. */
+.fx-tunnel { position: relative; background: var(--fx-bg); color: var(--fx-text); }
+.fx-tunnel-list { list-style: none; margin: 0 auto; padding: 24px 16px; max-width: 1100px; display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+.fx-tunnel-list img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
+.fx-tunnel-end { padding: 2rem 20px 3rem; text-align: center; }
+/* Live */
+.fx-tunnel.is-live { height: calc((var(--fx-len) + 1) * 100vh); height: calc((var(--fx-len) + 1) * 100lvh); }
+.fx-tunnel.is-live .fx-tunnel-pin { position: -webkit-sticky; position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+.fx-tunnel.is-live .fx-tunnel-list { display: none; }
+.fx-tunnel-scene { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; }
+.fx-tunnel-scene::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, var(--fx-bg) 0, var(--fx-bg) 4%, transparent 34%); }
+.fx-tunnel-tube { position: absolute; left: 50%; top: 50%; width: 0; height: 0; -webkit-transform-style: preserve-3d; transform-style: preserve-3d; will-change: transform; }
+.fx-tunnel-cell { position: absolute; overflow: hidden; border-radius: 10px; background: var(--fx-panel); }
+.fx-tunnel-cell img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fx-tunnel.is-live .fx-tunnel-end { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%) scale(.94); padding: 0 20px; opacity: 0; visibility: hidden;
+  transition: opacity .5s ease, transform .5s ease, visibility 0s .5s; }
+.fx-tunnel.is-live .fx-tunnel-end.is-in { opacity: 1; visibility: visible; transform: translateY(-50%); transition-delay: 0s; }
+.fx-tunnel[data-fx-mode="mini"].is-live { height: 100%; }
+.fx-tunnel[data-fx-mode="mini"].is-live .fx-tunnel-pin { position: relative; height: 100%; }

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- A standalone style demo: its own look, no shared header or footer, so site.py sync leaves it alone.
+     Kept out of search (noindex) and out of the sitemap; /styles/ is the page people should land on. -->
+<meta name="avello-standalone" content="style-demo">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'; form-action 'none'">
+<title>Image Tunnel Demo | Avello Labs</title>
+<meta name="description" content="A live demo of the image tunnel: scrolling flies you down a tube lined with pictures and out the far end. Built with no heavy 3D engine, so it stays quick.">
+<link rel="canonical" href="https://avellolabs.com/styles/image-tunnel/">
+<link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/assets/fx/fx.css">
+<link rel="stylesheet" href="/assets/fx/demo.css">
+<script src="/assets/fx/fx.js"></script>
+</head>
+<body class="demo">
+<header class="demo-bar">
+  <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
+  <p class="demo-bar-note"><b>Demo</b><span> by Avello Labs</span></p>
+  <a class="demo-bar-cta" href="/#contact">Book a free call</a>
+</header>
+
+<main>
+  <section class="fx-tunnel" data-fx="image-tunnel" data-len="4">
+    <div class="fx-tunnel-pin">
+      <div class="d-tunnel-top" data-fade-out><p class="d-kicker">Style demo</p><h1>Image tunnel</h1><p>Scroll down to fly through.</p></div>
+      <ul class="fx-tunnel-list" aria-label="Sample pictures">
+        <li><img src="/assets/fx/img/jewelry/pieces/p_01.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/build/projects/p_01.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/bakery/menu/m_01.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_02.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/build/projects/p_02.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/bakery/menu/m_02.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_03.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/build/projects/p_03.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/bakery/menu/m_03.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_04.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/build/projects/p_04.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/bakery/menu/m_04.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_05.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/build/projects/p_05.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/bakery/menu/m_05.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_06.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/build/projects/p_06.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/bakery/menu/m_06.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_07.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/build/projects/p_07.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_08.webp" loading="lazy" alt=""></li>
+        <li><img src="/assets/fx/img/build/projects/p_08.webp" loading="lazy" alt=""></li>
+      </ul>
+      <div class="fx-tunnel-end"><h2>And out the other side.</h2><p>Every picture you passed could be one of yours.</p></div>
+    </div>
+  </section>
+  <section class="d-facts" data-fx="fade-up">
+    <div class="d-wrap">
+      <dl>
+        <div class="fx-up"><dt>The feel</dt><dd>Futuristic, bold, playful. It's the showiest style here.</dd></div>
+        <div class="fx-up"><dt>Great for</dt><dd>Photographers, videographers, music venues, nightlife, events and agencies.</dd></div>
+        <div class="fx-up"><dt>On a phone</dt><dd>Medium. The pictures are placed once, then a single thing moves per frame. Phones get a narrower tunnel with fewer pictures.</dd></div>
+        <div class="fx-up"><dt>With motion turned off</dt><dd>The same pictures in a simple grid. People who get motion sick never see the flight.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="d-cta">
+  <div class="d-wrap">
+    <h2>Want your site to feel like this?</h2>
+    <p>This is one of the styles we build into client sites. Book a free 20-minute call, tell us about your business, and we'll suggest what would suit it.</p>
+    <div class="d-actions">
+      <a class="d-btn" href="/#contact">Book a free call</a>
+      <a class="d-btn ghost" href="/styles/">See all styles</a>
+    </div>
+    <p class="d-small">The pictures are our own 3D renders, not photos of a real business. Built by <a href="/">Avello Labs</a>.</p>
+    <p class="d-small">Ring model credit: this work is based on <a href="https://sketchfab.com/3d-models/antique-diamond-engagement-ring-052e699d724243cd98f76efcf847b39a" rel="noopener">"Antique Diamond Engagement Ring"</a> by <a href="https://sketchfab.com/muratgt" rel="noopener">muratgt</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>. The model was changed: new stones, metals and lighting.</p>
+    <p class="d-small">Pastry scan credits: this work is based on <a href="https://sketchfab.com/3d-models/almond-croissant-shack15-ferry-building-03f6493537284dbd998d4b3a7dbffc29" rel="noopener">"Almond Croissant (@Shack15, Ferry Building)"</a> by <a href="https://sketchfab.com/edemaistre" rel="noopener">Emm</a>, <a href="https://sketchfab.com/3d-models/scan-8c140109caaa47389e0d081ab35ad72f" rel="noopener">"Трубочка с заварным кремом [Scan]"</a> by <a href="https://sketchfab.com/hoxsvl.scan" rel="noopener">hoxsvl.scan</a> and <a href="https://sketchfab.com/3d-models/homemade-bread-rawscan-f95a2e18d8454902a779360306d680c5" rel="noopener">"Homemade Bread .::RAWscan::."</a> by <a href="https://sketchfab.com/spogna" rel="noopener">Andrea Spognetta (Spogna)</a>, each licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>. The scans were resized and relit.</p>
+  </div>
+</footer>
+</body>
+</html>

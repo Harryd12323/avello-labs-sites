@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- A standalone style demo: its own look, no shared header or footer, so site.py sync leaves it alone.
+     Kept out of search (noindex) and out of the sitemap; /styles/ is the page people should land on. -->
+<meta name="avello-standalone" content="style-demo">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'; form-action 'none'">
+<title>Mask Reveal Demo | Avello Labs</title>
+<meta name="description" content="A live demo of the mask reveal: the page opens from a thin strip of one picture to the full screen, then the headline rises in. Try it on your phone.">
+<link rel="canonical" href="https://avellolabs.com/styles/mask-reveal/">
+<link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/assets/fx/fx.css">
+<link rel="stylesheet" href="/assets/fx/demo.css">
+<script src="/assets/fx/fx.js"></script>
+</head>
+<body class="demo">
+<header class="demo-bar">
+  <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
+  <p class="demo-bar-note"><b>Demo</b><span> by Avello Labs</span></p>
+  <a class="demo-bar-cta" href="/#contact">Book a free call</a>
+</header>
+
+<main>
+  <section class="fx-mask" data-fx="mask-reveal">
+    <div class="fx-mask-pin">
+      <div class="fx-mask-clip">
+        <picture>
+          <source media="(max-width: 700px)" srcset="/assets/fx/img/jewelry/hero-tall.webp">
+          <img class="fx-mask-img" src="/assets/fx/img/jewelry/hero-wide.webp" alt="A gold ring with a blue sapphire, lit by one beam of light on a dark surface">
+        </picture>
+        <div class="fx-mask-shade"></div>
+      </div>
+      <div class="fx-mask-copy">
+        <p class="d-kicker">Style demo</p>
+        <h1>Mask reveal</h1>
+        <p class="d-lede">The page opens like a curtain. One picture starts as a thin strip, stretches across, then fills the screen.</p>
+        <div class="d-actions"><button class="d-btn" type="button" data-replay>Play it again</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="d-facts" data-fx="fade-up">
+    <div class="d-wrap">
+      <dl>
+        <div class="fx-up"><dt>The feel</dt><dd>Luxury, calm, bold. It makes a slow, confident first impression.</dd></div>
+        <div class="fx-up"><dt>Great for</dt><dd>Jewelers, hotels, fine dining, wedding venues, interior designers, photographers and real estate.</dd></div>
+        <div class="fx-up"><dt>On a phone</dt><dd>Light. One picture and one short animation, played once when the page opens.</dd></div>
+        <div class="fx-up"><dt>With motion turned off</dt><dd>The picture and the headline are simply there from the start. Nothing moves.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="d-cta">
+  <div class="d-wrap">
+    <h2>Want your site to feel like this?</h2>
+    <p>This is one of the styles we build into client sites. Book a free 20-minute call, tell us about your business, and we'll suggest what would suit it.</p>
+    <div class="d-actions">
+      <a class="d-btn" href="/#contact">Book a free call</a>
+      <a class="d-btn ghost" href="/styles/">See all styles</a>
+    </div>
+    <p class="d-small">The pictures are our own 3D renders, not photos of a real business. Built by <a href="/">Avello Labs</a>.</p>
+    <p class="d-small">Ring model credit: this work is based on <a href="https://sketchfab.com/3d-models/antique-diamond-engagement-ring-052e699d724243cd98f76efcf847b39a" rel="noopener">"Antique Diamond Engagement Ring"</a> by <a href="https://sketchfab.com/muratgt" rel="noopener">muratgt</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>. The model was changed: new stones, metals and lighting.</p>
+  </div>
+</footer>
+</body>
+</html>

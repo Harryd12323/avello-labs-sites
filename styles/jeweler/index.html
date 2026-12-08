@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- A standalone style demo: its own look, no shared header or footer, so site.py sync leaves it alone.
+     Kept out of search (noindex) and out of the sitemap; /styles/ is the page people should land on. -->
+<meta name="avello-standalone" content="style-demo">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'; form-action 'none'">
+<title>Luxury Jeweler Sample Site | Avello Labs</title>
+<meta name="description" content="A sample site for an invented jeweler, built to show a luxury style: mask reveal opening, a ring that turns as you scroll, and a curved carousel.">
+<link rel="canonical" href="https://avellolabs.com/styles/jeweler/">
+<link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="/assets/fx/fx.css">
+<link rel="stylesheet" href="/assets/fx/demo.css">
+<script src="/assets/fx/fx.js"></script>
+</head>
+<body class="demo theme-jeweler">
+<header class="demo-bar">
+  <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
+  <p class="demo-bar-note"><b>Demo site</b>, not a real business</p>
+  <a class="demo-bar-cta" href="/#contact">Book a free call</a>
+</header>
+
+<nav class="s-nav" aria-label="Sample site">
+  <a class="s-brand" href="#top">Liorelle</a>
+  <ul class="s-links"><li><a href="#stone">Your stone</a></li><li><a href="#collection">Collection</a></li><li><a href="#visit">Visit</a></li></ul>
+</nav>
+<main id="top">
+  <section class="fx-mask" data-fx="mask-reveal">
+    <div class="fx-mask-pin">
+      <div class="fx-mask-clip">
+        <picture>
+          <source media="(max-width: 700px)" srcset="/assets/fx/img/jewelry/hero-tall.webp">
+          <img class="fx-mask-img" src="/assets/fx/img/jewelry/hero-wide.webp" alt="A gold ring with a blue sapphire, lit by one beam of light on a dark surface">
+        </picture>
+        <div class="fx-mask-shade"></div>
+      </div>
+      <div class="fx-mask-copy">
+        <p class="d-kicker">Fine jewelry, made by hand</p>
+        <h1>Made to be handed down.</h1>
+        <p class="d-lede">Rings and bands, drawn with you and made at our own bench.</p>
+        <div class="d-actions"><a class="d-btn" href="#collection">See the collection</a><a class="d-btn ghost" href="#visit">Book a visit</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-sec" data-fx="fade-up">
+    <div class="d-wrap">
+      <p class="d-kicker fx-up">How we work</p>
+      <h2 class="fx-up">One piece at a time.</h2>
+      <p class="s-lede fx-up">We don't keep a warehouse. Every piece starts as a conversation and a pencil sketch, and it's finished by the same hands that began it.</p>
+      <div class="s-cols">
+        <div class="fx-up"><h3>Drawn with you</h3><p>Bring an idea, a photo or a family stone. We sketch until it looks like yours.</p></div>
+        <div class="fx-up"><h3>Stones you can see</h3><p>We lay the stones out side by side, in daylight, so you choose with your own eyes.</p></div>
+        <div class="fx-up"><h3>Made at our bench</h3><p>Cast, set and polished in our own workshop, then checked under the loupe before it leaves.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stone" class="fx-frames" data-fx="frames" data-src="/assets/fx/img/jewelry/flip/f_{n}.webp" data-count="40" data-fit="contain" data-zoom=".66" data-bg="#0c1730,#2a0d1c" data-len="2.5"
+           data-alt="A gold ring turning. Its stone changes from blue sapphire to red ruby halfway round.">
+    <div class="fx-frames-pin">
+      <div class="d-stills">
+        <img src="/assets/fx/img/jewelry/flip-start.webp" width="800" height="800" loading="lazy" alt="A gold ring with a blue sapphire">
+        <img src="/assets/fx/img/jewelry/flip-end.webp" width="800" height="800" loading="lazy" alt="The same gold ring with a red ruby">
+      </div>
+      <div class="fx-frames-caps">
+        <div class="fx-cap" data-from="0" data-to=".4" data-pos="top"><p class="d-kicker">Your stone</p><h2>Sapphire.</h2><p>Deep blue, set in yellow gold.</p></div>
+        <div class="fx-cap" data-from=".6" data-pos="bottom"><h2>Or ruby.</h2><p>The same setting, made for the stone you choose.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="collection" class="s-sec">
+    <div class="d-wrap s-head" data-fx="fade-up">
+      <p class="d-kicker fx-up">The collection</p>
+      <h2 class="fx-up">A few recent pieces.</h2>
+      <p class="s-lede fx-up">Turn the wheel, and tap a piece to see it closer.</p>
+    </div>
+    <div class="fx-cc" data-fx="curved-carousel" data-label="Recent pieces. Use the left and right arrow keys to turn it.">
+      <ul class="fx-cc-list">
+        <li><img src="/assets/fx/img/jewelry/pieces/p_01.webp" width="640" height="800" loading="lazy" alt="A diamond solitaire ring in yellow gold"><span>Solitaire in yellow gold</span></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_02.webp" width="640" height="800" loading="lazy" alt="A blue sapphire ring in white gold"><span>Sapphire in white gold</span></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_03.webp" width="640" height="800" loading="lazy" alt="A ruby ring in rose gold"><span>Ruby in rose gold</span></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_04.webp" width="640" height="800" loading="lazy" alt="A gold cluster ring with an oval center stone ringed by smaller stones"><span>Halo cluster ring</span></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_05.webp" width="640" height="800" loading="lazy" alt="A woven yellow gold ring set with diamonds"><span>Woven gold ring</span></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_06.webp" width="640" height="800" loading="lazy" alt="A stone-set band in an open ring box"><span>Eternity band, boxed</span></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_07.webp" width="640" height="800" loading="lazy" alt="Three loose diamonds in different cuts"><span>Loose diamonds</span></li>
+        <li><img src="/assets/fx/img/jewelry/pieces/p_08.webp" width="640" height="800" loading="lazy" alt="A loose ruby, sapphire and emerald"><span>Colored stones</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="visit" class="s-sec" data-fx="fade-up">
+    <div class="d-wrap s-visit">
+      <div>
+        <p class="d-kicker fx-up">Visit</p>
+        <h2 class="fx-up">Come and try things on.</h2>
+        <p class="s-lede fx-up">We see people by appointment, so the bench is yours for the hour and nobody is rushed.</p>
+        <div class="d-actions fx-up"><a class="d-btn" href="#visit">Book a visit</a></div>
+      </div>
+      <address class="fx-up">
+        <b>Liorelle Fine Jewelry</b>12 Sample Street<br>Sampletown
+        <b>Open</b>Tuesday to Saturday, by appointment
+        <b>Call</b>(555) 010-0142
+      </address>
+    </div>
+  </section>
+  <div class="s-foot"><div class="d-wrap">
+    <p>Liorelle is an invented name. This is a sample site, so the address, phone number and buttons above don't go anywhere.</p>
+    <p>Styles used on this page: <a href="/styles/mask-reveal/">mask reveal</a>, <a href="/styles/product-flip/">product flip</a>, <a href="/styles/curved-carousel/">curved carousel</a> and <a href="/styles/fade-up/">fade ups</a>.</p>
+  </div></div>
+</main>
+
+<footer class="d-cta">
+  <div class="d-wrap">
+    <h2>Want your site to feel like this?</h2>
+    <p>Liorelle is a sample we built to show a luxury style. Book a free 20-minute call, tell us about your business, and we'll suggest what would suit it.</p>
+    <div class="d-actions">
+      <a class="d-btn" href="/#contact">Book a free call</a>
+      <a class="d-btn ghost" href="/styles/">See all styles</a>
+    </div>
+    <p class="d-small">Liorelle is not a real business. The pictures are our own 3D renders, not photos of a real business. Built by <a href="/">Avello Labs</a>.</p>
+    <p class="d-small">Ring model credit: this work is based on <a href="https://sketchfab.com/3d-models/antique-diamond-engagement-ring-052e699d724243cd98f76efcf847b39a" rel="noopener">"Antique Diamond Engagement Ring"</a> by <a href="https://sketchfab.com/muratgt" rel="noopener">muratgt</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>. The model was changed: new stones, metals and lighting.</p>
+  </div>
+</footer>
+</body>
+</html>

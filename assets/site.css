@@ -201,6 +201,7 @@ section.block { padding: 5rem 0; border-top: 1px solid var(--line); }
 .slide h3 span { color: var(--muted); font-weight: 400; font-size: .9rem; }
 .slide p { margin-top: .3rem; color: var(--muted); font-size: .95rem; }
 .car-count { margin-top: 1rem; color: var(--muted); font-size: .85rem; }
+.work-more { margin-top: 1.25rem; color: var(--muted); max-width: 40rem; }
 
 /* Lightbox */
 .lightbox { width: min(100vw - 1.5rem, 76rem); max-height: calc(100dvh - 1.5rem); margin: auto; padding: 0; border: 1px solid var(--line-bright);

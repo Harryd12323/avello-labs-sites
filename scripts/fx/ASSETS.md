@@ -1,0 +1,130 @@
+# Assets for the /styles/ showcase renders
+
+Realism rule (owner, 2026-12-07): photoreal 3D from real assets first (Poly Haven, then Sketchfab CC0/CC-BY, then
+BlenderKit free), paid options under $50 next, code-built last. This file logs every downloaded asset, its licence
+and the credit it needs. Downloaded files are kept outside git in `~/.cache/avello-fx-assets/`.
+
+CC-BY assets need a visible credit. When one is used in a picture on the site, add its line to the credits on
+/styles/ before publishing.
+
+## On the site
+
+| Asset | Author | Licence | Used for | Where the credit shows |
+| --- | --- | --- | --- | --- |
+| "Nikon D6" (https://sketchfab.com/3d-models/nikon-d6-a258ee3070fe43abb8686cab42ef86d4) | The Clipping Path Service, LLC. (https://sketchfab.com/theclippingpathservice) | CC-BY 4.0, credit needed | Camera build frames in `assets/fx/img/camera/` (rendered in `~/design-library-poc`, see its `pipeline/ASSETS.md`; markings removed, glass and lighting redone; studio light is Poly Haven CC0) | /styles/ fine print and the foot of /styles/camera-build/ |
+
+## Downloaded (2026-12-07)
+
+Fetched by `scripts/fx/fetch_assets.py`. "Credit needed: Yes" means the licence is CC-BY: the author and a link
+must be credited wherever the picture is published.
+BlenderKit's royalty free licence allows use in rendered pictures, including commercial ones, without credit; it does
+not allow passing on the model files themselves, so they stay out of git.
+So far these are used in test stills only. Nothing from them is on the site yet.
+
+| Asset | Author | Site | Licence | Credit needed | Used for | Source | Local folder |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Croissant (model, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | bakery | https://polyhaven.com/a/croissant | `polyhaven/croissant/` |
+| Carrot Cake (model, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | bakery | https://polyhaven.com/a/carrot_cake | `polyhaven/carrot_cake/` |
+| Strawberry Chocolate Cake (model, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | bakery | https://polyhaven.com/a/strawberry_chocolate_cake | `polyhaven/strawberry_chocolate_cake/` |
+| Hamburger Buns (model, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | bakery (spare) | https://polyhaven.com/a/hamburger_buns | `polyhaven/hamburger_buns/` |
+| Wooden Cutting Board (model, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | bakery | https://polyhaven.com/a/wooden_cutting_board | `polyhaven/wooden_cutting_board/` |
+| Tea Set 01 (model, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | bakery (spare) | https://polyhaven.com/a/tea_set_01 | `polyhaven/tea_set_01/` |
+| Wood Table Worn (texture, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | bakery table | https://polyhaven.com/a/wood_table_worn | `polyhaven/wood_table_worn/` |
+| Marble 01 (texture, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | bakery (spare) | https://polyhaven.com/a/marble_01 | `polyhaven/marble_01/` |
+| Rough Linen (texture, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | bakery (spare) | https://polyhaven.com/a/rough_linen | `polyhaven/rough_linen/` |
+| Lythwood Room (hdri, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | bakery light | https://polyhaven.com/a/lythwood_room | `polyhaven/hdri/lythwood_room_2k.exr` |
+| Brown Photostudio 02 (hdri, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | first bakery test only | https://polyhaven.com/a/brown_photostudio_02 | `polyhaven/hdri/brown_photostudio_02_2k.exr` |
+| Studio Small 09 (hdri, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | jewelry (spare) | https://polyhaven.com/a/studio_small_09 | `polyhaven/hdri/studio_small_09_2k.exr` |
+| Monochrome Studio 02 (hdri, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | jewelry light | https://polyhaven.com/a/monochrome_studio_02 | `polyhaven/hdri/monochrome_studio_02_2k.exr` |
+| Velour Velvet (texture, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | jewelry surface | https://polyhaven.com/a/velour_velvet | `polyhaven/velour_velvet/` |
+| Slab Tiles (texture, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | first jewelry test only | https://polyhaven.com/a/slab_tiles | `polyhaven/slab_tiles/` |
+| Oriented Strand Board (texture, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | house sheathing | https://polyhaven.com/a/oriented_strand_board | `polyhaven/oriented_strand_board/` |
+| Plywood (texture, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | house lumber | https://polyhaven.com/a/plywood | `polyhaven/plywood/` |
+| White Planks Clean (texture, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | house (spare) | https://polyhaven.com/a/white_planks_clean | `polyhaven/white_planks_clean/` |
+| Weathered Plank Siding (texture, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | house (spare) | https://polyhaven.com/a/weathered_plank_siding | `polyhaven/weathered_plank_siding/` |
+| Box Profile Metal Sheet (texture, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | house (spare) | https://polyhaven.com/a/box_profile_metal_sheet | `polyhaven/box_profile_metal_sheet/` |
+| Concrete Floor (texture, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | house slab | https://polyhaven.com/a/concrete_floor | `polyhaven/concrete_floor/` |
+| Brown Mud Dry (texture, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | house lot | https://polyhaven.com/a/brown_mud_dry | `polyhaven/brown_mud_dry/` |
+| Raw Plank Wall (texture, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | house (spare) | https://polyhaven.com/a/raw_plank_wall | `polyhaven/raw_plank_wall/` |
+| Pine Tree 01 (model, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | house lot (not used yet) | https://polyhaven.com/a/pine_tree_01 | `polyhaven/pine_tree_01/` |
+| Fir Tree 01 (model, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | house lot: the trees behind the house | https://polyhaven.com/a/fir_tree_01 | `polyhaven/fir_tree_01/` |
+| Grass Medium 01 (model, 2k) | Poly Haven contributors | Poly Haven | CC0 | No | house lot: grass patches | https://polyhaven.com/a/grass_medium_01 | `polyhaven/grass_medium_01/` |
+| Evening Field (hdri, 4k) | Poly Haven contributors | Poly Haven | CC0 | No | house sky (downloaded, not used) | https://polyhaven.com/a/evening_field | `polyhaven/hdri/evening_field_4k.exr` |
+| Kloppenheim 05 (hdri, 4k) | Poly Haven contributors | Poly Haven | CC0 | No | house sky: day | https://polyhaven.com/a/kloppenheim_05 | `polyhaven/hdri/kloppenheim_05_4k.exr` |
+| Kloppenheim 06 (hdri, 4k) | Poly Haven contributors | Poly Haven | CC0 | No | house sky: sunset | https://polyhaven.com/a/kloppenheim_06 | `polyhaven/hdri/kloppenheim_06_4k.exr` |
+| Kloppenheim 02 (hdri, 4k) | Poly Haven contributors | Poly Haven | CC0 | No | house sky: night | https://polyhaven.com/a/kloppenheim_02 | `polyhaven/hdri/kloppenheim_02_4k.exr` |
+| Evening Meadow (hdri, 4k) | Poly Haven contributors | Poly Haven | CC0 | No | house sky | https://polyhaven.com/a/evening_meadow | `polyhaven/hdri/evening_meadow_4k.exr` |
+| Timber Truss Roof Structure And Frame | Freimans | Sketchfab | CC-BY 4.0 | **Yes** | house, option B test | https://sketchfab.com/3d-models/timber-truss-roof-structure-and-frame-4cee9a687dc348e49851a40be6bac68a | `sketchfab/timber_truss_frame/` |
+| Timber Trusses And Wall Frame For kindergarten | Freimans | Sketchfab | CC-BY 4.0 | **Yes** | house (spare, not opened) | https://sketchfab.com/3d-models/timber-trusses-and-wall-frame-for-kindergarten-8e50a69b2cf24c8eb56bafb93d4c0593 | `sketchfab/timber_frame_kindergarten/` |
+| Antique Diamond Engagement Ring | muratgt | Sketchfab | CC-BY 4.0 | **Yes** | jewelry test | https://sketchfab.com/3d-models/antique-diamond-engagement-ring-052e699d724243cd98f76efcf847b39a | `sketchfab/antique_diamond_ring/` |
+| Diamond Ring | rik_s_art | Sketchfab | CC-BY 4.0 | **Yes** | jewelry (spare) | https://sketchfab.com/3d-models/diamond-ring-523a594780b84e1c9cf8cfae662581a0 | `sketchfab/diamond_ring_rik/` |
+| Gems (21 different shapes) | Vivien Deroche | Sketchfab | CC-BY 4.0 | **Yes** | jewelry (spare) | https://sketchfab.com/3d-models/gems-21-different-shapes-1fb35b1aefae4d819dde9de90162602a | `sketchfab/gems_21_shapes/` |
+| Baked goods | Rigsters | Sketchfab | CC-BY 4.0 | **Yes** | bakery menu (not used yet) | https://sketchfab.com/3d-models/baked-goods-d1ae09e3cb8343bc8790b15928452906 | `sketchfab/baked_goods_rigsters/` |
+| Homemade Bread   .::RAWscan::. | Andrea Spognetta (Spogna) | Sketchfab | CC-BY 4.0 | **Yes** | bakery menu, hero and reveal | https://sketchfab.com/3d-models/homemade-bread-rawscan-f95a2e18d8454902a779360306d680c5 | `sketchfab/homemade_bread_rawscan/` |
+| Трубочка с заварным кремом [Scan] | hoxsvl.scan | Sketchfab | CC-BY 4.0 | **Yes** | bakery menu, hero and reveal | https://sketchfab.com/3d-models/scan-8c140109caaa47389e0d081ab35ad72f | `sketchfab/cream_horn_scan/` |
+| Almond Croissant (@Shack15, Ferry Building) | Emm | Sketchfab | CC-BY 4.0 | **Yes** | bakery menu, hero and reveal | https://sketchfab.com/3d-models/almond-croissant-shack15-ferry-building-03f6493537284dbd998d4b3a7dbffc29 | `sketchfab/almond_croissant_scan/` |
+| Round brilliant cut diamond | Michal CG | BlenderKit free | Royalty free | No | jewelry (spare) | https://www.blenderkit.com/get-blenderkit/c2669b53-4b5b-4174-9605-ef8ce0d97351/ | `blenderkit/round_brilliant_diamond/` |
+| Pear cut diamond | Michal CG | BlenderKit free | Royalty free | No | jewelry (spare) | https://www.blenderkit.com/get-blenderkit/9fd8f30f-7399-4425-a3c5-514475da76df/ | `blenderkit/pear_cut_diamond/` |
+| Asscher cut diamond | Michal CG | BlenderKit free | Royalty free | No | jewelry (spare) | https://www.blenderkit.com/get-blenderkit/982ac45a-b981-46b3-a7f9-a2e0a0d312ab/ | `blenderkit/asscher_cut_diamond/` |
+| Diamond Jewellery Ring | Mohid Tahir | BlenderKit free | Royalty free | No | jewelry test | https://www.blenderkit.com/get-blenderkit/ab797548-6f0e-40a6-bdd4-e9f36b2dc646/ | `blenderkit/diamond_jewellery_ring/` |
+| WhiteGold Ring with Diamonds | Elsje-S Victor | BlenderKit free | Royalty free | No | jewelry (spare) | https://www.blenderkit.com/get-blenderkit/1995b52e-f47a-448e-9d55-74075c0c0962/ | `blenderkit/whitegold_ring_diamonds/` |
+| Diamond ring (Solitaire) | Jp Mamuse | BlenderKit free | Royalty free | No | jewelry (spare) | https://www.blenderkit.com/get-blenderkit/f46e3b3a-11a1-4125-a386-9ced5b787f88/ | `blenderkit/diamond_ring_solitaire/` |
+| Diamond Ring | Deep Sea | BlenderKit free | Royalty free | No | jewelry test | https://www.blenderkit.com/get-blenderkit/7d40de0e-85c8-476c-a295-ba04e2025409/ | `blenderkit/diamond_ring_deepsea/` |
+
+## Other candidates from the search, not downloaded (2026-12-07)
+
+Some rows below were downloaded after this list was made; the table above is the record of what is on disk.
+
+### Rings and gems (Poly Haven has none)
+| Asset | Author | Site | Licence | Link |
+| --- | --- | --- | --- | --- |
+| Round brilliant cut diamond | Michal CG | BlenderKit free | Royalty free | https://www.blenderkit.com/get-blenderkit/c2669b53-4b5b-4174-9605-ef8ce0d97351/ |
+| Pear cut diamond | Michal CG | BlenderKit free | Royalty free | https://www.blenderkit.com/get-blenderkit/9fd8f30f-7399-4425-a3c5-514475da76df/ |
+| Asscher cut diamond | Michal CG | BlenderKit free | Royalty free | https://www.blenderkit.com/get-blenderkit/982ac45a-b981-46b3-a7f9-a2e0a0d312ab/ |
+| Diamond Jewellery Ring | Mohid Tahir | BlenderKit free | Royalty free | https://www.blenderkit.com/get-blenderkit/ab797548-6f0e-40a6-bdd4-e9f36b2dc646/ |
+| WhiteGold Ring with Diamonds | Elsje-S Victor | BlenderKit free | Royalty free | https://www.blenderkit.com/get-blenderkit/1995b52e-f47a-448e-9d55-74075c0c0962/ |
+| Diamond ring (Solitaire) | Jp Mamuse | BlenderKit free | Royalty free | https://www.blenderkit.com/get-blenderkit/f46e3b3a-11a1-4125-a386-9ced5b787f88/ |
+| Antique Diamond Engagement Ring (4k textures) | muratgt | Sketchfab | CC-BY | https://sketchfab.com/3d-models/none-052e699d724243cd98f76efcf847b39a |
+| Diamond Ring | rik_s_art | Sketchfab | CC-BY | https://sketchfab.com/3d-models/none-523a594780b84e1c9cf8cfae662581a0 |
+| Gems (21 different shapes) | Vivien Deroche | Sketchfab | CC-BY | https://sketchfab.com/3d-models/none-1fb35b1aefae4d819dde9de90162602a |
+| Three Gem Necklaces | GameAssetsFin | Sketchfab | CC-BY | https://sketchfab.com/3d-models/none-3355abffbbaa44c3a6959b46c90dbd34 |
+
+Lighting for these: Poly Haven studio HDRIs (CC0), for example Studio Small 09 and Monochrome Studio 02, which the
+camera pipeline already has in `~/design-library-poc/pipeline-assets/polyhaven/hdri/`.
+
+### Donuts and bakery
+| Asset | Author | Site | Licence | Link |
+| --- | --- | --- | --- | --- |
+| Donut (scan) | REAL SCANS | BlenderKit free | Royalty free | https://www.blenderkit.com/get-blenderkit/17d556c9-8a7e-4256-a93d-ae7bde36b3c1/ |
+| Sprinkled donuts (scan) | REAL SCANS | BlenderKit free | Royalty free | https://www.blenderkit.com/get-blenderkit/85f7e951-cec1-45d9-8de0-e00df4482dfd/ |
+| Chocolate Donut scan | REAL SCANS | BlenderKit free | Royalty free | https://www.blenderkit.com/get-blenderkit/44d0921d-5a2c-4062-9c54-91d7cf89444a/ |
+| Traditional Polish Doughnut (Paczek) | Paweł Wałasiewicz | BlenderKit free | Royalty free | https://www.blenderkit.com/get-blenderkit/0f50952a-6bfd-48db-987f-1f42c91806a1/ |
+| Cupcake with a raspberry | Paweł Wałasiewicz | BlenderKit free | Royalty free | https://www.blenderkit.com/get-blenderkit/09455e51-a2c6-4117-a6f6-cbbd0fd6fa0e/ |
+| Baked goods (scans) | Rigsters | Sketchfab | CC-BY | https://sketchfab.com/3d-models/none-d1ae09e3cb8343bc8790b15928452906 |
+| Bakery Products collection | vertexgrocer | Sketchfab | CC-BY | https://sketchfab.com/3d-models/none-5cc69d0b0ae244b1a7c5b26dfc2ca721 |
+| Donut 2.0 | ¡Jacques | Sketchfab | CC-BY | https://sketchfab.com/3d-models/none-8d6cac74abfc4b408ec86c37661fa5a6 |
+| Donuts | itsbroccoletto | Sketchfab | CC-BY | https://sketchfab.com/3d-models/none-aeaf57373f2d44289ff1745af1b2c270 |
+| Croissant (8k scan) | hoxsvl.scan | Sketchfab | CC-BY | https://sketchfab.com/3d-models/none-725f5d764cd14f2997eba02e49e9182a |
+
+Poly Haven also has Hamburger Buns, a tea set, wooden bowls and plates, and marble and wood textures (all CC0).
+
+### House build
+No free model shows one house at every stage from slab to finished.
+
+| Asset | Author | Site | Licence | Link |
+| --- | --- | --- | --- | --- |
+| Timber Truss Roof Structure And Frame (a real stud and truss frame) | Freimans | Sketchfab | CC-BY | https://sketchfab.com/3d-models/timber-truss-roof-structure-and-frame-4cee9a687dc348e49851a40be6bac68a |
+| House under construction 01, free sample (8k scan) | archiwum_xyz | Sketchfab | CC-BY | https://sketchfab.com/3d-models/none-2f1601d318734f21adcadfeae52cc741 |
+| Suburban House | Bogdan Strielecki | Sketchfab | CC-BY | https://sketchfab.com/3d-models/none-efcc220c62f641d29a1480e8b221c7b3 |
+| American House | AleixoAlonso | Sketchfab | CC-BY | https://sketchfab.com/3d-models/none-798ffaeadacf4e08a2665785422fb45d |
+| Cottage | Jan Holinka | BlenderKit free | Royalty free | https://www.blenderkit.com/get-blenderkit/17ca9a13-772d-440a-be73-e8273ecbe605/ |
+| Modern cottage | Jan Holinka | BlenderKit free | Royalty free | https://www.blenderkit.com/get-blenderkit/e4721269-bfff-4a1f-96da-f5c405dd97d5/ |
+| Free Modular Shed with interior | Dennis Wormgoor | BlenderKit free and Sketchfab | Royalty free / CC-BY | https://www.blenderkit.com/get-blenderkit/ed77b4bf-da43-45d0-b1b8-8c08b12357a5/ |
+
+Poly Haven (CC0, no login) for the lot and materials: Oriented Strand Board, Plywood, Weathered Plank Siding,
+White Planks Clean, Exterior Wall Cladding 02, Box Profile Metal Sheet, Concrete Floor, Brown Mud Dry, Pine Tree 01,
+Fir Tree 01, Grass Medium 01 and 02, and outdoor dusk HDRIs (Evening Field, Evening Meadow, Farm Sunset).
+
+Paid, under $50, not verified (both listings showed as unavailable on 2026-12-07):
+- "Construction Animation", CGTrader, listed at $10: https://www.cgtrader.com/3d-models/architectural/decoration/construction-animation
+- "House construction - modular building", CGTrader, listed at $50, low-poly so it breaks the realism rule: https://cgtrader.com/3d-models/exterior/street/house-construction-modular-building

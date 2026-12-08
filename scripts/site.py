@@ -189,7 +189,7 @@ CSP = (f"default-src 'self'; script-src {SCRIPT_SRC}; style-src 'self' https://f
        "form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'")
 
 NAV = [("/seo/", "SEO"), ("/aeo/", "AEO"), ("/website-care/", "Website care"), ("/web-apps/", "Web apps"),
-       ("/plans/", "Plans"), ("/tools/", "Free tools")]
+       ("/styles/", "Styles"), ("/plans/", "Plans"), ("/tools/", "Free tools")]
 
 # Pages that count as part of a nav item, besides the ones under its own path.
 NAV_ALSO = {"/tools/": ["/check/"]}
@@ -1069,6 +1069,9 @@ def knowledge():
 # <meta name="redirect-to" content="/new/path/">. Sync leaves it alone, and it stays out of the sitemap, the
 # blog list and the feed. Write one with redirect_page().
 REDIRECT_MARK = '<meta name="redirect-to"'
+# The style demos under /styles/ (one page per effect, and the sample sites for invented businesses) have their own
+# look and no shared header or footer. Each carries this tag, so sync leaves it alone and it stays out of the sitemap.
+STANDALONE_MARK = '<meta name="avello-standalone"'
 
 
 def redirect_page(target, title):
@@ -1095,7 +1098,8 @@ def pages():
     found = []
     for f in sorted(ROOT.rglob("index.html")):
         rel = f.relative_to(ROOT)
-        if rel.parts[0] in SKIP or REDIRECT_MARK in f.read_text():
+        text = f.read_text()
+        if rel.parts[0] in SKIP or REDIRECT_MARK in text or STANDALONE_MARK in text:
             continue
         url = "/" + "/".join(rel.parts[:-1]) + ("/" if len(rel.parts) > 1 else "")
         found.append((url, f))
