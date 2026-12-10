@@ -124,6 +124,24 @@ in the med spa pictures. White Soup Dish/Plate (Calebe Moreira) is the pasta's p
 - Garden: models tree_small_02, calathea_orbifolia_01, flower_gazania, flower_ursinia, periwinkle_plant, grass_medium_01, weed_plant_02, dandelion_01, grass_medium_02, outdoor_table_chair_set_01, potted_plant_01, potted_plant_02, painted_wooden_bench, planter_box_01, watering_can_metal_01, boulder_01; textures brown_mud_dry, red_brick_03, concrete_pavers, brown_mud_leaves_01, grass_ground; sky greenwich_park_02.
 - Downloaded but not used: grass_bermuda_01 (rendered black), shrub_01 to shrub_04, jacaranda_tree, planter_pot_clay, trowel_01, rock_moss_set_01, stone_fire_pit, lemon, wooden_bowl_01, dining_chair_02, ceramic_vase_01, ceramic_vase_03, modern_arm_chair_01, side_table_01, textures marble_01 (for the spa), white_plaster_02, waffle_pique_cotton, gingham_check, forest_ground_05, skies garden_nook, medieval_cafe, fireplace, bathroom.
 
+## Added for heating and plumbing, and the dental office (2026-12-10)
+
+Fetched by `fetch_assets.py`. Used by `real_heating.py` (/styles/heating-plumbing/) and `real_dental.py` (/styles/dental/),
+turned into WebP by `build_new.sh`. No CC-BY assets, so neither page needs a credit.
+
+**Poly Haven (CC0), folders `polyhaven/<name>/`:**
+- Heating and plumbing: models exterior_aircon_unit (its clean and rusted versions are the reveal's after and before), modular_pipes (the valve card), pipe_wrench, adjustable_wrench, tongue_groove_pliers, metal_toolbox, plunger, plus the garden plants above; textures white_planks_clean (the siding), concrete_floor, brown_mud_leaves_01, wood_table_worn; skies kloppenheim_06, brown_photostudio_02.
+- Dental: model potted_plant_04; texture white_oak_veneer; sky en_suite. The walls are a plain painted material.
+- Downloaded but not used: measuring_tape_01, white_plaster_rough_01 (looked like grey concrete), brushed_concrete.
+
+**BlenderKit free plan (royalty free, no credit needed), folders `blenderkit/<name>/`, ids in `fetch_assets.py`:**
+Dental setup (Yahku le Roux; its purple-blue upholstery recoloured sage), Dental tools tray (FriskyTater), Dental
+instruments (Alejandra Licona).
+
+**Jeweler hero sparkle:** `jewelry/hero-wide-gold` and `hero-tall-gold` are masks of the gold, made from the existing
+`real_jewelry.py hero` stills by colour (ffmpeg), not a new render. The glint points are the stone's brightest facets
+in the same stills.
+
 ## Other candidates from the search, not downloaded (2026-12-07)
 
 Some rows below were downloaded after this list was made; the table above is the record of what is on disk.

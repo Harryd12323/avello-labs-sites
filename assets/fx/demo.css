@@ -272,3 +272,38 @@ body.theme-garden { --fx-bg: #0f2318; --fx-text: #f3f1e4; --fx-muted: #b5c2b0; -
 @media (max-width: 520px) { .theme-restaurant .b-hero .d-btn { padding: 12px 16px; } .theme-restaurant .b-hero .d-actions { flex-wrap: nowrap; gap: 10px; } }
 /* A section that carries on with a second heading after its columns (the jeweler, the skin studio): room between them. */
 .s-sec > .d-wrap + .d-wrap.s-head { margin-top: 11vh; }
+
+/* ---------- Sample site 7: heating and plumbing (bold and trustworthy: deep navy, white, a warm flame orange, a condensed sans) ---------- */
+body.theme-heating { --fx-bg: #0d1a2b; --fx-text: #f4f6f8; --fx-muted: #b4c0cd; --fx-accent: #ff7a2f; --fx-accent-ink: #1a0d04; --fx-panel: #14243a;
+  --font-h: "Barlow Condensed", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; --font-b: "Barlow", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.theme-heating h1, .theme-heating h2, .theme-heating h3 { font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
+.theme-heating h1 { line-height: .98; }
+.theme-heating .s-brand { font-family: var(--font-h); font-weight: 700; font-size: 1.35rem; text-transform: uppercase; }
+.theme-heating .s-brand i { font-style: normal; font-weight: 600; color: var(--fx-accent); }
+.theme-heating .b-hero::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(13, 26, 43, .82), rgba(13, 26, 43, .35) 50%, rgba(13, 26, 43, 0) 70%); }
+@media (min-width: 900px) { .theme-heating .b-hero::after { background: linear-gradient(90deg, rgba(13, 26, 43, .88), rgba(13, 26, 43, .5) 42%, rgba(13, 26, 43, 0) 62%); } }
+.theme-heating .b-hero-copy { z-index: 1; }
+.theme-heating .d-btn { border-radius: 4px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.theme-heating .fx-pinch-card { border-radius: 6px; border-top: 4px solid var(--fx-accent); }
+.theme-heating .fx-pinch-body h3 { font-size: 1.6rem; }
+.h-tag { display: inline-block; margin-bottom: .45rem; color: var(--fx-accent); font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.h-band { background: #102035; }
+.theme-heating .d-reveal .fx-reveal { border-radius: 6px; box-shadow: 0 22px 60px rgba(0, 0, 0, .45); }
+@media (max-width: 520px) { .theme-heating .b-hero .d-btn { padding: 12px 16px; } .theme-heating .b-hero .d-actions { flex-wrap: nowrap; gap: 10px; } }
+
+/* ---------- Sample site 8: the dental office (calm and reassuring: clean white, soft teal, a gentle serif, rounded corners) ---------- */
+body.theme-dental { --fx-bg: #f6f8f7; --fx-text: #1f3236; --fx-muted: #56696c; --fx-accent: #2d6f72; --fx-accent-ink: #fff; --fx-panel: #e8efed;
+  --line: rgba(31, 50, 54, .14);
+  --font-h: "Fraunces", ui-serif, Georgia, serif; --font-b: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.theme-dental h1, .theme-dental h2, .theme-dental h3 { font-weight: 500; letter-spacing: -.01em; }
+.theme-dental .s-brand { font-family: var(--font-h); font-weight: 500; font-size: 1.3rem; }
+.theme-dental .d-btn { border-radius: 999px; font-weight: 600; padding: 13px 26px; }
+.theme-dental .fx-mask-shade { background: linear-gradient(180deg, rgba(246, 248, 247, .82), rgba(246, 248, 247, 0) 55%); }
+@media (min-width: 900px) { .theme-dental .fx-mask-shade { background: linear-gradient(90deg, rgba(246, 248, 247, .7), rgba(246, 248, 247, 0) 55%); } }
+.theme-dental .fx-mask-copy h1 { font-size: clamp(2.5rem, 9.5vw, 5rem); line-height: 1.04; text-shadow: none; }
+.theme-dental .fx-mask-copy p { text-shadow: none; }
+.theme-dental .s-sec h2 { font-size: clamp(2.2rem, 8vw, 3.8rem); }
+.theme-dental .s-cols > div { background: #fff; border-radius: 18px; padding: 1.3rem; box-shadow: 0 6px 24px rgba(31, 50, 54, .07); }
+.theme-dental .fx-cc-panel, .theme-dental .fx-cc-list li { border-radius: 24px; }
+.theme-dental .fx-cc-panel span, .theme-dental .fx-cc-list span { font-family: var(--font-h); font-size: 1.1rem; }

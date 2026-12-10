@@ -54,6 +54,12 @@ POLYHAVEN = {
     "beige_wall_001": ("texture", "2k"), "waffle_pique_cotton": ("texture", "2k"),
     "white_plaster_02": ("texture", "2k"), "white_oak_veneer": ("texture", "2k"),
     "en_suite": ("hdri", "2k"), "ferndale_studio_06": ("hdri", "2k"), "bathroom": ("hdri", "2k"),
+    # heating and plumbing
+    "exterior_aircon_unit": ("model", "2k"), "pipe_wrench": ("model", "2k"), "adjustable_wrench": ("model", "2k"),
+    "tongue_groove_pliers": ("model", "2k"), "metal_toolbox": ("model", "2k"), "modular_pipes": ("model", "2k"),
+    "measuring_tape_01": ("model", "2k"), "plunger": ("model", "2k"),
+    # dental
+    "potted_plant_04": ("model", "2k"), "white_plaster_rough_01": ("texture", "2k"), "brushed_concrete": ("texture", "2k"),
 }
 SKETCHFAB = {   # folder name: model uid
     "timber_truss_frame": "4cee9a687dc348e49851a40be6bac68a",
@@ -95,6 +101,10 @@ BLENDERKIT = {  # folder name: asset base id
     # restaurant
     "white_soup_plate": "b34527f8-854b-4f06-a3ea-8acac490581e",
     "white_plate_deep": "840467e7-fff5-4af5-8293-b21fb3be3ed8",
+    # dental
+    "dental_setup": "5ba6ea63-16dc-4ca7-ba95-2ff1859e74d0",
+    "dental_tools_tray": "176652b7-2d03-4754-a327-12cb5aea6ff1",
+    "dental_instruments": "529703c0-6097-4f56-999f-67af67c8385e",
 }
 
 

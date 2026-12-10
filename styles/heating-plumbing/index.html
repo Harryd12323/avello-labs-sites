@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- A standalone style demo: its own look, no shared header or footer, so site.py sync leaves it alone.
+     Kept out of search (noindex) and out of the sitemap; /styles/ is the page people should land on. -->
+<meta name="avello-standalone" content="style-demo">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'; form-action 'none'">
+<title>Heating and Plumbing Sample Site | Avello Labs</title>
+<meta name="description" content="A sample site for an invented heating and plumbing company, built to show a bold, trustworthy style: service cards that squish and a before and after wipe.">
+<link rel="canonical" href="https://avellolabs.com/styles/heating-plumbing/">
+<link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/fx/fx.css">
+<link rel="stylesheet" href="/assets/fx/demo.css">
+<script src="/assets/fx/fx.js"></script>
+</head>
+<body class="demo theme-heating">
+<header class="demo-bar">
+  <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
+  <p class="demo-bar-note"><b>Demo site</b>, not a real business</p>
+  <details class="demo-qr"><summary>View on your phone</summary><div><img src="/assets/fx/qr/heating-plumbing.svg" width="132" height="132" loading="lazy" alt="QR code for this page"><p>Point your phone's camera at the code to open this page there.</p></div></details>
+  <a class="demo-bar-cta" href="/#contact">Book a free call</a>
+</header>
+
+<nav class="s-nav" aria-label="Sample site">
+  <a class="s-brand" href="#top">Kettlebrook <i>Heating &amp; Plumbing</i></a>
+  <ul class="s-links"><li><a href="#services">Services</a></li><li><a href="#before">Old and new</a></li><li><a href="#call">Book a visit</a></li></ul>
+</nav>
+<main id="top" data-fx="fade-up">
+  <section class="b-hero">
+    <picture>
+          <source type="image/avif" media="(max-width: 700px), (orientation: portrait) and (max-width: 1100px)" srcset="/assets/fx/img/heating/hero-tall.avif">
+          <source media="(max-width: 700px), (orientation: portrait) and (max-width: 1100px)" srcset="/assets/fx/img/heating/hero-tall.webp">
+          <source type="image/avif" srcset="/assets/fx/img/heating/hero-wide.avif">
+          <img class="b-hero-img" src="/assets/fx/img/heating/hero-wide.webp" alt="A new outdoor air conditioning unit on a concrete pad beside a white house wall, with plants along the wall">
+        </picture>
+    <div class="b-hero-copy">
+      <p class="d-kicker fx-rise">Heating, cooling and plumbing</p>
+      <h1 class="fx-rise">Warm in winter. Cool in summer. No leaks.</h1>
+      <p class="d-lede fx-rise">Repairs, tune-ups and new installs from a local crew that answers the phone.</p>
+      <div class="d-actions fx-rise"><a class="d-btn" href="#call">Book a visit</a><a class="d-btn ghost" href="#services">See services</a></div>
+    </div>
+  </section>
+
+  <section id="services" class="s-sec">
+    <div class="d-wrap s-head">
+      <p class="d-kicker fx-up">Services</p>
+      <h2 class="fx-up">What we fix, every week.</h2>
+      <p class="s-lede fx-up">Scroll quickly and the cards give a little.</p>
+    </div>
+    <div class="d-pinch" data-fx="pinch-scroll">
+      <ul class="fx-pinch-list">
+      <li class="fx-pinch-card">
+        <picture><source type="image/avif" srcset="/assets/fx/img/heating/cards/c_01.avif"><img src="/assets/fx/img/heating/cards/c_01.webp" width="800" height="600" loading="lazy" alt="An outdoor air conditioning unit mounted on a white house wall"></picture>
+        <div class="fx-pinch-body"><span class="h-tag">Cooling</span><h3>AC tune-ups and repairs</h3><p>We clean it, check it and tell you plainly if it's worth fixing.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <picture><source type="image/avif" srcset="/assets/fx/img/heating/cards/c_02.avif"><img src="/assets/fx/img/heating/cards/c_02.webp" width="800" height="600" loading="lazy" alt="A metal valve on a short length of pipe, lying on a workbench"></picture>
+        <div class="fx-pinch-body"><span class="h-tag">Pipes</span><h3>Valves and shut-offs</h3><p>Stuck or leaking valves replaced, so you can turn the water off when you need to.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <picture><source type="image/avif" srcset="/assets/fx/img/heating/cards/c_03.avif"><img src="/assets/fx/img/heating/cards/c_03.webp" width="800" height="600" loading="lazy" alt="A red pipe wrench on a wooden workbench"></picture>
+        <div class="fx-pinch-body"><span class="h-tag">Leaks</span><h3>Leaks found and fixed</h3><p>From a drip under the sink to a pipe in the wall.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <picture><source type="image/avif" srcset="/assets/fx/img/heating/cards/c_04.avif"><img src="/assets/fx/img/heating/cards/c_04.webp" width="800" height="600" loading="lazy" alt="A plunger standing on a workbench"></picture>
+        <div class="fx-pinch-body"><span class="h-tag">Drains</span><h3>Drains cleared</h3><p>Slow sinks, blocked toilets and backed-up showers.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <picture><source type="image/avif" srcset="/assets/fx/img/heating/cards/c_05.avif"><img src="/assets/fx/img/heating/cards/c_05.webp" width="800" height="600" loading="lazy" alt="A green metal toolbox with its lid open"></picture>
+        <div class="fx-pinch-body"><span class="h-tag">Every visit</span><h3>We bring the right tools</h3><p>And we tidy up before we leave.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <picture><source type="image/avif" srcset="/assets/fx/img/heating/cards/c_06.avif"><img src="/assets/fx/img/heating/cards/c_06.webp" width="800" height="600" loading="lazy" alt="Water pump pliers and an adjustable wrench on a workbench"></picture>
+        <div class="fx-pinch-body"><span class="h-tag">Estimates</span><h3>Free written estimates</h3><p>A clear price before any work starts.</p></div>
+      </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="before" class="s-sec h-band">
+    <div class="d-wrap s-head">
+      <p class="d-kicker fx-up">Old and new</p>
+      <h2 class="fx-up">Same wall. A unit that works.</h2>
+      <p class="s-lede fx-up">Run your mouse or a finger across the old unit to see the new one we put in.</p>
+    </div>
+    <figure class="d-reveal fx-up">
+      <div class="fx-reveal" data-fx="cursor-reveal" data-slider-label="Slide to compare the old rusted unit with the new one">
+        <picture><source type="image/avif" srcset="/assets/fx/img/heating/reveal/after-s.avif 800w, /assets/fx/img/heating/reveal/after.avif 1600w" sizes="(max-width: 700px) 100vw, 900px"><img class="fx-reveal-under" src="/assets/fx/img/heating/reveal/after.webp" srcset="/assets/fx/img/heating/reveal/after-s.webp 800w, /assets/fx/img/heating/reveal/after.webp 1600w" sizes="(max-width: 700px) 100vw, 900px" width="1600" height="1200" loading="lazy" alt="The same wall with a clean new air conditioning unit"></picture>
+        <picture><source type="image/avif" srcset="/assets/fx/img/heating/reveal/before-s.avif 800w, /assets/fx/img/heating/reveal/before.avif 1600w" sizes="(max-width: 700px) 100vw, 900px"><img class="fx-reveal-top" src="/assets/fx/img/heating/reveal/before.webp" srcset="/assets/fx/img/heating/reveal/before-s.webp 800w, /assets/fx/img/heating/reveal/before.webp 1600w" sizes="(max-width: 700px) 100vw, 900px" width="1600" height="1200" loading="lazy" alt="An old rusted air conditioning unit on a white house wall"></picture>
+      </div>
+    </figure>
+  </section>
+
+  <section id="call" class="s-sec">
+    <div class="d-wrap s-visit">
+      <div>
+        <p class="d-kicker fx-up">Book a visit</p>
+        <h2 class="fx-up">Tell us what's wrong.</h2>
+        <p class="s-lede fx-up">Call or book online. We'll give you a time window and a written price before we start.</p>
+        <div class="d-actions fx-up"><a class="d-btn" href="#call">Book a visit</a></div>
+      </div>
+      <address class="fx-up">
+        <b>Kettlebrook Heating &amp; Plumbing</b>9 Sample Road<br>Sampletown
+        <b>Open</b>Monday to Saturday
+        <b>Call</b>(555) 010-0147
+      </address>
+    </div>
+  </section>
+  <div class="s-foot"><div class="d-wrap">
+    <p>Kettlebrook Heating &amp; Plumbing is an invented name. This is a sample site, so the address, phone number and buttons above don't go anywhere.</p>
+    <p>Styles used on this page: <a href="/styles/fade-up/">fade ups</a>, <a href="/styles/pinch-scroll/">pinch scroll</a> and <a href="/styles/cursor-reveal/">cursor reveal</a>.</p>
+  </div></div>
+</main>
+
+<footer class="d-cta">
+  <div class="d-wrap">
+    <h2>Want your site to feel like this?</h2>
+    <p>Kettlebrook is a sample we built to show a bold, trustworthy style. Book a free 20-minute call, tell us about your business, and we'll suggest what would suit it.</p>
+    <div class="d-actions">
+      <a class="d-btn" href="/#contact">Book a free call</a>
+      <a class="d-btn ghost" href="/styles/">See all styles</a>
+    </div>
+    <p class="d-small">Kettlebrook Heating &amp; Plumbing is not a real business. The pictures are our own 3D renders, not photos of a real business. Built by <a href="/">Avello Labs</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
