@@ -138,5 +138,4 @@
 .fx-steps li::before { content: counter(step); display: grid; place-items: center; width: 2.2rem; height: 2.2rem; margin-bottom: .9rem; border-radius: 50%;
   background: var(--grad-btn); color: var(--btn-ink); font-weight: 700; }
 .fx-steps b { display: block; margin-bottom: .3rem; color: var(--text); font-weight: 600; font-size: 1.1rem; }
-.fx-todo { padding: 0 .3em; border: 1px dashed var(--cyan); border-radius: 4px; color: var(--cyan); }
 .fx-pick-skip { margin-top: .4rem; color: var(--muted); font-size: .95rem; }

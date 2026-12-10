@@ -270,3 +270,5 @@ body.theme-garden { --fx-bg: #0f2318; --fx-text: #f3f1e4; --fx-muted: #b5c2b0; -
 .theme-garden .s-cols { margin-top: 3rem; }
 .theme-garden .s-nav, .theme-garden .s-nav a { text-shadow: 0 1px 10px rgba(0, 0, 0, .75), 0 0 2px rgba(0, 0, 0, .6); }
 @media (max-width: 520px) { .theme-restaurant .b-hero .d-btn { padding: 12px 16px; } .theme-restaurant .b-hero .d-actions { flex-wrap: nowrap; gap: 10px; } }
+/* A section that carries on with a second heading after its columns (the jeweler, the skin studio): room between them. */
+.s-sec > .d-wrap + .d-wrap.s-head { margin-top: 11vh; }

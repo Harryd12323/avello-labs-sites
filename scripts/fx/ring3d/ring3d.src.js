@@ -7,28 +7,27 @@
    frames stay as the fallback: no WebGL 2, a weak or slow device, or reduced motion (frames.js never asks then).
 
    How it is lit and shaded (the same approach as the jewellery builders we have made before, with our own ring):
-   - Gold: reflects a small photo studio built in code (soft light boxes and hard lamps in a dark room, see metal.js), with
-     jewellery gold's colour, mirror polished, and its highlights finished with a colour-true product curve.
+   - Light: the same photographed studio the rendered frames use (Poly Haven "Monochrome Studio 02": soft boxes with dark
+     gaps between them), turned the same way, and the same AgX tone curve, so live and frames match.
+   - Gold: polished gold reflecting that studio, so it carries dark reflections between its highlights.
    - Stone: each pixel's view ray is bent into the stone, bounced off the inside of its real facets until it escapes, then
-     looks up a photographed studio (Poly Haven "Studio Small 08", CC0); red, green and blue bend slightly differently
+     looks up that studio; red, green and blue bend slightly differently
      (fire), the colour soaks in with distance, small bright lamps give the pin-point sparkle, and a white card on the
      viewer's side with a darker ring round the lens gives the pattern of bright facets and dark arrows. Light that would
      leave a coloured stone downwards comes back off the gold under it instead.
-   - Shadow: a broad soft one, and a tight one right where the band meets the floor so it sits on it.
-   - Floor reflection: the ring mirrored in the floor, fading and blurring with height (floor.js).
+   - Shadow: a soft one cast by the frames' key light (up front right), and a tight one where the band meets the floor.
    - Speed: the picture drops resolution while it moves on a slow device, and gives up for the frames if it stays slow. */
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js";
 import { HorizontalBlurShader } from "three/examples/jsm/shaders/HorizontalBlurShader.js";
 import { VerticalBlurShader } from "three/examples/jsm/shaders/VerticalBlurShader.js";
-import { makeStudio, goldMaterial } from "./metal.js";
-import { makeFloorMirror } from "./floor.js";
 import { MeshBVH, MeshBVHUniformStruct, shaderStructs, shaderIntersectFunction } from "three-mesh-bvh";
 
+const GOLD = [1.0, 0.70, 0.27];                              // the rendered frames' yellow gold, linear RGB
 const STONES = {                                             // refractive index, red-blue spread, colour left after crossing once
-  sapphire: { ior: 1.77, spread: 0.005, through: [0.02, 0.09, 0.62] },
-  ruby:     { ior: 1.77, spread: 0.005, through: [0.72, 0.015, 0.06] },
+  sapphire: { ior: 1.77, spread: 0.005, through: [0.006, 0.06, 0.6] },     // royal blue: red and most green soaked up
+  ruby:     { ior: 1.77, spread: 0.005, through: [0.86, 0.01, 0.04] },
 };
 
 /* Can this device draw it well? WebGL 2, and not a phone that says it is short of memory or cores, or asked to save data. */
@@ -48,8 +47,8 @@ function stoneMaterial(env, bvh) {
   const s = STONES.sapphire;
   return new THREE.ShaderMaterial({
     uniforms: {
-      envMap: { value: env }, envIntensity: { value: 1.7 }, fill: { value: 0.2 }, frontFill: { value: 0.26 }, sparkPower: { value: 14 }, sparks: { value: SPARKS },
-      eyeShade: { value: 0.4 }, surround: { value: 0.8 }, gemContrast: { value: 1.15 }, foil: { value: 1 }, seat: { value: new THREE.Vector3(1, 1, 1) }, seatGain: { value: 0.85 },
+      envMap: { value: env }, envIntensity: { value: 2.1 }, envTurn: { value: 0 }, fill: { value: 0.05 }, frontFill: { value: 0.1 }, sparkPower: { value: 7 }, sparks: { value: SPARKS },
+      eyeShade: { value: 0.4 }, surround: { value: 0.8 }, gemContrast: { value: 1.05 }, foil: { value: 1 }, seat: { value: new THREE.Vector3(1, 1, 1) }, seatGain: { value: 0.85 },
       bvh: { value: bvh }, ior: { value: s.ior }, spread: { value: s.spread }, absorb: { value: new THREE.Vector3() },
       unit: { value: 1 }, bounces: { value: 6 }, fire: { value: 1 },
     },
@@ -67,7 +66,7 @@ function stoneMaterial(env, bvh) {
       ${shaderStructs}
       ${shaderIntersectFunction}
       varying vec3 vWorld; varying vec3 vWorldNormal; varying vec3 vLocal; varying vec3 vLocalNormal;
-      uniform sampler2D envMap; uniform float envIntensity; uniform float fill; uniform float frontFill; uniform float sparkPower; uniform vec3 sparks[14];
+      uniform sampler2D envMap; uniform float envIntensity; uniform float envTurn; uniform float fill; uniform float frontFill; uniform float sparkPower; uniform vec3 sparks[14];
       uniform float surround; uniform float gemContrast; uniform float foil; uniform float eyeShade; uniform vec3 seat; uniform float seatGain; uniform BVH bvh; uniform float ior; uniform float spread;
       uniform vec3 absorb; uniform float unit; uniform int bounces; uniform float fire;
       uniform mat4 modelMatrix;
@@ -77,7 +76,8 @@ function stoneMaterial(env, bvh) {
       // those as bright facets with dark arrows and wedges between them, which is what lets a cut read.
       vec3 lightFrom(vec3 dir, vec3 toEye) {
         dir = normalize(dir);
-        vec3 c = texture2D(envMap, equirectUv(dir)).rgb * envIntensity + fill * (0.3 + 0.7 * max(dir.y, 0.0));
+        float ca = cos(envTurn), sa = sin(envTurn);
+        vec3 c = texture2D(envMap, equirectUv(vec3(ca * dir.x + sa * dir.z, dir.y, -sa * dir.x + ca * dir.z))).rgb * envIntensity + fill * (0.3 + 0.7 * max(dir.y, 0.0));
         float s = 0.0;
         for (int i = 0; i < 14; i++) s += smoothstep(0.9974, 0.9991, dot(dir, sparks[i]));
         c += s * sparkPower;
@@ -162,7 +162,8 @@ function start(pin, opts) {
   catch (e) { return Promise.reject(e); }
   const BASE_RATIO = Math.min(window.devicePixelRatio || 1, 2);
   renderer.setPixelRatio(BASE_RATIO);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;   // the gold uses its own colour-true curve (metal.js)
+  renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.0;          // Blender's curve, as in the rendered frames
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.setClearColor(0x000000, 0);
 
@@ -173,8 +174,12 @@ function start(pin, opts) {
   scene.add(spin);
 
   return fetchAssets(base).then(([hdr, gltf]) => {
-    const env = hdr; env.mapping = THREE.UVMapping; env.needsUpdate = true;       // the stone looks the photo up itself
-    const studio = makeStudio(renderer);                                          // what the gold mirrors
+    // The frames' studio, turned as in Blender (60 degrees round the vertical). The gold reflects a filtered copy; the stone
+    // looks the photo up itself.
+    const TURN = THREE.MathUtils.degToRad(opts.envTurn == null ? -60 : opts.envTurn);
+    hdr.mapping = THREE.EquirectangularReflectionMapping;
+    const pmrem = new THREE.PMREMGenerator(renderer), studio = pmrem.fromEquirectangular(hdr).texture; pmrem.dispose();
+    const env = hdr.clone(); env.mapping = THREE.UVMapping; env.needsUpdate = true;
 
     const stoneMats = [];
     gltf.scene.traverse((o) => {
@@ -185,9 +190,12 @@ function start(pin, opts) {
         const tree = new MeshBVHUniformStruct(); tree.updateFrom(new MeshBVH(g, { maxLeafSize: 1 }));
         o.userData.tree = tree;
         g.computeBoundingBox(); const sz = new THREE.Vector3(); g.boundingBox.getSize(sz); o.userData.unit = Math.max(sz.x, sz.z);
-        o.material = stoneMaterial(env, tree); o.material.uniforms.unit.value = o.userData.unit; stoneMats.push(o.material);
+        o.material = stoneMaterial(env, tree); o.material.uniforms.unit.value = o.userData.unit; o.material.uniforms.envTurn.value = TURN; stoneMats.push(o.material);
+        o.castShadow = true;
       } else {
-        o.material = goldMaterial(studio, renderer.toneMappingExposure);
+        o.material = new THREE.MeshPhysicalMaterial({ metalness: 1, roughness: 0.1, envMap: studio, envMapIntensity: 1.35 });
+        o.material.color.setRGB(GOLD[0], GOLD[1], GOLD[2]); o.material.envMapRotation.set(0, TURN, 0);
+        o.castShadow = true;
       }
     });
     // Place the model exactly. Its stored bounds include a few stray points, so the size is set from those (that is how the
@@ -202,40 +210,38 @@ function start(pin, opts) {
     camera.position.y -= drop;                      // appears in exactly the same place on screen as the rendered frames
     camera.lookAt(0, 0.52 - drop, 0);
     spin.add(gltf.scene);
-    /* ---- Shadows: a broad soft one, and a tight one where the band meets the floor ----
-       A camera under the ring records how near each part is to the floor (broad nearness in alpha, tight in red, in one
-       look); each is copied to its own picture, blurred, and laid on the floor. Sizes are in ring heights. */
-    const SH = { size: 2.1, reach: 0.33, tight: 0.055, res: 512, darkness: 0.62, contact: 0.5, contactBlur: 0.55 };
+    /* ---- Shadows ----
+       A soft shadow cast by the frames' key light (a small soft box up front right, so the shadow falls back and left),
+       and a tight one right where the band meets the floor: a camera under the ring records what is within a hair of the
+       floor, and that is blurred a little and laid on it. Sizes are in ring heights. */
+    const key = new THREE.DirectionalLight(0xffffff, 0.0001);         // casts the shadow only; the light itself comes from the studio
+    key.position.set(1.6, 2.6, 1.2).multiplyScalar(2); key.target.position.set(0, 0.3, 0);
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 14; key.shadow.blurSamples = 16; key.shadow.bias = -0.0005;
+    Object.assign(key.shadow.camera, { left: -1.4, right: 1.4, top: 1.4, bottom: -1.4, near: 0.5, far: 12 });
+    scene.add(key, key.target);
+    const floorShadow = new THREE.Mesh(new THREE.PlaneGeometry(6, 6).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: 0.78, color: 0x000000 }));
+    floorShadow.receiveShadow = true;
+    scene.add(floorShadow);
+    const SH = { size: 2.1, tight: 0.055, res: 512, contact: 0.55, contactBlur: 0.55 };
     const rt = () => { const t = new THREE.WebGLRenderTarget(SH.res, SH.res); t.texture.generateMipmaps = false; return t; };
-    const rtN = rt(), rtA = rt(), rtB = rt(), rtC = rt();
+    const rtC = rt(), rtB = rt();
     const groundGeo = new THREE.PlaneGeometry(SH.size, SH.size).rotateX(Math.PI / 2);
-    const shadowPlane = new THREE.Mesh(groundGeo, new THREE.MeshBasicMaterial({ map: rtA.texture, transparent: true, depthWrite: false, toneMapped: false }));
-    shadowPlane.scale.y = -1; shadowPlane.position.y = 0.001;
     const contactPlane = new THREE.Mesh(groundGeo, new THREE.MeshBasicMaterial({ map: rtC.texture, transparent: true, depthWrite: false, toneMapped: false }));
     contactPlane.scale.y = -1; contactPlane.position.y = 0.002; contactPlane.renderOrder = 1;
     const blurPlane = new THREE.Mesh(groundGeo); blurPlane.visible = false;
-    const shadowCam = new THREE.OrthographicCamera(-SH.size / 2, SH.size / 2, SH.size / 2, -SH.size / 2, 0, SH.reach);
+    const shadowCam = new THREE.OrthographicCamera(-SH.size / 2, SH.size / 2, SH.size / 2, -SH.size / 2, 0, SH.tight);
     shadowCam.rotation.x = Math.PI / 2;
-    scene.add(shadowPlane, contactPlane, blurPlane, shadowCam);
+    scene.add(contactPlane, blurPlane, shadowCam);
     const nearness = new THREE.ShaderMaterial({
-      uniforms: { reach: { value: SH.reach }, tight: { value: SH.tight } },
+      uniforms: { tight: { value: SH.tight }, darkness: { value: SH.contact } },
       vertexShader: "varying float vUp; void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); vUp = -mv.z; gl_Position = projectionMatrix * mv; }",
-      fragmentShader: "uniform float reach; uniform float tight; varying float vUp; void main() { float k = clamp(1.0 - vUp / reach, 0.0, 1.0), kt = clamp(1.0 - vUp / tight, 0.0, 1.0); gl_FragColor = vec4(kt * kt, 0.0, 0.0, k * k); }",
+      fragmentShader: "uniform float tight; uniform float darkness; varying float vUp; void main() { float k = clamp(1.0 - vUp / tight, 0.0, 1.0); gl_FragColor = vec4(0.02, 0.024, 0.045, k * k * darkness); }",
       side: THREE.DoubleSide, blending: THREE.NoBlending,
     });
-    const pick = new THREE.ShaderMaterial({
-      uniforms: { tDiffuse: { value: rtN.texture }, pick: { value: new THREE.Vector4() }, darkness: { value: 1 } },
-      vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-      fragmentShader: "uniform sampler2D tDiffuse; uniform vec4 pick; uniform float darkness; varying vec2 vUv; void main() { vec4 t = texture2D(tDiffuse, vUv); t.r = min(t.r, t.a); gl_FragColor = vec4(0.02, 0.024, 0.045, dot(t, pick) * darkness); }",
-      depthTest: false, blending: THREE.NoBlending,
-    });
-    function pickOut(target, r, a, darkness) {
-      blurPlane.visible = true; blurPlane.material = pick; pick.uniforms.pick.value.set(r, 0, 0, a); pick.uniforms.darkness.value = darkness;
-      renderer.setRenderTarget(target); renderer.render(blurPlane, shadowCam); blurPlane.visible = false;
-    }
     const hB = new THREE.ShaderMaterial(HorizontalBlurShader), vB = new THREE.ShaderMaterial(VerticalBlurShader);
     hB.depthTest = vB.depthTest = false;
-    function blur(amount, target = rtA) {
+    function blur(amount, target) {
       blurPlane.visible = true;
       blurPlane.material = hB; hB.uniforms.tDiffuse.value = target.texture; hB.uniforms.h.value = amount / 256;
       renderer.setRenderTarget(rtB); renderer.render(blurPlane, shadowCam);
@@ -243,15 +249,13 @@ function start(pin, opts) {
       renderer.setRenderTarget(target); renderer.render(blurPlane, shadowCam);
       blurPlane.visible = false;
     }
-    const mirror = makeFloorMirror(renderer, scene, { hide: [shadowPlane, contactPlane], fade: 0.26, scale: 0.85, maxPx: 1100 });
-    mirror.place(0, SH.size);
     function shadow() {
-      shadowPlane.visible = contactPlane.visible = false; scene.overrideMaterial = nearness;
-      renderer.setRenderTarget(rtN); renderer.clear(); renderer.render(scene, shadowCam);
-      scene.overrideMaterial = null;
-      pickOut(rtA, 0, 1, SH.darkness); pickOut(rtC, 1, 0, SH.contact);
-      blur(3.2); blur(1.2); blur(SH.contactBlur, rtC);
-      renderer.setRenderTarget(null); shadowPlane.visible = contactPlane.visible = true;
+      const was = renderer.shadowMap.autoUpdate;
+      contactPlane.visible = floorShadow.visible = false; scene.overrideMaterial = nearness;
+      renderer.shadowMap.autoUpdate = false;
+      renderer.setRenderTarget(rtC); renderer.clear(); renderer.render(scene, shadowCam);
+      scene.overrideMaterial = null; blur(SH.contactBlur, rtC);
+      renderer.setRenderTarget(null); renderer.shadowMap.autoUpdate = was; contactPlane.visible = floorShadow.visible = true;
     }
 
     /* ---- Where the ring sits on screen: the same square the rendered frames are drawn in ---- */
@@ -276,7 +280,7 @@ function start(pin, opts) {
     const LEVELS = [{ scale: 1, bounces: 6, fire: 1 }, { scale: 0.8, bounces: 5, fire: 0 }, { scale: 0.62, bounces: 4, fire: 0 }];
     function setLevel(i) {
       level = i; const L = LEVELS[i];
-      renderer.setPixelRatio(Math.max(0.6, BASE_RATIO * L.scale)); renderer.setSize(W, H, false); mirror.light = i > 0;
+      renderer.setPixelRatio(Math.max(0.6, BASE_RATIO * L.scale)); renderer.setSize(W, H, false);
       stoneMats.forEach((m) => { m.uniforms.bounces.value = L.bounces; m.uniforms.fire.value = L.fire; });
     }
     function setStone(t) {
@@ -291,7 +295,7 @@ function start(pin, opts) {
       spin.rotation.y = turn * Math.PI * 2;
       setStone(stone);
       shadow();
-      mirror.draw(camera);
+      renderer.render(scene, camera);
     }
     const view = {
       canvas,

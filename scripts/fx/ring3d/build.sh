@@ -3,7 +3,7 @@
 #
 #   cd scripts/fx/ring3d && npm ci && zsh build.sh
 #
-# 1. ring3d.js: ring3d.src.js (with metal.js, the gold and its studio, and floor.js, the floor mirror) bundled with three
+# 1. ring3d.js: ring3d.src.js bundled with three
 #    and three-mesh-bvh by esbuild.
 # 2. ring.glb and studio.hdr: exported from Blender by export.py (the same antique ring as the rendered frames, stood up
 #    and sized the same way; the studio is Poly Haven "Studio Small 08", CC0, at 512 x 256), then the ring is welded,

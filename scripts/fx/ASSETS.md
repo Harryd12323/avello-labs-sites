@@ -91,8 +91,8 @@ parts for the assembly. Every candidate carries a maker's branding that would ne
 `assets/fx/ring3d/` (built by `scripts/fx/ring3d/build.sh`): the product flip and jeweler ring drawn live with Three.js.
 - Ring model: the same "Antique Diamond Engagement Ring" by muratgt (Sketchfab, CC-BY 4.0) as the rendered frames,
   exported as `ring.glb` (no textures). Its credit is already in the footer of both pages and the /styles/ fine print.
-- Studio light for the stone: Poly Haven "Studio Small 08" (CC0, no credit needed), `studio.hdr` at 512 x 256.
-- What the gold reflects: a small photo studio built in code (`scripts/fx/ring3d/metal.js`), no download.
+- Studio light for gold and stone: Poly Haven "Monochrome Studio 02" (CC0, no credit needed), the same studio the
+  rendered frames use, as `studio.hdr` at 512 x 256 (Dec 10; before that "Studio Small 08" and a code-built studio).
 - Code: three.js and three-mesh-bvh (MIT; their licence notices are kept at the end of `ring3d.js`). The lighting, tone and
   material approach follows our jewellery builders (the Dec 8 version); no designs, presets or branding from that project are used.
 
