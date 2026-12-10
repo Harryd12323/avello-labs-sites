@@ -7,29 +7,29 @@
    frames stay as the fallback: no WebGL 2, a weak or slow device, or reduced motion (frames.js never asks then).
 
    How it is lit and shaded (the same approach as the jewellery builders we have made before, with our own ring):
-   - Light: a photographed studio (Poly Haven "Studio Small 08", CC0), filtered once so polished gold reflects it properly.
-   - Gold: physically based, measured reflectance of gold, nearly mirror polished.
-   - Stone: each pixel's view ray is bent into the stone, bounced off the inside of its real facets until it escapes,
-     then looks up the studio; red, green and blue bend slightly differently (fire), the colour soaks in with distance,
-     and a ring of small bright studio lights gives the pin-point sparkle.
-   - Contact shadow: a camera under the ring records how near each part is to the floor; that is blurred onto the floor.
-   - Floor reflection: a second camera under the floor sees the ring as a mirror would; that picture is laid on the floor,
-     fading out away from where the ring stands.
+   - Gold: reflects a small photo studio built in code (soft light boxes and hard lamps in a dark room, see metal.js), with
+     jewellery gold's colour, mirror polished, and its highlights finished with a colour-true product curve.
+   - Stone: each pixel's view ray is bent into the stone, bounced off the inside of its real facets until it escapes, then
+     looks up a photographed studio (Poly Haven "Studio Small 08", CC0); red, green and blue bend slightly differently
+     (fire), the colour soaks in with distance, small bright lamps give the pin-point sparkle, and a white card on the
+     viewer's side with a darker ring round the lens gives the pattern of bright facets and dark arrows. Light that would
+     leave a coloured stone downwards comes back off the gold under it instead.
+   - Shadow: a broad soft one, and a tight one right where the band meets the floor so it sits on it.
+   - Floor reflection: the ring mirrored in the floor, fading and blurring with height (floor.js).
    - Speed: the picture drops resolution while it moves on a slow device, and gives up for the frames if it stays slow. */
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js";
 import { HorizontalBlurShader } from "three/examples/jsm/shaders/HorizontalBlurShader.js";
 import { VerticalBlurShader } from "three/examples/jsm/shaders/VerticalBlurShader.js";
-import { Reflector } from "three/examples/jsm/objects/Reflector.js";
+import { makeStudio, goldMaterial } from "./metal.js";
+import { makeFloorMirror } from "./floor.js";
 import { MeshBVH, MeshBVHUniformStruct, shaderStructs, shaderIntersectFunction } from "three-mesh-bvh";
 
-const GOLD_F0 = [1.0, 0.766, 0.336];                         // yellow gold, linear RGB
 const STONES = {                                             // refractive index, red-blue spread, colour left after crossing once
   sapphire: { ior: 1.77, spread: 0.005, through: [0.02, 0.09, 0.62] },
-  ruby:     { ior: 1.77, spread: 0.005, through: [0.62, 0.015, 0.05] },
+  ruby:     { ior: 1.77, spread: 0.005, through: [0.72, 0.015, 0.06] },
 };
-const REFLECT = { strength: 0.32, depth: 0.42 };            // how strong the floor reflection starts, and how fast it fades (in ring heights)
 
 /* Can this device draw it well? WebGL 2, and not a phone that says it is short of memory or cores, or asked to save data. */
 function capable() {
@@ -48,8 +48,8 @@ function stoneMaterial(env, bvh) {
   const s = STONES.sapphire;
   return new THREE.ShaderMaterial({
     uniforms: {
-      envMap: { value: env }, envIntensity: { value: 1.7 }, fill: { value: 0.2 }, sparkPower: { value: 14 }, sparks: { value: SPARKS },
-      eyeShade: { value: 0.42 }, seat: { value: new THREE.Vector3(1, 0.85, 0.55) }, seatGain: { value: 0.85 },
+      envMap: { value: env }, envIntensity: { value: 1.7 }, fill: { value: 0.2 }, frontFill: { value: 0.26 }, sparkPower: { value: 14 }, sparks: { value: SPARKS },
+      eyeShade: { value: 0.4 }, surround: { value: 0.8 }, gemContrast: { value: 1.15 }, foil: { value: 1 }, seat: { value: new THREE.Vector3(1, 1, 1) }, seatGain: { value: 0.85 },
       bvh: { value: bvh }, ior: { value: s.ior }, spread: { value: s.spread }, absorb: { value: new THREE.Vector3() },
       unit: { value: 1 }, bounces: { value: 6 }, fire: { value: 1 },
     },
@@ -67,26 +67,29 @@ function stoneMaterial(env, bvh) {
       ${shaderStructs}
       ${shaderIntersectFunction}
       varying vec3 vWorld; varying vec3 vWorldNormal; varying vec3 vLocal; varying vec3 vLocalNormal;
-      uniform sampler2D envMap; uniform float envIntensity; uniform float fill; uniform float sparkPower; uniform vec3 sparks[14];
-      uniform float eyeShade; uniform vec3 seat; uniform float seatGain; uniform BVH bvh; uniform float ior; uniform float spread;
+      uniform sampler2D envMap; uniform float envIntensity; uniform float fill; uniform float frontFill; uniform float sparkPower; uniform vec3 sparks[14];
+      uniform float surround; uniform float gemContrast; uniform float foil; uniform float eyeShade; uniform vec3 seat; uniform float seatGain; uniform BVH bvh; uniform float ior; uniform float spread;
       uniform vec3 absorb; uniform float unit; uniform int bounces; uniform float fire;
       uniform mat4 modelMatrix;
 
-      // What the stone sees in a direction: the studio, a soft light tent above, pin-point lights, and a darker patch
-      // where the viewer's own head would be (that is what gives a cut stone its pattern of light and dark).
+      // What the stone sees in a direction: the studio photo, a soft light tent above, small hard lamps, a white card on the
+      // viewer's side, a dark patch where the viewer's own head is and a wider ring of shade round the lens. The stone shows
+      // those as bright facets with dark arrows and wedges between them, which is what lets a cut read.
       vec3 lightFrom(vec3 dir, vec3 toEye) {
         dir = normalize(dir);
         vec3 c = texture2D(envMap, equirectUv(dir)).rgb * envIntensity + fill * (0.3 + 0.7 * max(dir.y, 0.0));
         float s = 0.0;
-        for (int i = 0; i < 14; i++) s += smoothstep(0.9987, 0.9995, dot(dir, sparks[i]));
+        for (int i = 0; i < 14; i++) s += smoothstep(0.9974, 0.9991, dot(dir, sparks[i]));
         c += s * sparkPower;
-        return c * mix(1.0, eyeShade, smoothstep(0.9, 0.985, dot(dir, toEye)));
+        float te = dot(dir, toEye);
+        c += frontFill * smoothstep(0.25, 0.8, te);
+        return c * mix(1.0, eyeShade, smoothstep(0.9, 0.985, te)) * mix(1.0, surround, smoothstep(0.5, 0.82, te));
       }
       // Follow the ray inside the stone (its own space) until it escapes; report how far it went and whether it left downwards.
       vec3 through(vec3 dir, vec3 n, float k, mat4 toLocal, out float travelled, out float down) {
         vec3 rd = normalize((toLocal * vec4(refract(dir, n, 1.0 / k), 0.0)).xyz);
         vec3 ro = vLocal + rd * 0.0005 * unit;
-        travelled = 0.0;
+        travelled = 0.0; down = 0.0;
         for (int i = 0; i < 8; i++) {
           if (i >= bounces) break;
           uvec4 fi = uvec4(0u); vec3 fn = vec3(0.0, 0.0, 1.0); vec3 bary = vec3(0.0); float side = 1.0; float dist = 0.0;
@@ -94,12 +97,15 @@ function stoneMaterial(env, bvh) {
           travelled += dist / unit;                 // in stone widths, so the colour doesn't depend on the model's units
           vec3 hit = ro + rd * dist;
           vec3 out_ = refract(rd, fn, k);
-          if (dot(out_, out_) > 0.0) { rd = out_; break; }
+          // Leaving a coloured stone downwards it would show the setting as one flat patch: there the light comes back off
+          // the gold and carries on inside, so the facets break it up.
+          vec3 outW = (modelMatrix * vec4(out_, 0.0)).xyz;
+          if (dot(out_, out_) > 0.0 && !(foil > 0.5 && outW.y < 0.0 && i < bounces - 1)) { rd = out_; break; }
+          if (dot(out_, out_) > 0.0) down = 1.0;
           rd = reflect(rd, fn);
           ro = hit + rd * 0.0005 * unit;
         }
         vec3 w = normalize((modelMatrix * vec4(rd, 0.0)).xyz);
-        down = 0.0;
         if (w.y < 0.0) { w.y = -w.y; down = 1.0; }          // light heading into the setting comes back off the gold under it
         return w;
       }
@@ -118,6 +124,7 @@ function stoneMaterial(env, bvh) {
         }
         vec3 inner = vec3(lightFrom(dr, toEye).r * exp(-absorb.r * tr), lightFrom(dg, toEye).g * exp(-absorb.g * tg), lightFrom(db, toEye).b * exp(-absorb.b * tb));
         inner *= mix(vec3(1.0), seat * seatGain, dg_);
+        inner = pow(max(inner, vec3(0.0)), vec3(gemContrast));          // mid-tones down, highlights kept: the pattern reads
         vec3 col = mix(inner, lightFrom(reflect(v, n), toEye), fresnel);
         gl_FragColor = vec4(col, 1.0);
         #include <tonemapping_fragment>
@@ -125,33 +132,6 @@ function stoneMaterial(env, bvh) {
       }`,
   });
 }
-
-/* Polished yellow gold. */
-function goldMaterial() {
-  const m = new THREE.MeshPhysicalMaterial({ metalness: 1, roughness: 0.06, envMapIntensity: 1 });
-  m.color.setRGB(...GOLD_F0);
-  return m;
-}
-
-/* The floor mirror's picture, laid on the floor: strongest right under the ring, fading further away. */
-const FLOOR_SHADER = {
-  name: "FloorReflection",
-  uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, strength: { value: REFLECT.strength }, depth: { value: REFLECT.depth } },
-  vertexShader: /* glsl */`
-    uniform mat4 textureMatrix; varying vec4 vUv; varying vec3 vWorld;
-    void main() { vUv = textureMatrix * vec4(position, 1.0); vWorld = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-  fragmentShader: /* glsl */`
-    uniform sampler2D tDiffuse; uniform float strength; uniform float depth; varying vec4 vUv; varying vec3 vWorld;
-    #include <common>
-    void main() {
-      vec4 base = texture2DProj(tDiffuse, vUv);
-      gl_FragColor = vec4(base.rgb / max(base.a, 0.0001), 1.0);
-      #include <tonemapping_fragment>
-      #include <colorspace_fragment>
-      float fade = exp(-max(length(vWorld.xz) - 0.25, 0.0) / depth);
-      gl_FragColor *= base.a * strength * fade;
-    }`,
-};
 
 /* The model is stored compactly (16-bit numbers); the stone's light tracing needs ordinary floating point positions. */
 function plain(geo) {
@@ -182,7 +162,7 @@ function start(pin, opts) {
   catch (e) { return Promise.reject(e); }
   const BASE_RATIO = Math.min(window.devicePixelRatio || 1, 2);
   renderer.setPixelRatio(BASE_RATIO);
-  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;     // keeps gold gold (ACES pushes it toward green)
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;   // the gold uses its own colour-true curve (metal.js)
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.setClearColor(0x000000, 0);
 
@@ -193,12 +173,8 @@ function start(pin, opts) {
   scene.add(spin);
 
   return fetchAssets(base).then(([hdr, gltf]) => {
-    hdr.mapping = THREE.EquirectangularReflectionMapping;
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromEquirectangular(hdr).texture; pmrem.dispose();
-    scene.environmentIntensity = 1.5;
-    scene.environmentRotation.y = opts.envTurn || 1.0;
-    const env = hdr.clone(); env.mapping = THREE.UVMapping; env.needsUpdate = true;
+    const env = hdr; env.mapping = THREE.UVMapping; env.needsUpdate = true;       // the stone looks the photo up itself
+    const studio = makeStudio(renderer);                                          // what the gold mirrors
 
     const stoneMats = [];
     gltf.scene.traverse((o) => {
@@ -211,7 +187,7 @@ function start(pin, opts) {
         g.computeBoundingBox(); const sz = new THREE.Vector3(); g.boundingBox.getSize(sz); o.userData.unit = Math.max(sz.x, sz.z);
         o.material = stoneMaterial(env, tree); o.material.uniforms.unit.value = o.userData.unit; stoneMats.push(o.material);
       } else {
-        o.material = goldMaterial();
+        o.material = goldMaterial(studio, renderer.toneMappingExposure);
       }
     });
     // Place the model exactly. Its stored bounds include a few stray points, so the size is set from those (that is how the
@@ -226,43 +202,56 @@ function start(pin, opts) {
     camera.position.y -= drop;                      // appears in exactly the same place on screen as the rendered frames
     camera.lookAt(0, 0.52 - drop, 0);
     spin.add(gltf.scene);
-    const floor = new Reflector(new THREE.PlaneGeometry(4, 4), { shader: FLOOR_SHADER, textureWidth: 512, textureHeight: 512, clipBias: 0.002, multisample: 4 });
-    floor.rotation.x = -Math.PI / 2; floor.material.transparent = true; floor.material.depthWrite = false; floor.material.premultipliedAlpha = true;
-    floor.renderOrder = -1;           // drawn after the contact shadow, so the reflection reaches right up to the ring
-    scene.add(floor);
-
-    /* ---- Soft contact shadow ---- */
-    const SH = { size: 2.4, height: 0.7, res: 256, darkness: 0.95 };
-    const rtA = new THREE.WebGLRenderTarget(SH.res, SH.res), rtB = new THREE.WebGLRenderTarget(SH.res, SH.res);
-    rtA.texture.generateMipmaps = rtB.texture.generateMipmaps = false;
+    /* ---- Shadows: a broad soft one, and a tight one where the band meets the floor ----
+       A camera under the ring records how near each part is to the floor (broad nearness in alpha, tight in red, in one
+       look); each is copied to its own picture, blurred, and laid on the floor. Sizes are in ring heights. */
+    const SH = { size: 2.1, reach: 0.33, tight: 0.055, res: 512, darkness: 0.62, contact: 0.5, contactBlur: 0.55 };
+    const rt = () => { const t = new THREE.WebGLRenderTarget(SH.res, SH.res); t.texture.generateMipmaps = false; return t; };
+    const rtN = rt(), rtA = rt(), rtB = rt(), rtC = rt();
     const groundGeo = new THREE.PlaneGeometry(SH.size, SH.size).rotateX(Math.PI / 2);
     const shadowPlane = new THREE.Mesh(groundGeo, new THREE.MeshBasicMaterial({ map: rtA.texture, transparent: true, depthWrite: false, toneMapped: false }));
-    shadowPlane.scale.y = -1; shadowPlane.position.y = 0.001; shadowPlane.renderOrder = -2;
+    shadowPlane.scale.y = -1; shadowPlane.position.y = 0.001;
+    const contactPlane = new THREE.Mesh(groundGeo, new THREE.MeshBasicMaterial({ map: rtC.texture, transparent: true, depthWrite: false, toneMapped: false }));
+    contactPlane.scale.y = -1; contactPlane.position.y = 0.002; contactPlane.renderOrder = 1;
     const blurPlane = new THREE.Mesh(groundGeo); blurPlane.visible = false;
-    const shadowCam = new THREE.OrthographicCamera(-SH.size / 2, SH.size / 2, SH.size / 2, -SH.size / 2, 0, SH.height);
+    const shadowCam = new THREE.OrthographicCamera(-SH.size / 2, SH.size / 2, SH.size / 2, -SH.size / 2, 0, SH.reach);
     shadowCam.rotation.x = Math.PI / 2;
-    scene.add(shadowPlane, blurPlane, shadowCam);
+    scene.add(shadowPlane, contactPlane, blurPlane, shadowCam);
     const nearness = new THREE.ShaderMaterial({
-      uniforms: { reach: { value: SH.height }, darkness: { value: SH.darkness } },
+      uniforms: { reach: { value: SH.reach }, tight: { value: SH.tight } },
       vertexShader: "varying float vUp; void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); vUp = -mv.z; gl_Position = projectionMatrix * mv; }",
-      fragmentShader: "uniform float reach; uniform float darkness; varying float vUp; void main() { float k = clamp(1.0 - vUp / reach, 0.0, 1.0); gl_FragColor = vec4(0.0, 0.0, 0.0, pow(k, 1.6) * darkness); }",
+      fragmentShader: "uniform float reach; uniform float tight; varying float vUp; void main() { float k = clamp(1.0 - vUp / reach, 0.0, 1.0), kt = clamp(1.0 - vUp / tight, 0.0, 1.0); gl_FragColor = vec4(kt * kt, 0.0, 0.0, k * k); }",
       side: THREE.DoubleSide, blending: THREE.NoBlending,
     });
+    const pick = new THREE.ShaderMaterial({
+      uniforms: { tDiffuse: { value: rtN.texture }, pick: { value: new THREE.Vector4() }, darkness: { value: 1 } },
+      vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+      fragmentShader: "uniform sampler2D tDiffuse; uniform vec4 pick; uniform float darkness; varying vec2 vUv; void main() { vec4 t = texture2D(tDiffuse, vUv); t.r = min(t.r, t.a); gl_FragColor = vec4(0.02, 0.024, 0.045, dot(t, pick) * darkness); }",
+      depthTest: false, blending: THREE.NoBlending,
+    });
+    function pickOut(target, r, a, darkness) {
+      blurPlane.visible = true; blurPlane.material = pick; pick.uniforms.pick.value.set(r, 0, 0, a); pick.uniforms.darkness.value = darkness;
+      renderer.setRenderTarget(target); renderer.render(blurPlane, shadowCam); blurPlane.visible = false;
+    }
     const hB = new THREE.ShaderMaterial(HorizontalBlurShader), vB = new THREE.ShaderMaterial(VerticalBlurShader);
     hB.depthTest = vB.depthTest = false;
-    function blur(amount) {
+    function blur(amount, target = rtA) {
       blurPlane.visible = true;
-      blurPlane.material = hB; hB.uniforms.tDiffuse.value = rtA.texture; hB.uniforms.h.value = amount / 256;
+      blurPlane.material = hB; hB.uniforms.tDiffuse.value = target.texture; hB.uniforms.h.value = amount / 256;
       renderer.setRenderTarget(rtB); renderer.render(blurPlane, shadowCam);
       blurPlane.material = vB; vB.uniforms.tDiffuse.value = rtB.texture; vB.uniforms.v.value = amount / 256;
-      renderer.setRenderTarget(rtA); renderer.render(blurPlane, shadowCam);
+      renderer.setRenderTarget(target); renderer.render(blurPlane, shadowCam);
       blurPlane.visible = false;
     }
+    const mirror = makeFloorMirror(renderer, scene, { hide: [shadowPlane, contactPlane], fade: 0.26, scale: 0.85, maxPx: 1100 });
+    mirror.place(0, SH.size);
     function shadow() {
-      shadowPlane.visible = false; floor.visible = false; scene.overrideMaterial = nearness;
-      renderer.setRenderTarget(rtA); renderer.clear(); renderer.render(scene, shadowCam);
-      scene.overrideMaterial = null; blur(1.8); blur(0.7);
-      renderer.setRenderTarget(null); shadowPlane.visible = true; floor.visible = true;
+      shadowPlane.visible = contactPlane.visible = false; scene.overrideMaterial = nearness;
+      renderer.setRenderTarget(rtN); renderer.clear(); renderer.render(scene, shadowCam);
+      scene.overrideMaterial = null;
+      pickOut(rtA, 0, 1, SH.darkness); pickOut(rtC, 1, 0, SH.contact);
+      blur(3.2); blur(1.2); blur(SH.contactBlur, rtC);
+      renderer.setRenderTarget(null); shadowPlane.visible = contactPlane.visible = true;
     }
 
     /* ---- Where the ring sits on screen: the same square the rendered frames are drawn in ---- */
@@ -272,7 +261,6 @@ function start(pin, opts) {
       if (!w || !h) return;
       W = w; H = h;
       renderer.setSize(w, h, false);
-      const pr = renderer.getPixelRatio(); floor.getRenderTarget().setSize(Math.round(w * pr / 2), Math.round(h * pr / 2));
       const wide = w > h, z = wide ? +(opts.zoom || 1) : 1;
       const S = Math.min(w, h) * z, top = wide ? (1 - z) * 0.85 * h : (h - S) / 2;
       camera.aspect = w / h;
@@ -288,7 +276,7 @@ function start(pin, opts) {
     const LEVELS = [{ scale: 1, bounces: 6, fire: 1 }, { scale: 0.8, bounces: 5, fire: 0 }, { scale: 0.62, bounces: 4, fire: 0 }];
     function setLevel(i) {
       level = i; const L = LEVELS[i];
-      renderer.setPixelRatio(Math.max(0.6, BASE_RATIO * L.scale)); renderer.setSize(W, H, false);
+      renderer.setPixelRatio(Math.max(0.6, BASE_RATIO * L.scale)); renderer.setSize(W, H, false); mirror.light = i > 0;
       stoneMats.forEach((m) => { m.uniforms.bounces.value = L.bounces; m.uniforms.fire.value = L.fire; });
     }
     function setStone(t) {
@@ -303,7 +291,7 @@ function start(pin, opts) {
       spin.rotation.y = turn * Math.PI * 2;
       setStone(stone);
       shadow();
-      renderer.render(scene, camera);
+      mirror.draw(camera);
     }
     const view = {
       canvas,
