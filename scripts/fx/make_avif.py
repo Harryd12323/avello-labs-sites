@@ -25,6 +25,10 @@ def master(rel, masters):
     names = [rel, re.sub(r"-s(/|$)", r"\1", rel)]                  # pieces-s/p_01 and reveal/framed-s share a master
     m = re.match(r"^build/seq-s/s_(\d+)$", rel)
     if m: names.append("build/seq/d_%03d" % (int(m[1]) * 2 - 1))   # the tile film is every second desktop frame
+    m = re.match(r"^camera/seq/([dm])_(\d+)$", rel)
+    if m: names = ["camera/%s/frame_%s" % (m[1], m[2])]                # real_camera.py's frames
+    m = re.match(r"^camera/seq-s/s_(\d+)$", rel)
+    if m: names = ["camera/d/frame_%03d" % (int(m[1]) * 3 - 2)]        # the camera tile is every third desktop frame
     m = re.match(r"^jewelry/flip-s/f_(\d+)$", rel)
     if m: names = ["jewelry/flip/f_%03d" % (int(m[1]) * 3 - 2)]    # the ring tile is every third frame of the turn
     for n in list(names):
@@ -65,5 +69,5 @@ if __name__ == "__main__":
     with ThreadPoolExecutor(6) as pool:
         for rel, from_master, was, now in pool.map(lambda w: convert(w, masters), todo):
             a += was; b += now
-            if not from_master and not rel.startswith("camera/"): print(f"no master found, made from the WebP: {rel}")
+            if not from_master: print(f"no master found, made from the WebP: {rel}")
     print(f"{len(todo)} made: {a // 1024} KB of WebP -> {b // 1024} KB of AVIF")

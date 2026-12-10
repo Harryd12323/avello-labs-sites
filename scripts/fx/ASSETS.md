@@ -71,14 +71,30 @@ So far these are used in test stills only. Nothing from them is on the site yet.
 | Diamond ring (Solitaire) | Jp Mamuse | BlenderKit free | Royalty free | No | jewelry (spare) | https://www.blenderkit.com/get-blenderkit/f46e3b3a-11a1-4125-a386-9ced5b787f88/ | `blenderkit/diamond_ring_solitaire/` |
 | Diamond Ring | Deep Sea | BlenderKit free | Royalty free | No | jewelry test | https://www.blenderkit.com/get-blenderkit/7d40de0e-85c8-476c-a295-ba04e2025409/ | `blenderkit/diamond_ring_deepsea/` |
 
+## Camera build frames (2026-12-09)
+
+`scripts/fx/real_camera.py` renders the camera build frames here (before, they were copied from ~/design-library-poc).
+Same model as before: "Nikon D6" by The Clipping Path Service, LLC. (Sketchfab, CC-BY 4.0, credited on the camera page
+and in the /styles/ fine print), with the maker's markings painted out (`textures_clean/`, made by
+~/design-library-poc/pipeline/clean_dslr_textures.py) and its painted lens discs replaced by curved coated glass. Copied
+into `~/.cache/avello-fx-assets/sketchfab/nikon_d6/`. Lit by soft boxes made in Blender over a dark seamless sweep (no
+HDRI, no download). Searched first: Poly Haven's only camera is "Camera 01", a vintage rangefinder with a recognisable
+classic shape. Searched on 2026-12-09, nothing better than the D6, which is already cleaned and comes apart into its own
+parts for the assembly. Every candidate carries a maker's branding that would need painting out:
+- BlenderKit free: "Canon EOS 5D Mark IV Digital Camera" (sotilrac Asmat, 84,646 faces, a5be7449-3b42-4ae4-9275-3c67907ac973),
+  the closest rival; "Old Leica IIf camera" (Theo Müller); "Canon eos" (low detail).
+- Sketchfab CC-BY: "Olympus Film Camera PBR Scan Project" (Epic_Tree_Store, a vintage SLR scan), "PENTAX K-1 DSLR"
+  (tuma_youzyo), "CANON DSLR CAMERA" (rahuldrocksiingh), "Canon EOS R6 Mark II Mirrorless Camera" (polyman Studio, body only).
+
 ## Live 3D ring (2026-12-08)
 
 `assets/fx/ring3d/` (built by `scripts/fx/ring3d/build.sh`): the product flip and jeweler ring drawn live with Three.js.
 - Ring model: the same "Antique Diamond Engagement Ring" by muratgt (Sketchfab, CC-BY 4.0) as the rendered frames,
   exported as `ring.glb` (no textures). Its credit is already in the footer of both pages and the /styles/ fine print.
-- Studio light: Poly Haven "Studio Small 08" (CC0, no credit needed), `studio.hdr` at 512 x 256.
-- Code: three.js and three-mesh-bvh (MIT; their licence notices are kept at the end of `ring3d.js`). The lighting and
-  material approach follows our earlier jewellery builders; no designs, presets or branding from that project are used.
+- Studio light for the stone: Poly Haven "Studio Small 08" (CC0, no credit needed), `studio.hdr` at 512 x 256.
+- What the gold reflects: a small photo studio built in code (`scripts/fx/ring3d/metal.js`), no download.
+- Code: three.js and three-mesh-bvh (MIT; their licence notices are kept at the end of `ring3d.js`). The lighting, tone and
+  material approach follows our jewellery builders (the Dec 8 version); no designs, presets or branding from that project are used.
 
 ## Added for the three newer sample sites (2026-12-07)
 
