@@ -31,7 +31,7 @@ An artisan jeweler's online store. We're working on its SEO and AEO so more peop
 - 100 Accessibility
 - 100 Best practices
 - 100 SEO
-This page's scores out of 100 on Google's Lighthouse test for phones, measured December 10, 2026. Scores move a little from run to run. Run Google's test on this page, or check your own site free.
+This page's scores out of 100 on Google's Lighthouse test for phones, measured December 11, 2026. Scores move a little from run to run. Run Google's test on this page, or check your own site free.
 
 Who you'll work with
 

@@ -45,7 +45,8 @@ was done instead. Findings:
   live site on December 10. Google's PageSpeed tool rate-limited this computer, so the numbers were not confirmed
   on Google's own page. Click "Run Google's test on this page" once. If Google shows a clearly lower Performance
   number, change the figure or drop that tile.
-- **Open:** the scores were measured before this change. Measure again after it goes live and update the date.
+- **Done December 11:** after going live, three Lighthouse runs on avellolabs.com gave 99, 99 and 98 for
+  Performance and 100 for the rest, so the page shows 99, 100, 100, 100 with that date.
 - **Accepted:** the PageSpeed link sends people to Google in a new tab. That is the point of checkable proof.
 - **Changed December 11:** the small photos in the hero and quiz were removed at Harris's request. The photo
   shows once, in the "Hi, I'm Harris" section.
