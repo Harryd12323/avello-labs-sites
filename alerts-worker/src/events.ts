@@ -3,7 +3,13 @@
 // (assets/site.js), EventCounts (eventcounts.ts) adds one to that day's total, and Harris gets the totals on
 // Telegram every Monday morning. This file is the plain logic, so it can be tested without a Worker.
 
-export const EVENTS = { book: "Book a free call", call: "Call", text: "Text", examples: "See examples", form: "Contact form sent" } as const;
+// q_need, q_business and q_reach are the contact quiz's questions, counted when answered (once per visit), so the
+// drop from one line to the next shows where people stop. The optional last question has no count: "form" follows it.
+export const EVENTS = {
+  book: "Book a free call", call: "Call", text: "Text", examples: "See examples",
+  q_need: "Quiz 1, said what they need", q_business: "Quiz 2, gave their business", q_reach: "Quiz 3, gave a phone or email",
+  form: "Contact form sent",
+} as const;
 export type EventName = keyof typeof EVENTS;
 
 const TZ = "America/New_York";

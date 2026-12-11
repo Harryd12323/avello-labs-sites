@@ -2,9 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { EVENTS, parseEvent, localDay, countKey, daysBefore, nextMondayMorning, weeklySummary } from "../src/events.ts";
 
-test("only the five known button names are accepted", () => {
-  for (const e of ["book", "call", "text", "examples", "form"]) assert.equal(parseEvent(JSON.stringify({ e })), e);
-  assert.equal(Object.keys(EVENTS).length, 5);
+test("only the known button and quiz step names are accepted", () => {
+  for (const e of ["book", "call", "text", "examples", "q_need", "q_business", "q_reach", "form"]) assert.equal(parseEvent(JSON.stringify({ e })), e);
+  assert.equal(Object.keys(EVENTS).length, 8);
   for (const bad of ["", "book", "null", "[]", '{"e":"signup"}', '{"e":5}', '{"e":"toString"}', '{"e":"book","x":"' + "y".repeat(300) + '"}'])
     assert.equal(parseEvent(bad), null, bad);
 });
@@ -29,11 +29,12 @@ test("the summary totals the last 7 days beside the 7 before, and leaves today o
     [countKey("2026-12-13", "book"), 4], [countKey("2026-12-07", "book"), 3],  // last week: 7
     [countKey("2026-12-06", "book"), 2], [countKey("2026-11-30", "book"), 1],  // week before: 3
     [countKey("2026-11-29", "book"), 50],                                      // older: ignored
-    [countKey("2026-12-10", "form"), 2],
+    [countKey("2026-12-10", "form"), 2], [countKey("2026-12-09", "q_need"), 6], [countKey("2026-12-09", "q_reach"), 3],
   ]);
   assert.equal(weeklySummary(counts, "2026-12-14"), [
     "Website buttons, 2026-12-07 to 2026-12-13", "Book a free call: 7 (week before: 3)", "Call: 0 (week before: 0)",
-    "Text: 0 (week before: 0)", "See examples: 0 (week before: 0)", "Contact form sent: 2 (week before: 0)",
+    "Text: 0 (week before: 0)", "See examples: 0 (week before: 0)", "Quiz 1, said what they need: 6 (week before: 0)",
+    "Quiz 2, gave their business: 0 (week before: 0)", "Quiz 3, gave a phone or email: 3 (week before: 0)", "Contact form sent: 2 (week before: 0)",
   ].join("\n"));
   assert.doesNotMatch(weeklySummary(counts, "2026-12-14"), /\p{Extended_Pictographic}/u);
 });

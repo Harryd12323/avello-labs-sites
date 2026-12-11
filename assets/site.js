@@ -36,13 +36,15 @@
     });
   }
 
-  // Contact form: sends through Web3Forms, which emails the message to harris@avellolabs.com.
+  // Contact form: a short quiz, one question at a time (what they need, business, phone or email, optional note),
+  // sent through Web3Forms, which emails it to harris@avellolabs.com. Without this script the page shows every
+  // question at once as a plain form.
+  // Visitors from the web apps page (/?offer=tool#contact) see the custom tool call instead of the site review: the
+  // first question is skipped (they need a custom tool), the business is optional and the last question, about the
+  // task, is required.
+  // Visitors from the Fleet Insights page (/?offer=fleet#contact) see the free trial request: the first question is
+  // skipped, an email is required (the license code is emailed) and the line about their trucks is optional.
   var form = document.getElementById("contact-form");
-  // Three fields: name, business, and one "phone or email" box.
-  // Visitors from the web apps page (/?offer=tool#contact) see the custom tool call instead of the site review:
-  // a task line is added and required, and the business is optional.
-  // Visitors from the Fleet Insights page (/?offer=fleet#contact) see the free trial request: name and email are required
-  // (the license code is emailed), with an optional line about their trucks.
   var offer = form ? new URLSearchParams(location.search).get("offer") : null;
   var toolOffer = offer === "tool", fleetOffer = offer === "fleet";
   var thanks = fleetOffer ? "Thanks! We'll email you your license code within 1 business day."
@@ -52,44 +54,88 @@
   }
   if (fleetOffer) {
     form.subject.value = "Free trial request: Avello Fleet Insights";
-    form.business.required = false;
     form.reach.placeholder = "you@company.com";
     form.message.placeholder = "For example, 8 trucks on Verizon Connect Reveal";
     document.getElementById("send-btn").firstChild.nodeValue = "Start my free trial\n";
   }
   if (toolOffer) {
     form.subject.value = "Free custom tool call request from the Avello Labs website";
-    form.business.required = false;
-    form.message.required = true;
     form.message.placeholder = "For example, booking jobs or tracking orders";
     document.getElementById("send-btn").firstChild.nodeValue = "Request my free call\n";
   }
   if (form) {
     var btn = document.getElementById("send-btn"), status = document.getElementById("form-status"), btnLabel = btn.innerHTML;
+    var backBtn = document.getElementById("qz-back"), nextBtn = document.getElementById("qz-next"),
+        meter = document.getElementById("qz-bar"), counter = document.getElementById("qz-count");
+    var steps = [].slice.call(form.querySelectorAll(".qz-step")), at = 0, counted = {}, byPointer = false;
+    // Tool and trial visitors have already said what they need, so their quiz starts at the business question.
+    var knownNeed = toolOffer ? "A custom tool" : fleetOffer ? "Avello Fleet Insights free trial" : "";
+    if (knownNeed) { var skipped = steps.shift(); skipped.hidden = true; skipped.disabled = true; }
     function show(kind, html) { status.className = "form-status " + kind; status.innerHTML = html; }
+    function fieldOf(step) { return step.querySelector("input:checked") || step.querySelector("input"); }
+
+    // What's wrong with one question's answer, or "" when it's fine.
+    function problem(step) {
+      var key = step.getAttribute("data-step"), v = key === "need" ? "" : form[key].value.trim();
+      if (key === "need") return form.querySelector("input[name=need]:checked") ? "" : "Please pick one.";
+      if (key === "business") return toolOffer || fleetOffer || v ? "" : "Please enter your business's name or website.";
+      if (key === "reach") {
+        var isEmail = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v);
+        var isPhone = !isEmail && /^[\d\s().+-]+$/.test(v) && v.replace(/\D/g, "").length >= 10;
+        if (fleetOffer) return isEmail ? "" : "Please enter a valid email address.";
+        return isEmail || isPhone ? "" : "Please enter a phone number or an email address.";
+      }
+      return !toolOffer || v ? "" : "Please tell us about the task in a line.";
+    }
+    function check(step) {
+      var msg = problem(step), key = step.getAttribute("data-step"), el = fieldOf(step);
+      document.getElementById("err-" + key).textContent = msg;
+      if (key !== "need") { if (msg) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid"); }
+      if (msg) el.focus();
+      return !msg;
+    }
+    function showStep(i, focus) {
+      at = i;
+      steps.forEach(function (s, j) { s.hidden = j !== i; });
+      backBtn.hidden = i === 0; nextBtn.hidden = i === steps.length - 1; btn.hidden = !nextBtn.hidden;
+      meter.max = steps.length; meter.value = i + 1;
+      counter.textContent = "Question " + (i + 1) + " of " + steps.length;
+      if (focus) fieldOf(steps[i]).focus();
+    }
+    function advance() {
+      if (!check(steps[at])) return;
+      // Each answered question is counted once per visit, so the totals show where people stop.
+      var key = steps[at].getAttribute("data-step");
+      if (!counted[key]) { counted[key] = true; tally("q_" + key); }
+      showStep(at + 1, true);
+    }
+    document.getElementById("qz-top").hidden = false;
+    form.classList.add("is-quiz");
+    showStep(0, false);
+    nextBtn.addEventListener("click", advance);
+    backBtn.addEventListener("click", function () { showStep(at - 1, true); });
+    // A tapped or clicked choice moves straight on. Choosing with the keyboard doesn't (arrow keys pass through every
+    // choice on the way), so keyboard users press Next or Enter.
+    form.addEventListener("pointerdown", function () { byPointer = true; });
+    form.addEventListener("keydown", function (e) {
+      byPointer = false;
+      if (e.key === "Enter" && at < steps.length - 1 && e.target.matches("input")) { e.preventDefault(); advance(); }
+    });
+    form.addEventListener("click", function (e) {
+      if (byPointer && e.target.name === "need" && e.target.checked) setTimeout(function () { if (steps[at].getAttribute("data-step") === "need") advance(); }, 180);
+    });
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var name = form.name.value.trim(), business = form.business.value.trim(), reach = form.reach.value.trim(), msg = form.message.value.trim();
-      // The one "phone or email" box: an email address, or a phone number with at least 10 digits.
-      var isEmail = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(reach);
-      var isPhone = !isEmail && /^[\d\s().+-]+$/.test(reach) && reach.replace(/\D/g, "").length >= 10;
-      var email = isEmail ? reach : "";
-      var errs = {
-        name: name ? "" : "Please enter your name.",
-        business: toolOffer || fleetOffer || business ? "" : "Please enter your business's name or website.",
-        reach: fleetOffer ? (isEmail ? "" : "Please enter a valid email address.")
-                          : (isEmail || isPhone ? "" : "Please enter a phone number or an email address."),
-        message: !toolOffer || msg ? "" : "Please tell us about the task in a line."
-      };
-      var firstBad = null;
-      Object.keys(errs).forEach(function (k) {
-        document.getElementById("err-" + k).textContent = errs[k];
-        if (errs[k]) { form[k].setAttribute("aria-invalid", "true"); firstBad = firstBad || form[k]; } else form[k].removeAttribute("aria-invalid");
-      });
-      if (firstBad) { firstBad.focus(); return; }
+      if (at < steps.length - 1) { advance(); return; }
+      for (var i = 0; i < steps.length; i++) {
+        if (problem(steps[i])) { showStep(i, false); check(steps[i]); return; }
+      }
+      document.getElementById("err-message").textContent = "";
+      var reach = form.reach.value.trim(), email = reach.indexOf("@") > 0 ? reach : "";
 
       // Honeypot: real visitors never see or tick this box, so a ticked box means a bot. Pretend it worked.
-      if (form.botcheck.checked) { form.reset(); show("ok", thanks); return; }
+      if (form.botcheck.checked) { form.reset(); showStep(0, false); show("ok", thanks); return; }
 
       var key = form.access_key.value.trim();
       if (!key || key.indexOf("YOUR_") === 0) {
@@ -100,9 +146,10 @@
       btn.disabled = true; btn.textContent = "Sending…"; status.className = "form-status"; status.textContent = "";
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = v; });
+      if (knownNeed) data.need = knownNeed;
       // Web3Forms uses "email" as the reply-to address, so the box is sent on under the name that fits what was typed.
       delete data.reach;
-      if (isEmail) data.email = reach; else data.phone = reach;
+      if (email) data.email = reach; else data.phone = reach;
       if (!data.message) delete data.message;
       fetch(form.action, {
         method: "POST",
@@ -116,6 +163,7 @@
           if (email && form.dataset.tipsStop) fetch(form.dataset.tipsStop, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email }) }).catch(function () {});
           tally("form");
           form.reset();
+          showStep(0, false);
           show("ok", thanks);
         })
         .catch(function () {
