@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- A standalone style demo: its own look, no shared header or footer, so site.py sync leaves it alone.
+     Kept out of search (noindex) and out of the sitemap; /styles/ is the page people should land on. -->
+<meta name="avello-standalone" content="style-demo">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'; form-action 'none'">
+<title>Camera Build Demo | Avello Labs</title>
+<meta name="description" content="A live demo of the camera build: a camera assembles as you scroll and turns to face you, then the picture fades to your best photo.">
+<link rel="canonical" href="https://avellolabs.com/styles/camera-build/">
+<link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<!-- the opening frame, fetched at once so the film has a picture before its script arrives -->
+<link rel="preload" as="image" type="image/avif" href="/assets/fx/img/camera/seq/m_001.avif" media="(max-width: 700px)">
+<link rel="preload" as="image" type="image/avif" href="/assets/fx/img/camera/seq/d_001.avif" media="(min-width: 701px)">
+<link rel="stylesheet" href="/assets/fx/fx.css">
+<link rel="stylesheet" href="/assets/fx/demo.css">
+<script src="/assets/fx/fx.js"></script>
+</head>
+<body class="demo">
+<header class="demo-bar">
+  <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
+  <p class="demo-bar-note"><b>Demo</b><span> by Avello Labs</span></p>
+  <details class="demo-qr"><summary>View on your phone</summary><div><img src="/assets/fx/qr/camera-build.svg" width="132" height="132" loading="lazy" alt="QR code for this page"><p>Point your phone's camera at the code to open this page there.</p></div></details>
+  <a class="demo-bar-cta" href="/#contact">Book a free call</a>
+</header>
+
+<main>
+  <section class="fx-frames" data-fx="frames" data-src="/assets/fx/img/camera/seq/d_{n}.webp" data-src-mobile="/assets/fx/img/camera/seq/m_{n}.webp" data-count="96" data-len="5" data-end=".8"
+           data-alt="A black camera assembles from floating parts on a dark studio floor, then turns to show its best side">
+    <div class="fx-frames-pin">
+      <picture><source type="image/avif" srcset="/assets/fx/img/camera/seq/d_096.avif"><img class="fx-frames-still" src="/assets/fx/img/camera/seq/d_096.webp" width="1600" height="900" alt="A black professional camera with a large zoom lens on a dark studio floor, seen from the front left"></picture>
+      <picture>
+        <source type="image/avif" media="(max-width: 700px)" srcset="/assets/fx/img/jewelry/hero-tall.avif">
+        <source media="(max-width: 700px)" srcset="/assets/fx/img/jewelry/hero-tall.webp">
+        <source type="image/avif" srcset="/assets/fx/img/jewelry/hero-wide.avif">
+        <img class="fx-frames-photo" src="/assets/fx/img/jewelry/hero-wide.webp" loading="lazy" alt="The photo it took: a gold ring with a blue sapphire on a dark surface">
+      </picture>
+      <div class="fx-frames-caps">
+        <div class="fx-cap" data-from="0" data-to=".06" data-pos="middle"><p class="d-kicker">Style demo</p><h1>Camera build</h1><p>Scroll to put it together.</p></div>
+        <div class="fx-cap" data-from=".16" data-to=".36" data-pos="bottom"><h2>Piece by piece.</h2><p>A real 3D camera model, with the maker's names taken off, built part by part as you scroll.</p></div>
+        <div class="fx-cap" data-from=".46" data-to=".64" data-pos="bottom"><h2>Its best side.</h2><p>It turns to the angle a product photographer would pick.</p></div>
+        <div class="fx-cap" data-from=".92" data-pos="bottom"><h2>And there's the shot.</h2><p>It lands on your best photo, with your headline over it.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="d-facts" data-fx="fade-up">
+    <div class="d-wrap">
+      <dl>
+        <div class="fx-up"><dt>The feel</dt><dd>Luxury and bold. A little piece of theater before the first photo.</dd></div>
+        <div class="fx-up"><dt>Great for</dt><dd>Photographers, videographers, camera shops, film studios and creative agencies.</dd></div>
+        <div class="fx-up"><dt>On a phone</dt><dd>Heavy. It downloads a set of pictures, so phones get their own smaller set and nothing loads until you reach it.</dd></div>
+        <div class="fx-up"><dt>With motion turned off</dt><dd>A still of the finished camera, then the photo and the headline.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="d-cta">
+  <div class="d-wrap">
+    <h2>Want your site to feel like this?</h2>
+    <p>This is one of the styles we build into client sites. Book a free 20-minute call, tell us about your business, and we'll suggest what would suit it.</p>
+    <div class="d-actions">
+      <a class="d-btn" href="/#contact">Book a free call</a>
+      <a class="d-btn ghost" href="/styles/">See all styles</a>
+    </div>
+    <p class="d-small">The pictures are our own 3D renders, not photos of a real business. Built by <a href="/">Avello Labs</a>.</p>
+    <p class="d-small">Ring model credit: this work is based on <a href="https://sketchfab.com/3d-models/antique-diamond-engagement-ring-052e699d724243cd98f76efcf847b39a" rel="noopener">"Antique Diamond Engagement Ring"</a> by <a href="https://sketchfab.com/muratgt" rel="noopener">muratgt</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>. The model was changed: new stones, metals and lighting.</p>
+    <p class="d-small">Camera model credit: this work is based on <a href="https://sketchfab.com/3d-models/nikon-d6-a258ee3070fe43abb8686cab42ef86d4" rel="noopener">"Nikon D6"</a> by <a href="https://sketchfab.com/theclippingpathservice" rel="noopener">The Clipping Path Service, LLC.</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>. The model was changed: markings removed, lens glass and lighting redone.</p>
+  </div>
+</footer>
+</body>
+</html>

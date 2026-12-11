@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- A standalone style demo: its own look, no shared header or footer, so site.py sync leaves it alone.
+     Kept out of search (noindex) and out of the sitemap; /styles/ is the page people should land on. -->
+<meta name="avello-standalone" content="style-demo">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'; form-action 'none'">
+<title>Product Flip Demo | Avello Labs</title>
+<meta name="description" content="A live demo of the product flip: your product turns as you scroll, and halfway round its color and the background change. Shown here with a ring.">
+<link rel="canonical" href="https://avellolabs.com/styles/product-flip/">
+<link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<!-- the opening frame, fetched at once so the film has a picture before its script arrives -->
+<link rel="preload" as="image" type="image/avif" href="/assets/fx/img/jewelry/flip/f_001.avif">
+<link rel="stylesheet" href="/assets/fx/fx.css">
+<link rel="stylesheet" href="/assets/fx/demo.css">
+<script src="/assets/fx/fx.js"></script>
+</head>
+<body class="demo">
+<header class="demo-bar">
+  <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
+  <p class="demo-bar-note"><b>Demo</b><span> by Avello Labs</span></p>
+  <details class="demo-qr"><summary>View on your phone</summary><div><img src="/assets/fx/qr/product-flip.svg" width="132" height="132" loading="lazy" alt="QR code for this page"><p>Point your phone's camera at the code to open this page there.</p></div></details>
+  <a class="demo-bar-cta" href="/#contact">Book a free call</a>
+</header>
+
+<main>
+  <section class="fx-frames" data-fx="frames" data-src="/assets/fx/img/jewelry/flip/f_{n}.webp" data-count="120" data-smooth data-drag data-live="/assets/fx/ring3d/ring3d.js" data-fit="contain" data-zoom=".74" data-bg="#0c1730,#2a0d1c" data-len="3"
+           data-alt="A gold ring turning. Its stone changes from blue sapphire to red ruby halfway round.">
+    <div class="fx-frames-pin">
+      <div class="d-stills">
+        <picture><source type="image/avif" srcset="/assets/fx/img/jewelry/flip-start.avif"><img src="/assets/fx/img/jewelry/flip-start.webp" width="800" height="800" alt="A gold ring with a blue sapphire"></picture>
+        <picture><source type="image/avif" srcset="/assets/fx/img/jewelry/flip-end.avif"><img src="/assets/fx/img/jewelry/flip-end.webp" width="800" height="800" alt="The same gold ring with a red ruby"></picture>
+      </div>
+      <div class="fx-frames-caps">
+        <div class="fx-cap" data-from="0" data-to=".4" data-pos="top"><p class="d-kicker">Style demo</p><h1>Product flip</h1><p>Scroll, or drag it sideways, and the ring turns. Halfway round, the stone and the background change.</p></div>
+        <div class="fx-cap" data-from=".6" data-pos="bottom"><h2>Same ring, new stone.</h2><p>Use it for flavors, colors, finishes or sizes.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="d-facts" data-fx="fade-up">
+    <div class="d-wrap">
+      <dl>
+        <div class="fx-up"><dt>The feel</dt><dd>Playful, bold, and luxury when the product is.</dd></div>
+        <div class="fx-up"><dt>Great for</dt><dd>Anyone who makes a product: jewelers, drinks, bakeries, candles, cosmetics and watches.</dd></div>
+        <div class="fx-up"><dt>On a phone</dt><dd>Medium. A short set of pictures of the product turning, loaded only when you reach it.</dd></div>
+        <div class="fx-up"><dt>With motion turned off</dt><dd>Two still pictures, before and after the change.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="d-cta">
+  <div class="d-wrap">
+    <h2>Want your site to feel like this?</h2>
+    <p>This is one of the styles we build into client sites. Book a free 20-minute call, tell us about your business, and we'll suggest what would suit it.</p>
+    <div class="d-actions">
+      <a class="d-btn" href="/#contact">Book a free call</a>
+      <a class="d-btn ghost" href="/styles/">See all styles</a>
+    </div>
+    <p class="d-small">The pictures are our own 3D renders, not photos of a real business. Built by <a href="/">Avello Labs</a>.</p>
+    <p class="d-small">Ring model credit: this work is based on <a href="https://sketchfab.com/3d-models/antique-diamond-engagement-ring-052e699d724243cd98f76efcf847b39a" rel="noopener">"Antique Diamond Engagement Ring"</a> by <a href="https://sketchfab.com/muratgt" rel="noopener">muratgt</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>. The model was changed: new stones, metals and lighting.</p>
+  </div>
+</footer>
+</body>
+</html>

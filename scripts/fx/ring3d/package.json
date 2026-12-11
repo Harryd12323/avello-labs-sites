@@ -1,0 +1,11 @@
+{
+  "name": "avello-ring3d",
+  "private": true,
+  "description": "Builds assets/fx/ring3d/ring3d.js, the live product flip ring. See build.sh.",
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0",
+    "three-mesh-bvh": "0.10.0",
+    "@gltf-transform/cli": "4.5.1"
+  }
+}

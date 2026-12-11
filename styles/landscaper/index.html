@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- A standalone style demo: its own look, no shared header or footer, so site.py sync leaves it alone.
+     Kept out of search (noindex) and out of the sitemap; /styles/ is the page people should land on. -->
+<meta name="avello-standalone" content="style-demo">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'; form-action 'none'">
+<title>Fresh Landscaper Sample Site | Avello Labs</title>
+<meta name="description" content="A sample site for an invented landscaper in a fresh, bold style: a yard that builds itself as you scroll, a before and after wipe and a project carousel.">
+<link rel="canonical" href="https://avellolabs.com/styles/landscaper/">
+<link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&amp;display=swap">
+<!-- the opening frame, fetched at once so the film has a picture before its script arrives -->
+<link rel="preload" as="image" type="image/avif" href="/assets/fx/img/garden/seq/m_001.avif" media="(max-width: 700px)">
+<link rel="preload" as="image" type="image/avif" href="/assets/fx/img/garden/seq/d_001.avif" media="(min-width: 701px)">
+<link rel="stylesheet" href="/assets/fx/fx.css">
+<link rel="stylesheet" href="/assets/fx/demo.css">
+<script src="/assets/fx/fx.js"></script>
+</head>
+<body class="demo theme-garden">
+<header class="demo-bar">
+  <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
+  <p class="demo-bar-note"><b>Demo site</b>, not a real business</p>
+  <details class="demo-qr"><summary>View on your phone</summary><div><img src="/assets/fx/qr/landscaper.svg" width="132" height="132" loading="lazy" alt="QR code for this page"><p>Point your phone's camera at the code to open this page there.</p></div></details>
+  <a class="demo-bar-cta" href="/#contact">Book a free call</a>
+</header>
+
+<nav class="s-nav" aria-label="Sample site">
+  <a class="s-brand" href="#top">Mosswicket Gardens</a>
+  <ul class="s-links"><li><a href="#before">Before and after</a></li><li><a href="#work">Our work</a></li><li><a href="#quote">Free estimate</a></li></ul>
+</nav>
+<main id="top">
+  <section class="fx-frames" data-fx="frames" data-src="/assets/fx/img/garden/seq/d_{n}.webp" data-src-mobile="/assets/fx/img/garden/seq/m_{n}.webp" data-count="48" data-len="5">
+    <div class="fx-frames-pin">
+      <picture><source type="image/avif" srcset="/assets/fx/img/garden/seq/d_048.avif"><img class="fx-frames-still" src="/assets/fx/img/garden/seq/d_048.webp" width="1120" height="630" loading="lazy" alt="A finished back yard: a green lawn, a paved patio with a table and chairs, and a planted bed along a brick wall"></picture>
+      <div class="fx-frames-caps">
+        <div class="fx-cap" data-from="0" data-to=".08" data-pos="middle"><p class="d-kicker">Mosswicket Gardens</p><h1>From bare dirt to your favorite room.</h1><p>Scroll to watch a yard go in.</p></div>
+        <div class="fx-cap" data-from=".14" data-to=".28" data-pos="bottom"><h2>Patio first.</h2><p>We set the hard parts before anything green goes in.</p></div>
+        <div class="fx-cap" data-from=".34" data-to=".54" data-pos="bottom"><h2>Beds and planting.</h2><p>Mulch down, then small trees and broad leaves along the wall.</p></div>
+        <div class="fx-cap" data-from=".6" data-to=".84" data-pos="top"><h2>Turf, rolled out.</h2><p>Green from the wall to your back door.</p></div>
+        <div class="fx-cap" data-from=".91" data-pos="bottom"><h2>Pull up a chair.</h2><a class="d-btn" href="#quote">Get a free estimate</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="before" class="s-sec" data-fx="fade-up">
+    <div class="d-wrap s-head">
+      <p class="d-kicker fx-up">Before and after</p>
+      <h2 class="fx-up">Same yard. Same camera.</h2>
+      <p class="s-lede fx-up">Run your mouse or a finger across the picture to wipe the weeds away.</p>
+    </div>
+    <figure class="d-reveal fx-up">
+      <div class="fx-reveal" data-fx="cursor-reveal" data-slider-label="Slide to compare the bare yard with the finished garden">
+        <picture><source type="image/avif" srcset="/assets/fx/img/garden/reveal/after-s.avif 800w, /assets/fx/img/garden/reveal/after.avif 1600w" sizes="(max-width: 700px) 100vw, 900px"><img class="fx-reveal-under" src="/assets/fx/img/garden/reveal/after.webp" srcset="/assets/fx/img/garden/reveal/after-s.webp 800w, /assets/fx/img/garden/reveal/after.webp 1600w" sizes="(max-width: 700px) 100vw, 900px" width="1600" height="1200" loading="lazy" alt="The same yard finished, with a lawn, a patio and a planted bed"></picture>
+        <picture><source type="image/avif" srcset="/assets/fx/img/garden/reveal/before-s.avif 800w, /assets/fx/img/garden/reveal/before.avif 1600w" sizes="(max-width: 700px) 100vw, 900px"><img class="fx-reveal-top" src="/assets/fx/img/garden/reveal/before.webp" srcset="/assets/fx/img/garden/reveal/before-s.webp 800w, /assets/fx/img/garden/reveal/before.webp 1600w" sizes="(max-width: 700px) 100vw, 900px" width="1600" height="1200" loading="lazy" alt="A bare dirt yard with weeds in front of a brick wall"></picture>
+      </div>
+    </figure>
+    <div class="d-wrap">
+      <div class="s-cols">
+        <div class="fx-up"><h3>Design</h3><p>A drawing of your yard with every plant named, before we lift a spade.</p></div>
+        <div class="fx-up"><h3>Build</h3><p>Patios, paths, beds and turf, put in by our own crew.</p></div>
+        <div class="fx-up"><h3>Care</h3><p>Mowing, pruning and seasonal clean-ups, so it keeps looking like this.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="s-sec">
+    <div class="d-wrap s-head" data-fx="fade-up">
+      <p class="d-kicker fx-up">Our work</p>
+      <h2 class="fx-up">Walk around it.</h2>
+      <p class="s-lede fx-up">Turn the wheel, and tap a picture to see it larger.</p>
+    </div>
+    <div class="fx-cc" data-fx="curved-carousel" data-label="Project pictures. Use the left and right arrow keys to turn it.">
+      <ul class="fx-cc-list">
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/garden/views/p_01.avif"><img src="/assets/fx/img/garden/views/p_01.webp" width="640" height="800" loading="lazy" alt="The paved patio with a wooden table and two chairs"></picture><span>The patio</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/garden/views/p_02.avif"><img src="/assets/fx/img/garden/views/p_02.webp" width="640" height="800" loading="lazy" alt="A wooden bench beside the planted bed"></picture><span>A seat by the bed</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/garden/views/p_03.avif"><img src="/assets/fx/img/garden/views/p_03.webp" width="640" height="800" loading="lazy" alt="A potted plant and a wooden planter box at the edge of the patio"></picture><span>Pots and planters</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/garden/views/p_04.avif"><img src="/assets/fx/img/garden/views/p_04.webp" width="640" height="800" loading="lazy" alt="Orange flowers and broad green leaves in the mulched bed"></picture><span>Along the wall</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/garden/views/p_05.avif"><img src="/assets/fx/img/garden/views/p_05.webp" width="640" height="800" loading="lazy" alt="The whole yard seen from the far corner"></picture><span>The whole yard</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/garden/views/p_06.avif"><img src="/assets/fx/img/garden/views/p_06.webp" width="640" height="800" loading="lazy" alt="A metal watering can on the patio"></picture><span>Small things</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="quote" class="s-sec" data-fx="fade-up">
+    <div class="d-wrap s-visit">
+      <div>
+        <p class="d-kicker fx-up">Free estimate</p>
+        <h2 class="fx-up">Show us your yard.</h2>
+        <p class="s-lede fx-up">We'll walk it with you, measure up and send a written estimate with a drawing.</p>
+        <div class="d-actions fx-up"><a class="d-btn" href="#quote">Get a free estimate</a></div>
+      </div>
+      <address class="fx-up">
+        <b>Mosswicket Gardens</b>17 Sample Lane<br>Sampletown
+        <b>Open</b>Monday to Saturday
+        <b>Call</b>(555) 010-0185
+      </address>
+    </div>
+  </section>
+  <div class="s-foot"><div class="d-wrap">
+    <p>Mosswicket Gardens is an invented name. This is a sample site, so the address, phone number and buttons above don't go anywhere.</p>
+    <p>Styles used on this page: <a href="/styles/scroll-to-build/">scroll to build</a>, <a href="/styles/cursor-reveal/">cursor reveal</a>, <a href="/styles/curved-carousel/">curved carousel</a> and <a href="/styles/fade-up/">fade ups</a>.</p>
+  </div></div>
+</main>
+
+<footer class="d-cta">
+  <div class="d-wrap">
+    <h2>Want your site to feel like this?</h2>
+    <p>Mosswicket is a sample we built to show a fresh, bold style. Book a free 20-minute call, tell us about your business, and we'll suggest what would suit it.</p>
+    <div class="d-actions">
+      <a class="d-btn" href="/#contact">Book a free call</a>
+      <a class="d-btn ghost" href="/styles/">See all styles</a>
+    </div>
+    <p class="d-small">Mosswicket Gardens is not a real business. The pictures are our own 3D renders, not photos of a real business. Built by <a href="/">Avello Labs</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

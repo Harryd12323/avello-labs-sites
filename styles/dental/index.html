@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- A standalone style demo: its own look, no shared header or footer, so site.py sync leaves it alone.
+     Kept out of search (noindex) and out of the sitemap; /styles/ is the page people should land on. -->
+<meta name="avello-standalone" content="style-demo">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'; form-action 'none'">
+<title>Calm Dental Office Sample Site | Avello Labs</title>
+<meta name="description" content="A sample site for an invented dental office, built to show a calm, reassuring style: a slow mask reveal, gentle fade ups and a room tour carousel.">
+<link rel="canonical" href="https://avellolabs.com/styles/dental/">
+<link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/fx/fx.css">
+<link rel="stylesheet" href="/assets/fx/demo.css">
+<script src="/assets/fx/fx.js"></script>
+</head>
+<body class="demo theme-dental">
+<header class="demo-bar">
+  <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
+  <p class="demo-bar-note"><b>Demo site</b>, not a real business</p>
+  <details class="demo-qr"><summary>View on your phone</summary><div><img src="/assets/fx/qr/dental.svg" width="132" height="132" loading="lazy" alt="QR code for this page"><p>Point your phone's camera at the code to open this page there.</p></div></details>
+  <a class="demo-bar-cta" href="/#contact">Book a free call</a>
+</header>
+
+<nav class="s-nav" aria-label="Sample site">
+  <a class="s-brand" href="#top">Bramblewood Dental</a>
+  <ul class="s-links"><li><a href="#visit">Your first visit</a></li><li><a href="#room">The room</a></li><li><a href="#book">Book</a></li></ul>
+</nav>
+<main id="top">
+  <section class="fx-mask" data-fx="mask-reveal">
+    <div class="fx-mask-pin">
+      <div class="fx-mask-clip">
+        <picture>
+          <source type="image/avif" media="(max-width: 700px)" srcset="/assets/fx/img/dental/hero-tall.avif">
+          <source media="(max-width: 700px)" srcset="/assets/fx/img/dental/hero-tall.webp">
+          <source type="image/avif" srcset="/assets/fx/img/dental/hero-wide.avif">
+          <img class="fx-mask-img" src="/assets/fx/img/dental/hero-wide.webp" alt="A bright dental treatment room with a sage green chair by a window">
+        </picture>
+        <div class="fx-mask-shade"></div>
+      </div>
+      <div class="fx-mask-copy">
+        <p class="d-kicker">Bramblewood Dental</p>
+        <h1>A dentist you won't dread.</h1>
+        <p class="d-lede">Check-ups, cleanings and fillings, explained before we start and done at your pace.</p>
+        <div class="d-actions"><a class="d-btn" href="#book">Book a check-up</a><a class="d-btn ghost" href="#visit">Your first visit</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="s-sec" data-fx="fade-up">
+    <div class="d-wrap">
+      <p class="d-kicker fx-up">Your first visit</p>
+      <h2 class="fx-up">No surprises.</h2>
+      <p class="s-lede fx-up">We tell you what we see, what it costs and what can wait. You decide.</p>
+      <div class="s-cols">
+        <div class="fx-up"><h3>A proper look</h3><p>A check-up and a clean, with time for your questions.</p></div>
+        <div class="fx-up"><h3>A plan in plain words</h3><p>What needs doing now, what can wait, and the price of each.</p></div>
+        <div class="fx-up"><h3>Stop any time</h3><p>Raise a hand and we pause. Nervous patients are welcome here.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="room" class="s-sec">
+    <div class="d-wrap s-head" data-fx="fade-up">
+      <p class="d-kicker fx-up">The room</p>
+      <h2 class="fx-up">Have a look around first.</h2>
+      <p class="s-lede fx-up">Turn the wheel, and tap a picture to see it closer.</p>
+    </div>
+    <div class="fx-cc" data-fx="curved-carousel" data-label="The treatment room. Use the left and right arrow keys to turn it.">
+      <ul class="fx-cc-list">
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/dental/views/p_01.avif"><img src="/assets/fx/img/dental/views/p_01.webp" width="640" height="800" loading="lazy" alt="A dental chair with sage green upholstery and its overhead light"></picture><span>The treatment room</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/dental/views/p_02.avif"><img src="/assets/fx/img/dental/views/p_02.webp" width="640" height="800" loading="lazy" alt="The dental light and its arms above the chair"></picture><span>A light that stays out of your eyes</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/dental/views/p_03.avif"><img src="/assets/fx/img/dental/views/p_03.webp" width="640" height="800" loading="lazy" alt="Dental instruments laid out on a tray"></picture><span>Clean instruments, every visit</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/dental/views/p_04.avif"><img src="/assets/fx/img/dental/views/p_04.webp" width="640" height="800" loading="lazy" alt="A small potted plant on a pale wooden counter"></picture><span>A calm room</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/dental/views/p_05.avif"><img src="/assets/fx/img/dental/views/p_05.webp" width="640" height="800" loading="lazy" alt="A pale wooden counter with an instrument tray and a small plant"></picture><span>Everything within reach</span></li>
+        <li><picture><source type="image/avif" srcset="/assets/fx/img/dental/views/p_06.avif"><img src="/assets/fx/img/dental/views/p_06.webp" width="640" height="800" loading="lazy" alt="The whole treatment room in soft daylight"></picture><span>Light from the window</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="book" class="s-sec" data-fx="fade-up">
+    <div class="d-wrap s-visit">
+      <div>
+        <p class="d-kicker fx-up">Book</p>
+        <h2 class="fx-up">Come in for a check-up.</h2>
+        <p class="s-lede fx-up">New patients welcome. Tell us if you're nervous and we'll give you a longer first appointment.</p>
+        <div class="d-actions fx-up"><a class="d-btn" href="#book">Book a check-up</a></div>
+      </div>
+      <address class="fx-up">
+        <b>Bramblewood Dental</b>14 Example Street<br>Sampletown
+        <b>Open</b>Monday to Friday, and Saturday mornings
+        <b>Call</b>(555) 010-0152
+      </address>
+    </div>
+  </section>
+  <div class="s-foot"><div class="d-wrap">
+    <p>Bramblewood Dental is an invented name. This is a sample site, so the address, phone number and buttons above don't go anywhere.</p>
+    <p>Styles used on this page: <a href="/styles/mask-reveal/">mask reveal</a>, <a href="/styles/fade-up/">fade ups</a> and <a href="/styles/curved-carousel/">curved carousel</a>.</p>
+  </div></div>
+</main>
+
+<footer class="d-cta">
+  <div class="d-wrap">
+    <h2>Want your site to feel like this?</h2>
+    <p>Bramblewood is a sample we built to show a calm, reassuring style. Book a free 20-minute call, tell us about your business, and we'll suggest what would suit it.</p>
+    <div class="d-actions">
+      <a class="d-btn" href="/#contact">Book a free call</a>
+      <a class="d-btn ghost" href="/styles/">See all styles</a>
+    </div>
+    <p class="d-small">Bramblewood Dental is not a real business. The pictures are our own 3D renders, not photos of a real business. Built by <a href="/">Avello Labs</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

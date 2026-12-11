@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- A standalone style demo: its own look, no shared header or footer, so site.py sync leaves it alone.
+     Kept out of search (noindex) and out of the sitemap; /styles/ is the page people should land on. -->
+<meta name="avello-standalone" content="style-demo">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'; form-action 'none'">
+<title>Cozy Bakery Sample Site | Avello Labs</title>
+<meta name="description" content="A sample site for an invented bakery, built to show a cozy style: soft fade ups, menu cards that squish as you scroll, and a counter you wake up with a wipe.">
+<link rel="canonical" href="https://avellolabs.com/styles/bakery/">
+<link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Nunito:wght@400;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/fx/fx.css">
+<link rel="stylesheet" href="/assets/fx/demo.css">
+<script src="/assets/fx/fx.js"></script>
+</head>
+<body class="demo theme-bakery">
+<header class="demo-bar">
+  <a class="demo-bar-back" href="/styles/">&larr; <span>All&nbsp;</span>styles</a>
+  <p class="demo-bar-note"><b>Demo site</b>, not a real business</p>
+  <details class="demo-qr"><summary>View on your phone</summary><div><img src="/assets/fx/qr/bakery.svg" width="132" height="132" loading="lazy" alt="QR code for this page"><p>Point your phone's camera at the code to open this page there.</p></div></details>
+  <a class="demo-bar-cta" href="/#contact">Book a free call</a>
+</header>
+
+<nav class="s-nav" aria-label="Sample site">
+  <a class="s-brand" href="#top">Pennywhistle Bakehouse</a>
+  <ul class="s-links"><li><a href="#case">Today's case</a></li><li><a href="#sunrise">Before sunrise</a></li><li><a href="#visit">Find us</a></li></ul>
+</nav>
+<main id="top" data-fx="fade-up">
+  <section class="b-hero">
+    <picture>
+      <source type="image/avif" media="(max-width: 700px), (orientation: portrait) and (max-width: 1100px)" srcset="/assets/fx/img/bakery/hero-tall.avif">
+      <source media="(max-width: 700px), (orientation: portrait) and (max-width: 1100px)" srcset="/assets/fx/img/bakery/hero-tall.webp">
+      <source type="image/avif" srcset="/assets/fx/img/bakery/hero-wide.avif">
+      <img class="b-hero-img" src="/assets/fx/img/bakery/hero-wide.webp" alt="Croissants on a wooden board with two cakes and a loaf behind, in warm morning light">
+    </picture>
+    <div class="b-hero-copy">
+      <p class="d-kicker fx-rise">Fresh every morning</p>
+      <h1 class="fx-rise">Warm from the oven, before sunrise.</h1>
+      <p class="d-lede fx-rise">Croissants, bread and cakes, baked in small batches a few doors down from wherever you are.</p>
+      <div class="d-actions fx-rise"><a class="d-btn" href="#case">See today's case</a></div>
+    </div>
+  </section>
+
+  <section id="case" class="s-sec">
+    <div class="d-wrap s-head">
+      <p class="d-kicker fx-up">Today's case</p>
+      <h2 class="fx-up">Six favorites, while they last.</h2>
+      <p class="s-lede fx-up">Scroll quickly and give them a squeeze.</p>
+    </div>
+    <div class="d-pinch" data-fx="pinch-scroll">
+      <ul class="fx-pinch-list">
+      <li class="fx-pinch-card">
+        <picture><source type="image/avif" srcset="/assets/fx/img/bakery/menu/m_01.avif"><img src="/assets/fx/img/bakery/menu/m_01.webp" width="800" height="600" loading="lazy" alt="A golden butter croissant on a wooden table"></picture>
+        <div class="fx-pinch-body"><span class="b-tag">The classic</span><h3>Butter croissant</h3><p>Rolled by hand and baked until the crust shatters.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <picture><source type="image/avif" srcset="/assets/fx/img/bakery/menu/m_02.avif"><img src="/assets/fx/img/bakery/menu/m_02.webp" width="800" height="600" loading="lazy" alt="An almond croissant dusted with sugar"></picture>
+        <div class="fx-pinch-body"><span class="b-tag">Rich</span><h3>Almond croissant</h3><p>Filled with almond cream and toasted on top.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <picture><source type="image/avif" srcset="/assets/fx/img/bakery/menu/m_03.avif"><img src="/assets/fx/img/bakery/menu/m_03.webp" width="800" height="600" loading="lazy" alt="A cream horn pastry filled with custard"></picture>
+        <div class="fx-pinch-body"><span class="b-tag">Kids' pick</span><h3>Cream horn</h3><p>Crisp pastry wrapped around vanilla custard.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <picture><source type="image/avif" srcset="/assets/fx/img/bakery/menu/m_04.avif"><img src="/assets/fx/img/bakery/menu/m_04.webp" width="800" height="600" loading="lazy" alt="A round country loaf of bread with a dark crust"></picture>
+        <div class="fx-pinch-body"><span class="b-tag">Daily bread</span><h3>Country loaf</h3><p>A dark crust and a soft, open middle.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <picture><source type="image/avif" srcset="/assets/fx/img/bakery/menu/m_05.avif"><img src="/assets/fx/img/bakery/menu/m_05.webp" width="800" height="600" loading="lazy" alt="A carrot cake with cream cheese frosting"></picture>
+        <div class="fx-pinch-body"><span class="b-tag">Weekends</span><h3>Carrot cake</h3><p>Warm spice under a thick cream cheese frosting.</p></div>
+      </li>
+      <li class="fx-pinch-card">
+        <picture><source type="image/avif" srcset="/assets/fx/img/bakery/menu/m_06.avif"><img src="/assets/fx/img/bakery/menu/m_06.webp" width="800" height="600" loading="lazy" alt="A chocolate cake ringed with sliced strawberries"></picture>
+        <div class="fx-pinch-body"><span class="b-tag">For sharing</span><h3>Strawberry chocolate cake</h3><p>Chocolate cream, ringed with fresh strawberries.</p></div>
+      </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="sunrise" class="s-sec b-band">
+    <div class="d-wrap s-head">
+      <p class="d-kicker fx-up">Before sunrise</p>
+      <h2 class="fx-up">Wake the counter up.</h2>
+      <p class="s-lede fx-up">Run your mouse or a finger across the empty board and see what the morning made.</p>
+    </div>
+    <figure class="d-reveal fx-up">
+      <div class="fx-reveal" data-fx="cursor-reveal" data-slider-label="Slide to compare the empty counter before sunrise with the morning spread">
+        <picture><source type="image/avif" srcset="/assets/fx/img/bakery/reveal/after-s.avif 800w, /assets/fx/img/bakery/reveal/after.avif 1600w" sizes="(max-width: 700px) 100vw, 900px"><img class="fx-reveal-under" src="/assets/fx/img/bakery/reveal/after.webp" srcset="/assets/fx/img/bakery/reveal/after-s.webp 800w, /assets/fx/img/bakery/reveal/after.webp 1600w" sizes="(max-width: 700px) 100vw, 900px" width="1600" height="1200" loading="lazy" alt="The same counter in warm morning light, the board full of croissants with cakes and a loaf around it"></picture>
+        <picture><source type="image/avif" srcset="/assets/fx/img/bakery/reveal/before-s.avif 800w, /assets/fx/img/bakery/reveal/before.avif 1600w" sizes="(max-width: 700px) 100vw, 900px"><img class="fx-reveal-top" src="/assets/fx/img/bakery/reveal/before.webp" srcset="/assets/fx/img/bakery/reveal/before-s.webp 800w, /assets/fx/img/bakery/reveal/before.webp 1600w" sizes="(max-width: 700px) 100vw, 900px" width="1600" height="1200" loading="lazy" alt="An empty wooden board on the counter in dim blue light before sunrise"></picture>
+      </div>
+    </figure>
+  </section>
+
+  <section id="visit" class="s-sec">
+    <div class="d-wrap s-visit">
+      <div>
+        <p class="d-kicker fx-up">Find us</p>
+        <h2 class="fx-up">Come early. Bring a friend.</h2>
+        <p class="s-lede fx-up">We open when the first trays come out of the oven, and we close when the shelves are empty.</p>
+        <div class="d-actions fx-up"><a class="d-btn" href="#visit">Order for pickup</a></div>
+      </div>
+      <address class="fx-up">
+        <b>Pennywhistle Bakehouse</b>8 Example Lane<br>Sampletown
+        <b>Open</b>Wednesday to Sunday, mornings
+        <b>Call</b>(555) 010-0177
+      </address>
+    </div>
+  </section>
+  <div class="s-foot"><div class="d-wrap">
+    <p>Pennywhistle Bakehouse is an invented name. This is a sample site, so the address, phone number and buttons above don't go anywhere.</p>
+    <p>Styles used on this page: <a href="/styles/fade-up/">fade ups</a>, <a href="/styles/pinch-scroll/">pinch scroll</a> and <a href="/styles/cursor-reveal/">cursor reveal</a>.</p>
+  </div></div>
+</main>
+
+<footer class="d-cta">
+  <div class="d-wrap">
+    <h2>Want your site to feel like this?</h2>
+    <p>Pennywhistle is a sample we built to show a cozy style. Book a free 20-minute call, tell us about your business, and we'll suggest what would suit it.</p>
+    <div class="d-actions">
+      <a class="d-btn" href="/#contact">Book a free call</a>
+      <a class="d-btn ghost" href="/styles/">See all styles</a>
+    </div>
+    <p class="d-small">Pennywhistle Bakehouse is not a real business. The pictures are our own 3D renders, not photos of a real business. Built by <a href="/">Avello Labs</a>.</p>
+    <p class="d-small">Pastry scan credits: this work is based on <a href="https://sketchfab.com/3d-models/almond-croissant-shack15-ferry-building-03f6493537284dbd998d4b3a7dbffc29" rel="noopener">"Almond Croissant (@Shack15, Ferry Building)"</a> by <a href="https://sketchfab.com/edemaistre" rel="noopener">Emm</a>, <a href="https://sketchfab.com/3d-models/scan-8c140109caaa47389e0d081ab35ad72f" rel="noopener">"Трубочка с заварным кремом [Scan]"</a> by <a href="https://sketchfab.com/hoxsvl.scan" rel="noopener">hoxsvl.scan</a> and <a href="https://sketchfab.com/3d-models/homemade-bread-rawscan-f95a2e18d8454902a779360306d680c5" rel="noopener">"Homemade Bread .::RAWscan::."</a> by <a href="https://sketchfab.com/spogna" rel="noopener">Andrea Spognetta (Spogna)</a>, each licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC-BY-4.0</a>. The scans were resized and relit.</p>
+  </div>
+</footer>
+</body>
+</html>
