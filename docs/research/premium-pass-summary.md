@@ -11,8 +11,9 @@ changes built here are small and safe. Expect a modest lift from them, not a big
 
 ## What was built (homepage only)
 
-1. **Harris's face and name by the button and on the quiz card.** The hero line now reads "A free 20-minute call
-   with Harris, who does the work", with a small photo. The quiz card says the answers go straight to Harris.
+1. **Harris named by the button and on the quiz card.** The hero line now reads "A free 20-minute call with
+   Harris, who does the work". The quiz card says the answers go straight to Harris. No photo in either place: the
+   photo shows once, in the "Hi, I'm Harris" section.
 2. **"Check us yourself" replaced "100/100 on our own check".** It shows the page's four Google Lighthouse
    scores with the date, and a link that runs Google's PageSpeed test on the page.
 3. **"Hi, I'm Harris" and "Our promise" moved from 9th section to 3rd**, so they come before the prices.
@@ -46,8 +47,8 @@ was done instead. Findings:
   number, change the figure or drop that tile.
 - **Open:** the scores were measured before this change. Measure again after it goes live and update the date.
 - **Accepted:** the PageSpeed link sends people to Google in a new tab. That is the point of checkable proof.
-- **Accepted:** Harris's photo now shows three times on the page. One study found staff photos don't always
-  raise trust, so a better photo matters more than more photos.
+- **Changed December 11:** the small photos in the hero and quiz were removed at Harris's request. The photo
+  shows once, in the "Hi, I'm Harris" section.
 
 ## Watch
 

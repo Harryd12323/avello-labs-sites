@@ -143,8 +143,9 @@ Checked on the live site, December 10, 2026.
 Gaps 3, 4 and 5, the highest-ranked gaps that can be closed with material that already exists and is true. Gap 6
 was checked and needed no change.
 
-- **Gap 3:** Harris's photo and name sit beside the hero button and at the top of the contact quiz, and the "Hi,
-  I'm Harris" section moved from 9th to 3rd on the page.
+- **Gap 3:** Harris is named beside the hero button and at the top of the contact quiz, and the "Hi, I'm Harris"
+  section, with the one photo on the page, moved from 9th to 3rd. (A small photo was tried in the hero and quiz
+  and removed on December 11 at Harris's request.)
 - **Gap 4:** the "100/100 on our own check" line became "Check us yourself": the page's four Google Lighthouse
   scores with the date measured, and a link that runs Google's PageSpeed test on the page.
 - **Gap 5:** "Our promise" moved up with the Harris section, so it comes before the prices.

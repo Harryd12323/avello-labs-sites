@@ -675,10 +675,7 @@ section.block { padding: 3.5rem 0; }
 @media (prefers-reduced-motion: reduce) { .quick-bar, .quick-bar.is-away, .reach { transition: none; } }
 @media print { .quick-bar { display: none; } }
 
-/* Premium pass (2026-12-11): the real person up top and by the form, and proof a visitor can check (docs/research/premium-pass.md) */
-.hero-who, .form-who { display: flex; align-items: center; gap: .75rem; text-align: left; }
-.hero-who { width: fit-content; max-width: 30rem; }
-.hero-who img, .form-who img { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-bright); object-fit: cover; }
+/* Premium pass (2026-12-11): the real person named up top and by the form, and proof a visitor can check (docs/research/premium-pass.md) */
 .hero-who b, .form-who b { color: var(--text); font-weight: 600; }
 .form-who { margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
 .verify { margin-top: 2.5rem; padding: 1.4rem 1.5rem; max-width: 48rem; border: 1px solid var(--line-bright); border-radius: var(--radius); background: var(--panel); }
