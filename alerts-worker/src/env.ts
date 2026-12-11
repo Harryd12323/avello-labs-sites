@@ -1,6 +1,7 @@
 // Bindings, variables and secrets of the avello-alerts Worker (see wrangler.jsonc).
 import type { AlertGate } from "./gate";
 import type { TipsList } from "./tipslist";
+import type { EventCounts } from "./eventcounts";
 
 export interface Env {
   GATE: DurableObjectNamespace<AlertGate>;
@@ -34,4 +35,5 @@ export interface Env {
   TIPS_REPLY_LOCAL: string;        // replies go to <this>+<id>@TIPS_REPLY_DOMAIN
   TIPS_REPLY_DOMAIN: string;
   WORKER_URL: string;              // this Worker's own address, for links in emails
+  EVENTS: DurableObjectNamespace<EventCounts>; // daily totals of the site's main button clicks (events.ts)
 }

@@ -80,6 +80,9 @@ EMAIL = "harris@avellolabs.com"
 # The business phone number as it should be shown, like "(856) 555-0123". Empty hides every phone spot: the
 # header's tap-to-call button, the footer, the homepage contact section and the structured data. Run sync after.
 PHONE = "856-470-6300"
+# True shows the "Text" links (the phone bar on small screens and the contact section) next to the call links.
+# Set it to False if PHONE can't receive text messages.
+PHONE_TEXTS = True
 # Public profiles: the Google Business Profile's share link (in the profile: Share > Copy link) and the LinkedIn
 # page. Empty leaves them out. When set, they're linked on /about/ and listed as sameAs in the structured data.
 GBP_URL = ""
@@ -114,6 +117,8 @@ CF_ANALYTICS_TOKEN = "c13465b4292f4925a76c38488a1eff2e"
 TURNSTILE_SITE_KEY = "0x4AAAAAAF_2AgkJbluDNPxk"
 QUIZ_ENDPOINT = ALERTS_ENDPOINT.rsplit("/", 1)[0] + "/quiz"
 # The free guide form on each problem page posts here (same Worker, same Turnstile widget).
+# Counts of the main buttons (book a call, call, text, see examples, form sent): daily totals, no cookies. Empty turns it off.
+EVENTS_ENDPOINT = ALERTS_ENDPOINT.rsplit("/", 1)[0] + "/event"
 GUIDE_ENDPOINT = ALERTS_ENDPOINT.rsplit("/", 1)[0] + "/guide"
 # Problem page videos play from YouTube's no-cookie player, loaded only when someone presses play.
 VIDEO_FRAME = "https://www.youtube-nocookie.com"
@@ -180,7 +185,8 @@ def origin(url):
 
 CONNECT = " ".join(o for o in ["https://api.web3forms.com", origin(CHAT_ENDPOINT), origin(CHAT_DEV_ENDPOINT or ""), origin(CHECK_ENDPOINT), origin(ALERTS_ENDPOINT)] if o)
 CF_SCRIPT, CF_CONNECT = ("https://static.cloudflareinsights.com", "https://cloudflareinsights.com") if CF_ANALYTICS_TOKEN else ("", "")
-CONNECT = " ".join(o for o in [CONNECT, CF_CONNECT] if o)
+# 'self' lets checkers such as Lighthouse read this site's own robots.txt from the page; without it they report it as missing.
+CONNECT = " ".join(o for o in ["'self'", CONNECT, CF_CONNECT] if o)
 TURNSTILE = "https://challenges.cloudflare.com" if TURNSTILE_SITE_KEY else ""
 SCRIPT_SRC = " ".join(o for o in ["'self'", CF_SCRIPT, TURNSTILE] if o)
 FRAME_SRC = "frame-src " + " ".join(o for o in [TURNSTILE, VIDEO_FRAME] if o) + "; "
@@ -262,6 +268,37 @@ def phone_link(cls):
     if not PHONE:
         return f"<!-- PHONE: set PHONE in scripts/site.py and run sync to show a tap-to-call number here ({cls}) -->"
     return f'<a class="{cls}" href="tel:{phone_tel()}">{PHONE_ICON}<span>{html.escape(PHONE)}</span></a>'
+
+
+TEXT_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
+             'aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/></svg>')
+MAIL_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
+             'aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>')
+
+
+def reach_links():
+    """The homepage contact section's "Or skip the form" links: call, text (if PHONE_TEXTS) and email."""
+    links = []
+    if PHONE:
+        links.append(f'<a class="reach" href="tel:{phone_tel()}">{PHONE_ICON}<span>Call {html.escape(PHONE)}</span></a>')
+        if PHONE_TEXTS:
+            links.append(f'<a class="reach" href="sms:{phone_tel()}">{TEXT_ICON}<span>Text {html.escape(PHONE)}</span></a>')
+    links.append(f'<a class="reach" href="mailto:{EMAIL}">{MAIL_ICON}<span>{EMAIL}</span></a>')
+    inner = "\n".join("          " + l for l in links)
+    return f'<!-- shared:reach -->\n        <div class="reach-links">\n{inner}\n        </div>\n        <!-- /shared:reach -->'
+
+
+def quick_bar(url=""):
+    """Phones only: the one main button, with tap-to-call and tap-to-text, fixed to the bottom of the screen.
+    Not on the Fleet Insights page, which has its own offer."""
+    if url == "/fleet/":
+        return ""
+    call = f'\n  <a class="quick-link" href="tel:{phone_tel()}">{PHONE_ICON}<span>Call</span></a>' if PHONE else ""
+    text = f'\n  <a class="quick-link" href="sms:{phone_tel()}">{TEXT_ICON}<span>Text</span></a>' if PHONE and PHONE_TEXTS else ""
+    return f"""<nav class="quick-bar" id="quick-bar" aria-label="Get in touch">{call}{text}
+  <a class="btn" href="/#contact">Book a free call</a>
+</nav>
+"""
 
 
 def profiles():
@@ -615,7 +652,7 @@ def shared_header(current):
     <nav class="site-nav" id="site-nav" aria-label="Main">
 {links}
       {phone_link("nav-phone")}
-      <a class="btn btn-small" href="/#contact">Free review</a>
+      <a class="btn btn-small" href="/#contact">Book a free call</a>
     </nav>
   </div>
 </header>
@@ -625,7 +662,7 @@ def shared_header(current):
 def shared_footer(blog=False, url=""):
     blog_link = '\n          <li><a href="/blog/">Blog</a></li>' if blog else ""
     return f"""<!-- shared:footer -->
-{plan_strip(url)}<footer class="site">
+{plan_strip(url)}{quick_bar(url)}<footer class="site">
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
@@ -688,7 +725,7 @@ def shared_footer(blog=False, url=""):
   </div>
 </footer>
 
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js"{f' data-events="{EVENTS_ENDPOINT}"' if EVENTS_ENDPOINT else ""} defer></script>
 <script src="/assets/newsletter.js" data-ticket="{CHECK_BASE}/ticket/newsletter" data-alerts="{ALERTS_ENDPOINT}" data-web3forms="{WEB3FORMS_KEY}" defer></script>
 {chat_script()}{analytics_script()}
 <!-- /shared:footer -->"""
@@ -1131,6 +1168,8 @@ def sync():
         if "<!-- shared:contact-phone -->" in text:
             inner = phone_link("mail") if PHONE else "<!-- PHONE: set PHONE in scripts/site.py and run sync to show the number here -->"
             text = replace_block(text, "contact-phone", f"<!-- shared:contact-phone -->{inner}<!-- /shared:contact-phone -->", f)
+        if "<!-- shared:reach -->" in text:
+            text = replace_block(text, "reach", reach_links(), f)
         if "<!-- shared:welcome-video -->" in text:
             text = replace_block(text, "welcome-video", welcome_video(), f)
         if "<!-- shared:problem-buttons -->" in text:
@@ -1222,7 +1261,7 @@ def welcome_video():
     fields = {"Video": WELCOME_VIDEO, "Video-date": WELCOME_VIDEO_DATE, "Video-title": WELCOME_VIDEO_TITLE, "Headline": WELCOME_VIDEO_TITLE}
     t = ROOT / "scripts" / "videos" / "welcome-transcript.txt"
     transcript = t.read_text().splitlines() if WELCOME_VIDEO and t.exists() else []
-    inner = problems.video_html("welcome", fields, transcript, "      ", SITE, lazy=False).replace("scripts/problems/welcome.txt", "WELCOME_VIDEO in scripts/site.py")
+    inner = problems.video_html("welcome", fields, transcript, "      ", SITE).replace("scripts/problems/welcome.txt", "WELCOME_VIDEO in scripts/site.py")
     if WELCOME_VIDEO:
         video = {"@context": "https://schema.org", "@type": "VideoObject", "name": WELCOME_VIDEO_TITLE, "description": WELCOME_VIDEO_DESCRIPTION,
                  "thumbnailUrl": f"{SITE}/assets/videos/welcome.jpg", "uploadDate": WELCOME_VIDEO_DATE,

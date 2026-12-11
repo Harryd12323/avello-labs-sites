@@ -456,7 +456,8 @@ h3.also { margin-top: 3rem; color: var(--muted); font-size: .8rem; font-weight: 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .care-plans { margin-top: 1rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
 .care-plans h3 { font-size: 1.15rem; font-weight: 600; }
-.care-scroll { margin-top: 1.25rem; overflow-x: auto; }
+/* position: relative keeps the table's .sr labels inside the scroller, so phones don't scroll sideways. */
+.care-scroll { position: relative; margin-top: 1.25rem; overflow-x: auto; }
 .care-table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: .95rem; }
 .care-table th, .care-table td { padding: .8rem .75rem; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; }
 .care-table thead th { font-weight: 600; font-size: 1rem; color: var(--text); }
@@ -586,3 +587,55 @@ h3.also { margin-top: 3rem; color: var(--muted); font-size: .8rem; font-weight: 
 .calc-empty, .calc-note { margin: 0; color: var(--muted); font-size: .92rem; }
 .source-line { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
 .price-card p:not(.price) .price-amount { display: inline; font-size: inherit; font-weight: 600; letter-spacing: 0; color: var(--text); }
+
+/* Home page polish (2026-12-10): prices and one main button on the first screen, shorter contact, phone bar */
+.hero { padding: 2.25rem 0 3rem; }
+.hero h1 { margin-top: 1.1rem; max-width: 20ch; text-wrap: balance; }
+.hero-prices { list-style: none; margin: 1.25rem auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.hero-prices li { padding: .4rem .85rem; border: 1px solid var(--line-bright); border-radius: 999px; background: color-mix(in srgb, var(--panel) 80%, transparent);
+                  color: var(--muted); font-size: .95rem; }
+.hero-prices li[hidden] { display: none; }
+.hero-prices b, .hero-prices .price-amount { display: inline; color: var(--text); font-size: inherit; font-weight: 700; letter-spacing: 0; }
+.hero .hero-ctas { margin-top: 1.5rem; }
+.hero-note { margin: 1rem auto 0; max-width: 32rem; color: var(--muted); font-size: .92rem; }
+.hero-proof { margin: 1.5rem auto 0; padding-top: 1.25rem; max-width: 38rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+section.block { padding: 3.5rem 0; }
+.hero-proof a { white-space: nowrap; }
+.start { display: grid; gap: 2rem; }
+.start .problem-btns { margin-left: 0; margin-right: 0; margin-top: 1.5rem; }
+.start .video { margin-top: 0; }
+.work-more { margin-top: 1.25rem; }
+.reach-h { margin-top: 1.75rem; font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.reach-links { margin-top: .75rem; display: grid; gap: .6rem; max-width: 22rem; }
+.reach { display: flex; align-items: center; gap: .65rem; min-height: 48px; padding: .6rem 1rem; border: 1px solid var(--line-bright); border-radius: 10px;
+         background: var(--panel); color: var(--text); font-weight: 600; text-decoration: none; transition: border-color .15s; }
+.reach:hover { border-color: var(--blue); }
+.reach svg { flex: none; }
+.contact-aside .next-steps { margin-top: 1.25rem; }
+/* Phone bar: tap to call, tap to text and the main button, always in reach. Hidden while a form field is in use,
+   and while the hero's own button or the contact form is on screen (site.js adds .is-away). */
+.quick-bar { display: none; }
+@media (max-width: 39.99rem) {
+  .quick-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: stretch; gap: .5rem;
+               padding: .5rem max(.75rem, env(safe-area-inset-right)) calc(.5rem + env(safe-area-inset-bottom)) max(.75rem, env(safe-area-inset-left));
+               background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+               border-top: 1px solid var(--line-bright); transition: transform .2s ease; }
+  .quick-bar.is-away { transform: translateY(110%); visibility: hidden; transition: transform .2s ease, visibility 0s .2s; }
+  .quick-bar .btn { flex: 1; min-height: 48px; padding: .6rem 1rem; }
+  .quick-link { display: grid; place-items: center; align-content: center; gap: .1rem; min-width: 60px; min-height: 48px; padding: .25rem .5rem;
+                border: 1px solid var(--line-bright); border-radius: 10px; background: var(--panel); color: var(--text);
+                font-size: .72rem; font-weight: 600; text-decoration: none; }
+  .quick-link svg { width: 18px; height: 18px; color: var(--cyan); }
+  .quick-bar + footer.site { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 40rem) {
+  .hero { padding: 4rem 0 3.5rem; }
+  .hero h1 { margin-top: 1.5rem; }
+  .reach-links { grid-template-columns: 1fr; }
+}
+@media (min-width: 56rem) {
+  section.block { padding: 5rem 0; }
+  .start { grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) { .quick-bar, .quick-bar.is-away, .reach { transition: none; } }
+@media print { .quick-bar { display: none; } }
