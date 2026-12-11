@@ -7,9 +7,12 @@ import { TipsList } from "./tipslist";
 import type { Env } from "./env";
 import { sendEmail, sendTelegram } from "./send";
 import { handleTips, tipsSignup, stopTipsFor } from "./tipsroutes";
+import { EventCounts } from "./eventcounts";
+import { parseEvent } from "./events";
 
 export { AlertGate };
 export { TipsList };
+export { EventCounts };
 
 // Avello Labs lead alerts. After a visitor sends a lead (by email, through Web3Forms), their browser also
 // posts it here, and this Worker sends Harris a short Telegram message. It only does that for a valid,
@@ -19,6 +22,7 @@ export { TipsList };
 // It also runs the quiz on /tools/ (POST /quiz) and the free guide form on the problem pages (POST /guide): after
 // a Turnstile check and the rate limits, it emails the visitor the guide and emails Harris a copy, through Resend.
 // And it sends the 5 tip emails to signups who confirm (tips.ts, tipslist.ts, tipsroutes.ts).
+// And it counts how often the site's main buttons are used (POST /event; events.ts, eventcounts.ts): daily totals only.
 
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
@@ -49,8 +53,15 @@ export default {
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     const path = url.pathname;
-    if (path !== "/lead" && path !== "/quiz" && path !== "/guide" && path !== "/tips/stop") return json({ error: "not_found" }, 404);
+    if (path !== "/lead" && path !== "/quiz" && path !== "/guide" && path !== "/tips/stop" && path !== "/event") return json({ error: "not_found" }, 404);
     if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+    if (path === "/event") {
+      // One more for today's total of that button. Nothing about the visitor is read or kept.
+      const event = parseEvent((await request.text()).slice(0, 201));
+      if (!event) return json({ error: "bad_request" }, 400);
+      await env.EVENTS.get(env.EVENTS.idFromName("global")).hit(event);
+      return json({ ok: true });
+    }
     if (path === "/quiz") return quiz(request, env, json);
     if (path === "/guide") return guideRequest(request, env, json);
     if (path === "/tips/stop") return bookedStop(request, env, json);

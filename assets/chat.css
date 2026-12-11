@@ -81,10 +81,12 @@
    it to the visual viewport, so it shrinks above the iOS keyboard instead of sliding under it. Only the
    message list scrolls. Safe-area insets keep it clear of the notch and home bar. */
 @media (max-width: 39.99rem) {
-  .chat-launcher-label { display: none; }
+  .chat-launcher-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .chat-launcher { width: 56px; height: 56px; padding: 0; justify-content: center;
                    right: calc(1rem + env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom)); }
   .chat.is-open .chat-launcher { display: none; }
+  /* Above the phone bar (.quick-bar in site.css) while it's showing. */
+  :root:has(.quick-bar:not(.is-away)) .chat-launcher { bottom: calc(5rem + env(safe-area-inset-bottom)); }
   .chat-panel { top: var(--chat-vv-top, 0px); right: 0; bottom: auto; left: 0; width: 100%; height: var(--chat-vv-height, 100dvh);
                 border: 0; border-radius: 0; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); overscroll-behavior: none; }
   .chat-panel:not([hidden]) { animation: none; }

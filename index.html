@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- shared:head -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.web3forms.com https://avello-chat.avellolabs.workers.dev https://avello-check.avellolabs.workers.dev https://avello-alerts.avellolabs.workers.dev https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://avello-chat.avellolabs.workers.dev https://avello-check.avellolabs.workers.dev https://avello-alerts.avellolabs.workers.dev https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'">
 <link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/brand/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/brand/favicon-192.png">
@@ -223,23 +223,125 @@
       <a class="nav-link" href="/plans/">Plans</a>
       <a class="nav-link" href="/tools/">Free tools</a>
       <a class="nav-phone" href="tel:+18564706300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><span>856-470-6300</span></a>
-      <a class="btn btn-small" href="/#contact">Free review</a>
+      <a class="btn btn-small" href="/#contact">Book a free call</a>
     </nav>
   </div>
 </header>
 <!-- /shared:header -->
 
 <main id="main">
-  <!-- 1. Hero -->
+  <!-- 1. Hero: the offer, the prices and the one main button, all on the first screen -->
   <section class="hero">
     <div class="wrap">
-      <span class="pill"><i></i>Websites built, then looked after every month</span>
-      <h1>Get found on Google and in AI answers. <span class="grad-text">Get more calls from your website.</span></h1>
-      <p class="sub">We build fast websites for local businesses in South Jersey and Philly. Then we look after them every month, so they keep showing up and keep bringing in calls. Plans from <!-- shared:care-from -->$99<!-- /shared:care-from --> a month.</p>
+      <span class="pill"><i></i>For local businesses in South Jersey and Philly</span>
+      <h1>Get found on Google and in AI answers. <span class="grad-text">Get more calls.</span></h1>
+      <p class="sub">We build you a fast website, then look after it every month so it keeps bringing in calls.</p>
+      <ul class="hero-prices">
+        <li data-price>Websites from <!-- shared:price --><span class="price-amount">$1,200</span><!-- /shared:price --></li>
+        <li>Care plans from <b><!-- shared:care-from -->$99<!-- /shared:care-from --></b> a month</li>
+      </ul>
+      <div class="hero-ctas">
+        <a class="btn" href="#contact">Book a free call
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="/styles/">See examples</a>
+      </div>
+      <p class="hero-note">A free 20-minute call with Harris. No contract, no obligation.</p>
+      <p class="hero-proof">Sites we've built include Emerald Express and Goldbridge Systems. <a class="text-link" href="#real-work">See our work</a></p>
+    </div>
+  </section>
+
+  <!-- 2. Proof: real work -->
+  <section class="block" id="real-work" aria-labelledby="real-h">
+    <div class="wrap">
+      <p class="eyebrow">Real work</p>
+      <h2 id="real-h">Real businesses we've worked with.</h2>
+      <p class="lede">Earlier client sites, plus SEO and AEO work that's underway now.</p>
+      <ul class="real-grid">
+        <li class="real-card">
+          <a class="real-shot" href="https://emeraldexpress.us/" target="_blank" rel="noopener" aria-label="Visit the Emerald Express website (opens in a new tab)">
+            <img src="/work/real/emeraldexpress-card.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Home page of the Emerald Express website">
+          </a>
+          <span class="real-tag">Earlier client site</span>
+          <h3>Emerald Express</h3>
+          <p>Door-to-door vehicle transport, from personal car shipping to dealership and auction deliveries, with free quotes online.</p>
+          <a class="real-link" href="https://emeraldexpress.us/" target="_blank" rel="noopener">emeraldexpress.us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </li>
+        <li class="real-card">
+          <a class="real-shot" href="https://goldbridgesystems.com/" target="_blank" rel="noopener" aria-label="Visit the Goldbridge Systems website (opens in a new tab)">
+            <img src="/work/real/goldbridge-card.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Home page of the Goldbridge Systems website">
+          </a>
+          <span class="real-tag">Earlier client site</span>
+          <h3>Goldbridge Systems</h3>
+          <p>ATM placement for hospitality and retail businesses, with revenue sharing and fully insured equipment.</p>
+          <a class="real-link" href="https://goldbridgesystems.com/" target="_blank" rel="noopener">goldbridgesystems.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </li>
+        <!-- An existing Shopify store we haven't reworked yet. Keep it labeled as SEO/AEO work in progress, with no
+             screenshot, so it isn't presented as a site we built. -->
+        <li class="real-card">
+          <div class="real-shot real-status" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+            <span>SEO and AEO rework in progress</span>
+          </div>
+          <span class="real-tag progress">SEO/AEO rework in progress</span>
+          <h3>Margie Cedrone Artisan Jeweler</h3>
+          <p>An artisan jeweler's online store. We're working on its SEO and AEO so more people find it on Google and in AI answers.</p>
+          <a class="real-link" href="https://cgjfjewelry.com/" target="_blank" rel="noopener">cgjfjewelry.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </li>
+      </ul>
+      <p class="proof">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span>Our own home page scores 100/100 on our free site check. <a class="text-link" href="/check/">Check your site free</a></span>
+      </p>
+    </div>
+  </section>
+
+  <!--
+    CLIENT QUOTES: up to three. For each one you use, put the quote in <p>, the client's name in <b> and their
+    business in <span>, and delete that figure's "hidden". Then delete "hidden" on the section itself.
+    Only real quotes, word for word, with the client's permission.
+  -->
+  <section class="block" id="testimonials" aria-labelledby="testimonials-h" hidden>
+    <div class="wrap">
+      <p class="eyebrow">What clients say</p>
+      <h2 id="testimonials-h">In their words.</h2>
+      <div class="testimonials">
+        <figure class="testimonial" hidden>
+          <blockquote><p></p></blockquote>
+          <figcaption><b></b> <span></span></figcaption>
+        </figure>
+        <figure class="testimonial" hidden>
+          <blockquote><p></p></blockquote>
+          <figcaption><b></b> <span></span></figcaption>
+        </figure>
+        <figure class="testimonial" hidden>
+          <blockquote><p></p></blockquote>
+          <figcaption><b></b> <span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Where to start: the 3 problem pages and the welcome video -->
+  <section class="block" id="start" aria-labelledby="start-h">
+    <div class="wrap start">
+      <div>
+        <p class="eyebrow">Where to start</p>
+        <h2 id="start-h">Which one sounds like you?</h2>
+        <p class="lede">Pick one. We'll show you why it happens and what to do next.</p>
+      <!-- shared:problem-buttons -->
+      <div class="problem-btns">
+        <a class="problem-btn" href="/cant-find-us/"><span>Customers can&#x27;t find us on Google or in AI answers</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="problem-btn" href="/no-calls/"><span>Our website doesn&#x27;t bring in calls</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="problem-btn" href="/too-much-admin/"><span>We spend too much time on admin by hand</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <!-- /shared:problem-buttons -->
+      </div>
+      <div>
       <!-- shared:welcome-video -->
       <figure class="video">
         <button class="video-facade" type="button" data-video="ftNlVSYWDOI" aria-label="Play the video: Is your website bringing you calls?">
-          <img src="/assets/videos/welcome.jpg" width="1280" height="720" alt="" decoding="async">
+          <img src="/assets/videos/welcome.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
           <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.87l11-6.5a1 1 0 0 0 0-1.74l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg></span>
         </button>
         <figcaption>Is your website bringing you calls? The video loads from YouTube when you press play.</figcaption>
@@ -256,114 +358,25 @@
       </details>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Is your website bringing you calls?", "description": "If you run a business in South Jersey or Philly, it usually comes down to one of three things: customers can't find you, visitors don't call, or admin eats your evenings. Pick the one that sounds like you.", "thumbnailUrl": "https://avellolabs.com/assets/videos/welcome.jpg", "uploadDate": "2026-11-15", "embedUrl": "https://www.youtube-nocookie.com/embed/ftNlVSYWDOI", "publisher": {"@id": "https://avellolabs.com/#organization"}, "transcript": "Your website should be bringing you calls. Is it? If you run a business in South Jersey or Philly, it usually comes down to one of three things. One: customers can't find you on Google, or in AI answers like ChatGPT. Two: they find your website, but they don't call. Three: you're buried in admin that eats your evenings. We fix the one that's holding you back, fast. Then we keep your site healthy every month, so it keeps working. Which one sounds like you? Pick it below, and we'll show you why it happens and what to do next."}</script>
       <!-- /shared:welcome-video -->
-      <p class="situations">If you're here, you're probably dealing with one of these 3 situations:</p>
-      <!-- shared:problem-buttons -->
-      <div class="problem-btns">
-        <a class="problem-btn" href="/cant-find-us/"><span>Customers can&#x27;t find us on Google or in AI answers</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="problem-btn" href="/no-calls/"><span>Our website doesn&#x27;t bring in calls</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="problem-btn" href="/too-much-admin/"><span>We spend too much time on admin by hand</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <!-- /shared:problem-buttons -->
-      <p class="hero-offer">Ready to talk? Free 20-minute review: the 3 fixes we'd make first.</p>
-      <div class="hero-ctas">
-        <a class="btn" href="#contact">Get my free review
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="/plans/">See monthly plans</a>
-        <a class="btn btn-ghost" href="/check/">Free site check</a>
       </div>
     </div>
   </section>
 
-  <!-- 2. How it works -->
-  <section class="block" id="how" aria-labelledby="how-h">
+  <!-- 4. Prices and plans -->
+  <section class="block" id="services" aria-labelledby="services-h">
     <div class="wrap">
-      <p class="eyebrow">How it works</p>
-      <h2 id="how-h">Your new site can be live in about a week once we have your content.</h2>
-      <p class="lede">Here's what happens from the moment you get in touch.</p>
-      <ol class="timeline">
-        <li>
-          <span class="when">Right after you reach out</span>
-          <h3>We get back to you</h3>
-          <p>We reply personally, ask a few quick questions about your business and set up a time for a kickoff call.</p>
-        </li>
-        <li>
-          <span class="when">Day 1</span>
-          <h3>Kickoff call</h3>
-          <p>We talk through your business, your customers and what the site needs to do. You send your logo, photos and anything you already have.</p>
-        </li>
-        <li>
-          <span class="when">Days 2 to 5</span>
-          <h3>Build and review</h3>
-          <p>We build your site and send you a preview link. You tell us what to change, and we change it.</p>
-        </li>
-        <li>
-          <span class="when">Launch</span>
-          <h3>Customers can find you</h3>
-          <p>We put it live on your domain, with titles, descriptions and business details set up for Google and AI search from day one.</p>
-        </li>
-        <li>
-          <span class="when">Every month after</span>
-          <h3>It keeps working, every month</h3>
-          <p>Your plan keeps the site running, backed up and watched. On Pro and Premium we make your changes and keep your search details current. On Growth we also work on getting you found.</p>
-        </li>
-      </ol>
-      <p class="proof">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        <span>Our own home page scores 100/100 on our free site check. <a class="text-link" href="/check/">Check your site free</a></span>
-      </p>
-    </div>
-  </section>
-
-  <!-- 3. Comparison -->
-  <section class="block" id="compare" aria-labelledby="compare-h">
-    <div class="wrap">
-      <p class="eyebrow">What you get</p>
-      <h2 id="compare-h">A site that's built, launched and looked after.</h2>
-      <div class="compare compare-single">
-        <div class="compare-col us">
-          <ul>
-            <li class="yes"><b>Live in about a week</b> once we have your content, so you can start taking calls from it sooner.</li>
-            <li class="yes"><b>Monthly care</b> keeps your site updated, backed up and watched. You're not the one worrying about it breaking, getting hacked or going out of date.</li>
-            <li class="yes"><b>Changes when you ask</b>, like new hours, services or photos, so customers see what's true today. Included on Pro and Premium.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. What we do -->
-  <section class="block" id="services">
-    <div class="wrap">
-      <p class="eyebrow">What we do</p>
-      <h2>Get found and get calls, without looking after a website yourself.</h2>
-      <p class="lede">We do two things most of all. We build fast websites that bring in calls, and we look after them every month so you can get on with running your business. When a job needs more than a website, we build web apps and custom software too.</p>
-      <div class="cards core">
-        <article class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/><path d="m10 13-2 2 2 2M14 13l2 2-2 2"/></svg></div>
-          <h3>Websites</h3>
-          <span class="tag">Built to bring in calls</span>
-          <p>A fast site that makes it easy for people nearby to find you, trust you and call. It can be live in about a week once we have your content, with Google and AI search basics set up from the start.</p>
-          <a class="more" href="#how"><span>See the timeline</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-        <article class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
-          <h3>Monthly plans</h3>
-          <span class="tag">From <!-- shared:care-from -->$99<!-- /shared:care-from --> a month</span>
-          <p>You don't have to keep an eye on your site for breakages, security problems or old information. We do. Growth adds steady work on getting you found.</p>
-          <a class="more" href="/plans/"><span>See what you get each month</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-      </div>
+      <p class="eyebrow">Prices</p>
+      <h2 id="services-h">One price to build it. A monthly plan to look after it.</h2>
       <div class="price-band" data-price>
         <div>
           <p class="price"><span>Websites from</span> <!-- shared:price --><span class="price-amount">$1,200</span><!-- /shared:price --></p>
-          <p class="price-note">5 to 7 pages, live in about a week once we have your content, with Google and AI search basics built in so both can read your site from launch day.</p>
+          <p class="price-note">5 to 7 pages. It can be live in about a week once we have your content, with Google and AI search basics built in.</p>
         </div>
-        <a class="btn" href="#contact">Get a price for your site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="#contact">Book a free call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <div class="care-plans" id="pricing">
         <h3>Monthly plans</h3>
-        <p class="price-note">Pick the level of help you want after launch. Every plan is about one thing: a site that keeps bringing in calls.</p>
+        <p class="price-note">Pick the level of help you want after launch. Month to month, no contract.</p>
         <!-- shared:plans-summary -->
         <div class="plan-cards">
           <section class="plan-card" aria-labelledby="pc-care">
@@ -440,71 +453,38 @@
     </div>
   </section>
 
-  <!-- 5. Real work -->
-  <section class="block" id="real-work" aria-labelledby="real-h">
+  <!-- 5. How it works -->
+  <section class="block" id="how" aria-labelledby="how-h">
     <div class="wrap">
-      <p class="eyebrow">Real work</p>
-      <h2 id="real-h">Real businesses we've worked with.</h2>
-      <p class="lede">Earlier client sites, plus SEO and AEO work that's underway now.</p>
-      <ul class="real-grid">
-        <li class="real-card">
-          <a class="real-shot" href="https://emeraldexpress.us/" target="_blank" rel="noopener" aria-label="Visit the Emerald Express website (opens in a new tab)">
-            <img src="/work/real/emeraldexpress-card.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Home page of the Emerald Express website">
-          </a>
-          <span class="real-tag">Earlier client site</span>
-          <h3>Emerald Express</h3>
-          <p>Door-to-door vehicle transport, from personal car shipping to dealership and auction deliveries, with free quotes online.</p>
-          <a class="real-link" href="https://emeraldexpress.us/" target="_blank" rel="noopener">emeraldexpress.us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-h">Your new site can be live in about a week once we have your content.</h2>
+      <ol class="timeline">
+        <li>
+          <span class="when">Right after you reach out</span>
+          <h3>We get back to you</h3>
+          <p>We reply personally, ask a few quick questions about your business and set up a time for a kickoff call.</p>
         </li>
-        <li class="real-card">
-          <a class="real-shot" href="https://goldbridgesystems.com/" target="_blank" rel="noopener" aria-label="Visit the Goldbridge Systems website (opens in a new tab)">
-            <img src="/work/real/goldbridge-card.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Home page of the Goldbridge Systems website">
-          </a>
-          <span class="real-tag">Earlier client site</span>
-          <h3>Goldbridge Systems</h3>
-          <p>ATM placement for hospitality and retail businesses, with revenue sharing and fully insured equipment.</p>
-          <a class="real-link" href="https://goldbridgesystems.com/" target="_blank" rel="noopener">goldbridgesystems.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <li>
+          <span class="when">Day 1</span>
+          <h3>Kickoff call</h3>
+          <p>We talk through your business, your customers and what the site needs to do. You send your logo, photos and anything you already have.</p>
         </li>
-        <!-- An existing Shopify store we haven't reworked yet. Keep it labeled as SEO/AEO work in progress, with no
-             screenshot, so it isn't presented as a site we built. -->
-        <li class="real-card">
-          <div class="real-shot real-status" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
-            <span>SEO and AEO rework in progress</span>
-          </div>
-          <span class="real-tag progress">SEO/AEO rework in progress</span>
-          <h3>Margie Cedrone Artisan Jeweler</h3>
-          <p>An artisan jeweler's online store. We're working on its SEO and AEO so more people find it on Google and in AI answers.</p>
-          <a class="real-link" href="https://cgjfjewelry.com/" target="_blank" rel="noopener">cgjfjewelry.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <li>
+          <span class="when">Days 2 to 5</span>
+          <h3>Build and review</h3>
+          <p>We build your site and send you a preview link. You tell us what to change, and we change it.</p>
         </li>
-      </ul>
-
-    </div>
-  </section>
-
-  <!--
-    CLIENT QUOTES: up to three. For each one you use, put the quote in <p>, the client's name in <b> and their
-    business in <span>, and delete that figure's "hidden". Then delete "hidden" on the section itself.
-    Only real quotes, word for word, with the client's permission.
-  -->
-  <section class="block" id="testimonials" aria-labelledby="testimonials-h" hidden>
-    <div class="wrap">
-      <p class="eyebrow">What clients say</p>
-      <h2 id="testimonials-h">In their words.</h2>
-      <div class="testimonials">
-        <figure class="testimonial" hidden>
-          <blockquote><p></p></blockquote>
-          <figcaption><b></b> <span></span></figcaption>
-        </figure>
-        <figure class="testimonial" hidden>
-          <blockquote><p></p></blockquote>
-          <figcaption><b></b> <span></span></figcaption>
-        </figure>
-        <figure class="testimonial" hidden>
-          <blockquote><p></p></blockquote>
-          <figcaption><b></b> <span></span></figcaption>
-        </figure>
-      </div>
+        <li>
+          <span class="when">Launch</span>
+          <h3>Customers can find you</h3>
+          <p>We put it live on your domain, with titles, descriptions and business details set up for Google and AI search from day one.</p>
+        </li>
+        <li>
+          <span class="when">Every month after</span>
+          <h3>It keeps working, every month</h3>
+          <p>Your plan keeps the site running, backed up and watched. On Pro and Premium we make your changes and keep your search details current. On Growth we also work on getting you found.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -517,6 +497,7 @@
           <h2 id="work-h">What your site could look like</h2>
           <p class="lede">Seven concept sites, each designed from scratch with its own layout, type and colors, to show the range of looks we can build for you.</p>
           <p class="work-note"><b>Concept designs.</b> Every business here is fictional, with invented names, people and contact details. None of these are client sites.</p>
+          <p class="work-more"><a class="btn btn-ghost" href="/styles/">See examples you can click through</a></p>
         </div>
         <div class="car-nav">
           <button class="car-btn" type="button" id="car-prev" aria-label="Previous concept" aria-controls="car-track">
@@ -529,8 +510,8 @@
       </div>
       <div role="region" aria-roledescription="carousel" aria-labelledby="work-h">
       <ul class="track" id="car-track" aria-label="Concept designs. Use the left and right arrow keys to move between them." tabindex="0">
-        <li class="slide" role="group" aria-roledescription="slide" aria-label="1 of 7: HVAC company">
-          <button class="shot" type="button" data-key="hvac" data-kind="HVAC company" aria-label="View the full-length hvac company concept">
+        <li class="slide">
+          <button class="shot" type="button" data-key="hvac" data-kind="HVAC company" aria-label="View full page: hvac company concept">
             <picture>
               <source media="(max-width: 39.99rem)" srcset="/work/hvac-phone-card.webp" width="390" height="600">
               <img src="/work/hvac-desktop-card.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Top of the hvac company concept design">
@@ -540,8 +521,8 @@
           <h3>HVAC company <span>· fictional business</span></h3>
           <p>Utility-truck energy: big condensed type, an always-on emergency call button, and a service-area map.</p>
         </li>
-        <li class="slide" role="group" aria-roledescription="slide" aria-label="2 of 7: Dental practice">
-          <button class="shot" type="button" data-key="dental" data-kind="Dental practice" aria-label="View the full-length dental practice concept">
+        <li class="slide">
+          <button class="shot" type="button" data-key="dental" data-kind="Dental practice" aria-label="View full page: dental practice concept">
             <picture>
               <source media="(max-width: 39.99rem)" srcset="/work/dental-phone-card.webp" width="390" height="600">
               <img src="/work/dental-desktop-card.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Top of the dental practice concept design">
@@ -551,8 +532,8 @@
           <h3>Dental practice <span>· fictional business</span></h3>
           <p>Calm and airy: soft mint and sky, lots of whitespace, and gentle motion for nervous patients.</p>
         </li>
-        <li class="slide" role="group" aria-roledescription="slide" aria-label="3 of 7: Restaurant">
-          <button class="shot" type="button" data-key="restaurant" data-kind="Restaurant" aria-label="View the full-length restaurant concept">
+        <li class="slide">
+          <button class="shot" type="button" data-key="restaurant" data-kind="Restaurant" aria-label="View full page: restaurant concept">
             <picture>
               <source media="(max-width: 39.99rem)" srcset="/work/restaurant-phone-card.webp" width="390" height="600">
               <img src="/work/restaurant-desktop-card.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Top of the restaurant concept design">
@@ -562,8 +543,8 @@
           <h3>Restaurant <span>· fictional business</span></h3>
           <p>Moody and warm: an ember-lit hero and a menu set like a printed card.</p>
         </li>
-        <li class="slide" role="group" aria-roledescription="slide" aria-label="4 of 7: Hair salon">
-          <button class="shot" type="button" data-key="salon" data-kind="Hair salon" aria-label="View the full-length hair salon concept">
+        <li class="slide">
+          <button class="shot" type="button" data-key="salon" data-kind="Hair salon" aria-label="View full page: hair salon concept">
             <picture>
               <source media="(max-width: 39.99rem)" srcset="/work/salon-phone-card.webp" width="390" height="600">
               <img src="/work/salon-desktop-card.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Top of the hair salon concept design">
@@ -573,8 +554,8 @@
           <h3>Hair salon <span>· fictional business</span></h3>
           <p>A fashion-magazine cover: oversized Bodoni type, cover lines, and an asymmetrical layout.</p>
         </li>
-        <li class="slide" role="group" aria-roledescription="slide" aria-label="5 of 7: General contractor">
-          <button class="shot" type="button" data-key="contractor" data-kind="General contractor" aria-label="View the full-length general contractor concept">
+        <li class="slide">
+          <button class="shot" type="button" data-key="contractor" data-kind="General contractor" aria-label="View full page: general contractor concept">
             <picture>
               <source media="(max-width: 39.99rem)" srcset="/work/contractor-phone-card.webp" width="390" height="600">
               <img src="/work/contractor-desktop-card.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Top of the general contractor concept design">
@@ -584,8 +565,8 @@
           <h3>General contractor <span>· fictional business</span></h3>
           <p>Blueprint grid lines, a drawing title block, a before/after slider, and a week-by-week schedule.</p>
         </li>
-        <li class="slide" role="group" aria-roledescription="slide" aria-label="6 of 7: Law firm">
-          <button class="shot" type="button" data-key="law" data-kind="Law firm" aria-label="View the full-length law firm concept">
+        <li class="slide">
+          <button class="shot" type="button" data-key="law" data-kind="Law firm" aria-label="View full page: law firm concept">
             <picture>
               <source media="(max-width: 39.99rem)" srcset="/work/law-phone-card.webp" width="390" height="600">
               <img src="/work/law-desktop-card.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Top of the law firm concept design">
@@ -595,8 +576,8 @@
           <h3>Law firm <span>· fictional business</span></h3>
           <p>Old-money restraint: Garamond small caps, navy and cream, and margin notes like a legal document.</p>
         </li>
-        <li class="slide" role="group" aria-roledescription="slide" aria-label="7 of 7: Artist's studio">
-          <button class="shot" type="button" data-key="artist" data-kind="Artist's studio" aria-label="View the full-length artist's studio concept">
+        <li class="slide">
+          <button class="shot" type="button" data-key="artist" data-kind="Artist's studio" aria-label="View full page: artist's studio concept">
             <picture>
               <source media="(max-width: 39.99rem)" srcset="/work/artist-phone-card.webp" width="390" height="600">
               <img src="/work/artist-desktop-card.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Top of the artist's studio concept design">
@@ -698,12 +679,11 @@
       <div class="contact-aside">
         <p class="eyebrow">Contact</p>
         <div data-offer="review">
-        <h2>Free 20-minute review: the 3 fixes we'd make first</h2>
-        <p class="lede">A 20-minute phone call about your business. We look at your website, your Google Business Profile and what AI tools say about you, then walk you through the 3 fixes we'd make first. No obligation, and the fixes are yours to keep whether or not you work with us.</p>
-        <h3 class="next-h">What happens next</h3>
+        <h2>Book your free 20-minute call</h2>
+        <p class="lede">We look at your website, your Google Business Profile and what AI tools say about you. Then we walk you through the 3 fixes we'd make first. They're yours to keep, whether or not you work with us.</p>
         <ol class="next-steps">
-          <li>Fill in your name, email and website.</li>
-          <li>We email you within 1 business day to pick a time.</li>
+          <li>Send your name, business and a phone number or email.</li>
+          <li>We get back to you within 1 business day to pick a time.</li>
           <li>We talk for 20 minutes and you leave with your 3 fixes.</li>
         </ol>
         </div>
@@ -711,10 +691,9 @@
         <div data-offer="tool" hidden>
         <h2>Free 20-minute call: is a custom tool worth it for you?</h2>
         <p class="lede">A 20-minute phone call about a task you do by hand. You tell us how it works today, and we tell you honestly whether a small custom tool, an existing app or no change at all is the right answer. No obligation.</p>
-        <h3 class="next-h">What happens next</h3>
         <ol class="next-steps">
-          <li>Fill in your name, email and a line about the task.</li>
-          <li>We email you within 1 business day to pick a time.</li>
+          <li>Send your name, a phone number or email and a line about the task.</li>
+          <li>We get back to you within 1 business day to pick a time.</li>
           <li>We talk for 20 minutes and you leave knowing whether a tool makes sense.</li>
         </ol>
         </div>
@@ -722,58 +701,59 @@
         <div data-offer="fleet" hidden>
         <h2>Start your free 14-day trial of Avello Fleet Insights</h2>
         <p class="lede">Tell us how to reach you and we'll send your license code. The trial asks for a card up front: $0 today, first charge on day 15 unless you cancel.</p>
-        <h3 class="next-h">What happens next</h3>
         <ol class="next-steps">
           <li>Fill in your name and email.</li>
           <li>We email you your license code within 1 business day.</li>
           <li>You download the app, enter the code and try it for 14 days on your own Reveal reports.</li>
         </ol>
         </div>
-        <a class="mail" href="mailto:harris@avellolabs.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          harris@avellolabs.com
-        </a>
-        <!-- shared:contact-phone --><a class="mail" href="tel:+18564706300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><span>856-470-6300</span></a><!-- /shared:contact-phone -->
+        <p class="reach-h">Or skip the form</p>
+        <!-- shared:reach -->
+        <div class="reach-links">
+          <a class="reach" href="tel:+18564706300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><span>Call 856-470-6300</span></a>
+          <a class="reach" href="sms:+18564706300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/></svg><span>Text 856-470-6300</span></a>
+          <a class="reach" href="mailto:harris@avellolabs.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>harris@avellolabs.com</span></a>
+        </div>
+        <!-- /shared:reach -->
       </div>
 
       <!--
         CONTACT FORM: sends through Web3Forms (https://web3forms.com), which emails each message to the
-        address the access key was created with (harris@avellolabs.com).
+        address the access key was created with (harris@avellolabs.com). Three fields: name, business, and one
+        "phone or email" box that site.js sends on as either "phone" or "email".
       -->
       <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" data-tips-stop="https://avello-alerts.avellolabs.workers.dev/tips/stop" novalidate>
         <!-- Web3Forms access key (public by design). Replace it here if the key ever changes. -->
         <input type="hidden" name="access_key" value="a6955225-5ff5-4562-ae2d-dfda9193580a">
-        <input type="hidden" name="subject" value="Free 20-minute review request from the Avello Labs website">
+        <input type="hidden" name="subject" value="Free 20-minute call request from the Avello Labs website">
         <input type="hidden" name="from_name" value="Avello Labs website">
         <!-- Honeypot for spam bots: hidden from people, so a ticked box means a bot. -->
         <div class="hp" aria-hidden="true">
           <label for="botcheck">Leave this box unticked</label>
           <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off">
         </div>
-        <div class="grid2">
-          <div class="field">
-            <label for="name">Name</label>
-            <input id="name" name="name" autocomplete="name" placeholder="Jane Smith" maxlength="80" required>
-            <p class="err" id="err-name"></p>
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" maxlength="120" required>
-            <p class="err" id="err-email"></p>
-          </div>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" placeholder="Jane Smith" maxlength="80" required>
+          <p class="err" id="err-name"></p>
         </div>
         <div class="field">
-          <label for="website">Website <small data-offer="tool fleet" hidden>(optional)</small></label>
-          <input id="website" name="website" type="url" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" maxlength="200" required>
-          <p class="err" id="err-website"></p>
+          <label for="business">Business <small data-offer="tool fleet" hidden>(optional)</small></label>
+          <input id="business" name="business" autocomplete="organization" placeholder="Business name or website" maxlength="200" required>
+          <p class="err" id="err-business"></p>
         </div>
         <div class="field">
-          <label for="message"><span data-offer="review">Anything we should know? <small>(optional)</small></span><span data-offer="tool" hidden>What task would you like to stop doing by hand?</span><span data-offer="fleet" hidden>How many trucks do you run? <small>(optional)</small></span></label>
-          <input id="message" name="message" placeholder="What you'd like more of, or what's not working" maxlength="300">
+          <label for="reach"><span data-offer="review tool">Phone or email</span><span data-offer="fleet" hidden>Email</span></label>
+          <input id="reach" name="reach" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="856-555-0123 or you@company.com" maxlength="120" required>
+          <p class="err" id="err-reach"></p>
+        </div>
+        <div class="field" data-offer="tool fleet" hidden>
+          <label for="message"><span data-offer="tool" hidden>What task would you like to stop doing by hand?</span><span data-offer="fleet" hidden>How many trucks do you run? <small>(optional)</small></span></label>
+          <input id="message" name="message" maxlength="300">
           <p class="err" id="err-message"></p>
         </div>
         <div class="form-foot">
-          <button type="submit" class="btn" id="send-btn">Request my free review
+          <button type="submit" class="btn" id="send-btn">Book my free call
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
@@ -799,6 +779,11 @@
     <p class="plan-strip-more"><a class="text-link" href="/tools/website-cost-calculator/">What's your website costing you? Try the calculator</a></p>
   </div>
 </section>
+<nav class="quick-bar" id="quick-bar" aria-label="Get in touch">
+  <a class="quick-link" href="tel:+18564706300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><span>Call</span></a>
+  <a class="quick-link" href="sms:+18564706300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/></svg><span>Text</span></a>
+  <a class="btn" href="/#contact">Book a free call</a>
+</nav>
 <footer class="site">
   <div class="wrap">
     <div class="foot-grid">
@@ -878,7 +863,7 @@
   </div>
 </footer>
 
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js" data-events="https://avello-alerts.avellolabs.workers.dev/event" defer></script>
 <script src="/assets/newsletter.js" data-ticket="https://avello-check.avellolabs.workers.dev/ticket/newsletter" data-alerts="https://avello-alerts.avellolabs.workers.dev/lead" data-web3forms="a6955225-5ff5-4562-ae2d-dfda9193580a" defer></script>
 <link rel="stylesheet" href="/assets/chat.css">
 <script src="/assets/chat.js" data-endpoint="https://avello-chat.avellolabs.workers.dev/chat" data-web3forms="a6955225-5ff5-4562-ae2d-dfda9193580a" data-alerts="https://avello-alerts.avellolabs.workers.dev/lead" defer></script>

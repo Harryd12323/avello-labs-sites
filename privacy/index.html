@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- shared:head -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.web3forms.com https://avello-chat.avellolabs.workers.dev https://avello-check.avellolabs.workers.dev https://avello-alerts.avellolabs.workers.dev https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://avello-chat.avellolabs.workers.dev https://avello-check.avellolabs.workers.dev https://avello-alerts.avellolabs.workers.dev https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'">
 <link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/brand/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/brand/favicon-192.png">
@@ -54,7 +54,7 @@
       <a class="nav-link" href="/plans/">Plans</a>
       <a class="nav-link" href="/tools/">Free tools</a>
       <a class="nav-phone" href="tel:+18564706300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><span>856-470-6300</span></a>
-      <a class="btn btn-small" href="/#contact">Free review</a>
+      <a class="btn btn-small" href="/#contact">Book a free call</a>
     </nav>
   </div>
 </header>
@@ -80,9 +80,9 @@
         <p>We only collect personal information you choose to give us, plus the visit statistics described under <a href="#analytics">Analytics</a>. If you use the contact form, it asks for:</p>
         <ul>
           <li>Your name</li>
-          <li>Your email address</li>
-          <li>Your website address (optional if you're asking about a custom tool)</li>
-          <li>A short note (optional, or a line about the task if you're asking about a custom tool)</li>
+          <li>Your business's name or website address (optional if you're asking about a custom tool)</li>
+          <li>A phone number or an email address, whichever you'd like us to use</li>
+          <li>A line about the task, only if you're asking about a custom tool</li>
         </ul>
         <p>If you sign up for the newsletter, we receive your email address, and your name if you give it. If you take the website quiz, we receive your answers, your email address and your name if you give it. If you use the free website check, it receives the address you enter, and if you ask for the full report, your name, email, your website's address and the check's results. If you use the chat assistant, it receives the messages you type, and, if you choose to send your details to us through it, your name, email, business name, your business's website (optional), your phone number (optional) and your main goal. If you email us directly, we receive whatever you include in your email. You don't need an account to use this site, and we don't ask for payment details here.</p>
 
@@ -132,6 +132,7 @@
 
         <h2 id="analytics">Analytics</h2>
         <p>We use <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> to see how many people visit, which pages they read and how fast the pages load. Cloudflare says it doesn't use cookies or local storage for this and doesn't fingerprint visitors to track them across sites. We only see totals, never a profile of you. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
+        <p>We also count how often a few buttons are used (book a call, call, text and see examples) and how many contact forms are sent. Our own small service on Cloudflare keeps one total per button per day. It uses no cookies, and the count holds nothing about who pressed the button.</p>
 
         <h2 id="videos">Videos</h2>
         <p>Some pages have short videos hosted on <a href="https://www.youtube.com/">YouTube</a>. Until you press play, the page only shows a picture and nothing loads from YouTube. When you press play, the video loads from YouTube's privacy-enhanced mode (youtube-nocookie.com), and YouTube may then store information on your device and collect information about how you watch, as described in <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
@@ -145,7 +146,7 @@
         </ul>
 
         <h2>Technical information</h2>
-        <p>Like any website, the services that deliver this site can see basic technical information when you visit, such as your IP address and browser type. That includes our hosting provider, Cloudflare (which runs the chat assistant and the website check) and Google Fonts, which supplies the site's typeface (see <a href="https://policies.google.com/privacy">Google's privacy policy</a>). The small service we run on Cloudflare for the quiz, the free guide forms, lead alerts and the tip emails keeps short technical logs of each request (the address requested, the time, the result and your IP address) for a few days, so we can fix problems. They don't include what you type into forms. We don't use this information to identify or track you.</p>
+        <p>Like any website, the services that deliver this site can see basic technical information when you visit, such as your IP address and browser type. That includes our hosting provider, Cloudflare (which runs the chat assistant and the website check) and Google Fonts, which supplies the site's typeface (see <a href="https://policies.google.com/privacy">Google's privacy policy</a>). The small service we run on Cloudflare for the quiz, the free guide forms, the button counts, lead alerts and the tip emails keeps short technical logs of each request (the address requested, the time, the result and your IP address) for a few days, so we can fix problems. They don't include what you type into forms. We don't use this information to identify or track you.</p>
 
         <h2>How we use your information</h2>
         <p>We use what you send us to reply to you, to discuss or provide the services you ask about, and to keep a normal record of our conversations.</p>
@@ -184,6 +185,11 @@
     <p class="plan-strip-more"><a class="text-link" href="/tools/website-cost-calculator/">What's your website costing you? Try the calculator</a></p>
   </div>
 </section>
+<nav class="quick-bar" id="quick-bar" aria-label="Get in touch">
+  <a class="quick-link" href="tel:+18564706300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><span>Call</span></a>
+  <a class="quick-link" href="sms:+18564706300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/></svg><span>Text</span></a>
+  <a class="btn" href="/#contact">Book a free call</a>
+</nav>
 <footer class="site">
   <div class="wrap">
     <div class="foot-grid">
@@ -263,7 +269,7 @@
   </div>
 </footer>
 
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js" data-events="https://avello-alerts.avellolabs.workers.dev/event" defer></script>
 <script src="/assets/newsletter.js" data-ticket="https://avello-check.avellolabs.workers.dev/ticket/newsletter" data-alerts="https://avello-alerts.avellolabs.workers.dev/lead" data-web3forms="a6955225-5ff5-4562-ae2d-dfda9193580a" defer></script>
 <link rel="stylesheet" href="/assets/chat.css">
 <script src="/assets/chat.js" data-endpoint="https://avello-chat.avellolabs.workers.dev/chat" data-web3forms="a6955225-5ff5-4562-ae2d-dfda9193580a" data-alerts="https://avello-alerts.avellolabs.workers.dev/lead" defer></script>
