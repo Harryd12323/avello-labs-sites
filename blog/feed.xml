@@ -6,7 +6,15 @@
     <description>Practical website, search and AI answer tips for small local businesses.</description>
     <language>en-us</language>
     <atom:link href="https://avellolabs.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 16 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>ChatGPT Business Hub agents can now publish on their own</title>
+      <link>https://avellolabs.com/blog/chatgpt-business-hub-auto-publish/</link>
+      <guid isPermaLink="true">https://avellolabs.com/blog/chatgpt-business-hub-auto-publish/</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+      <category>News</category>
+      <description>ChatGPT Business Hub can now schedule a business agent to go live by itself. Here is what that means for a local business and what to check first.</description>
+    </item>
     <item>
       <title>Med spa website South Jersey clients trust: a checklist</title>
       <link>https://avellolabs.com/blog/med-spa-website-south-jersey/</link>
