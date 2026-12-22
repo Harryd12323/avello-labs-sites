@@ -6,7 +6,15 @@
     <description>Practical website, search and AI answer tips for small local businesses.</description>
     <language>en-us</language>
     <atom:link href="https://avellolabs.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 21 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Direct traffic in analytics is mostly link clicks, Google's Mueller says</title>
+      <link>https://avellolabs.com/blog/direct-traffic-mostly-link-clicks/</link>
+      <guid isPermaLink="true">https://avellolabs.com/blog/direct-traffic-mostly-link-clicks/</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
+      <category>News</category>
+      <description>Google's John Mueller says most direct traffic in your analytics is probably link clicks with a lost source. Here is how to read your numbers.</description>
+    </item>
     <item>
       <title>Web design agency vs freelancer: which is right for you?</title>
       <link>https://avellolabs.com/blog/web-design-agency-vs-freelancer/</link>
